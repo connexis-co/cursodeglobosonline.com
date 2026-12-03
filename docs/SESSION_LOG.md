@@ -4,6 +4,18 @@
 
 ---
 
+# Sesión 2026-12-03 — AdSense en el blog
+
+JP pidió AdSense integrado y desplegado en sus sitios propios. Este sitio es de categoría «venta con blog»: anuncios solo en el blog, más un bloque de footer. Detalle y operación en [`docs/ADSENSE.md`](ADSENSE.md).
+
+- **Estado: en producción.** Worker `092932ed` (antes `714439ba`, sin anuncios). Rama `feature/adsense-2026-12-03`, PR #29 fusionado en `feat/seo-diseno-globos-2026-11-11`.
+- **Antes de tocar nada:** los cambios del 20-nov (certificado honesto) y del 27-nov (fotos realistas) estaban en producción pero sin commit en `emdash-dev`. Quedaron guardados en el commit `79373c2`.
+- **Bloques:** `articulo-arriba`, hasta 3 `articulo-medio`, `articulo-final`, `multiplex-final`, `listado` (índice y autores) y `footer` (solo en el blog). Portada, fichas, landings, catálogo, contacto, legales y 404 no cargan nada.
+- **Verificado:** 52 pruebas y `astro check` sin errores. En producción, 14 URLs con la presencia o ausencia esperada de bloques. AdSense ya sirve en `articulo-arriba` y `articulo-final`; los bloques nuevos tardan en rellenarse. Lighthouse del artículo con CLS 0 (móvil 79 → 75/94/85 por ruido; escritorio 99 → 100). `ads.txt` en 200.
+- **Ojo al desplegar:** el árbol de `emdash-dev` debe traer esta rama; si no, el siguiente deploy quita los anuncios.
+
+---
+
 # Sesión 2026-11-20 — Certificado honesto
 
 Pedido desde certificadossena.net: el sitio prometía un «certificado de estudios con validez internacional» y respondía «Sí» a «¿El certificado es válido en {país}?». Lo que entrega Hotmart es un certificado de finalización de un curso libre, sin valor oficial. Con esa promesa, certificadossena.net no puede enlazar al sitio sin riesgo.
