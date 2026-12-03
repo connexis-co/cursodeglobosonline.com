@@ -9,7 +9,8 @@
  * Copilot), Yandex, Seznam, Naver y Yep comparten los envíos. Google no usa IndexNow.
  */
 export const INDEXNOW_KEY='8346371b10415402b56afe1d0b187b2b'; // pública por diseño: public/<clave>.txt
-export const INDEXNOW_ENDPOINT='https://api.indexnow.org/indexnow';
+// api.indexnow.org respondió 429 el 3-dic-2026; Bing acepta y reparte el aviso al resto de buscadores IndexNow.
+export const INDEXNOW_ENDPOINT='https://www.bing.com/indexnow';
 
 export interface PublicationWindow{from:string;to:string}
 
