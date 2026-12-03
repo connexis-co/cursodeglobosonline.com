@@ -26,7 +26,9 @@ npm run deploy:prod
 
 Anuncios (AdSense, solo en el blog): configuración única en `src/lib/ads/config.ts`. Detalle y operación en [`docs/ADSENSE.md`](docs/ADSENSE.md).
 
-Publicación programada del blog (Cron Trigger cada minuto, purga de caché y aviso a IndexNow): [`docs/PUBLICACION-PROGRAMADA.md`](docs/PUBLICACION-PROGRAMADA.md). Para ver lo programado: `node scripts/cms/programados.mjs --environment=production`.
+Publicación programada del blog (Cron Trigger cada minuto, purga de caché y aviso a IndexNow): [`docs/PUBLICACION-PROGRAMADA.md`](docs/PUBLICACION-PROGRAMADA.md). Para ver lo programado: `node scripts/cms/programados.mjs --environment=production`. Cambiar una fecha: `scripts/cms/reprogramar.mjs`. Reforzar un artículo publicado con fecha: `scripts/cms/refuerzo.ts`.
+
+Descargas gratuitas en `public/descargas/` (banderín «Feliz cumpleaños» en PDF, generado por `scripts/descargas/banderin-feliz-cumpleanos.py`).
 
 Enlaces de afiliado (Mercado Libre y Amazon por país, apagados hasta tener los IDs): configuración única en `src/lib/afiliados/config.ts`. Activación en [`docs/AFILIADOS.md`](docs/AFILIADOS.md).
 

@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/arreglos-de-graduacion-con-globos/1_ed3.png",
+  "refs": [
+   "cand/arreglos-de-graduacion-con-globos/1_ed.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only the white satin ribbon roll between the white sticks and the black box. Remove its loose ribbon tail completely: the roll is neatly and tightly wound with the ribbon end tucked flat against the outside of the roll, and nothing extends from it onto the table, so the roll is a simple plain round disc and the table around it is bare wood. Keep the roll's size and position, the four sticks with cups and every other object exactly as they are. No text, no logos."
+ }
+]

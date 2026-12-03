@@ -1,0 +1,54 @@
+# Fuentes: arreglos-de-graduacion-con-globos
+
+Fecha de consulta de todas las fuentes: 3 de diciembre de 2026.
+
+## Datos con fuente
+
+| Dato en el artículo | Fuente | Fragmento que lo respalda |
+| --- | --- | --- |
+| México: el ciclo 2026-2027 de preescolar, primaria y secundaria termina el viernes 9 de julio de 2027 | SEP, Acuerdo número 07/07/26, Diario Oficial de la Federación, 15-jul-2026: https://dof.gob.mx/nota_detalle.php?codigo=5793645&fecha=15/07/2026 | «será el lunes 31 de agosto de 2026, concluyendo para la educación preescolar, primaria y secundaria el viernes 9 de julio de 2027» |
+| Colombia: calendario A de febrero a noviembre; calendario B de septiembre a junio | Ministerio de Educación Nacional, «Calendario y Jornada Escolar»: https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Educacion-Privada/Calidad/364691:Calendario-y-Jornada-Escolar | «el calendario "A" que empieza en el mes de febrero y culmina en el mes de noviembre»; «el calendario "B" que empieza en el mes de septiembre para finalizar actividades en el mes de junio» |
+| Colegios oficiales de Bogotá: el año 2027 termina el 28 de noviembre de 2027 (Resolución 1230 del 27-oct-2026) | Alcaldía de Bogotá, nota del 10-nov-2026: https://bogota.gov.co/mi-ciudad/educacion/2026-11/calendario-academico-para-colegios-publicos-de-bogota-para-el-2027 | «Resolución 1230 del 27 de octubre de 2026»; «Las actividades académicas con estudiantes iniciarán el 25 de enero de 2027»; el segundo periodo termina «el 28 de noviembre de 2027» |
+| Letras y números metalizados: solo flotan con helio desde 18"; los de 16" no (Anagram vende sus números de 16" como «Air Fill», p. ej. https://zoro.com/anagram-16-in-number-6-silver-shape-air-fill-foil-balloon-78533/i/G110740510, visto en resultado de búsqueda; la página da 403 a consultas automáticas); cualquier metalizado se puede llenar con aire; los números traen pestañas | Bargain Balloons, «Letter and Number Balloons»: https://support.bargainballoons.com/support/solutions/articles/27000068642-letter-and-number-balloons | «only letter and number balloons 18-inch or larger will float with helium»; «7-inch, 14-inch and 16-inch foil balloons will not float with helium»; «Foil balloons, regardless of size, can be filled with air if you do not need them to float»; «All letter and number balloons (except 7-inch balloons) have tabs» |
+| Látex de 11": levanta 10 g, gasta 0,5 pies³, flota 18 a 24 h; perlado y metálico de 11": 16 a 18 h | Qualatex Helium Chart (PDF): https://www.balloons.com/docs/Qualatex-Helium-Chart.pdf | «11" (28cm) Standard & Special Colors … 0.35 oz. (10g) … 0.5 cu ft (.015m3) … 18-24 hours»; «11" (28cm) Metallic & Pearl Colors* … 16-18 hours» |
+| Metalizado redondo de 18": levanta 2 g y gasta 0,5 pies³; un metalizado bien inflado flota al menos 3 a 5 días | Misma tabla | «18" (46cm) Round 13.5"x 13.5" … 0.1 oz. (2g) 0.5 cu ft (.014m3)»; «A properly inflated, helium-filled Microfoil balloon will float for at least 3-5 days» |
+| El tiempo de flotación del burbuja cambia si se le meten otros globos | Misma tabla, sección Bubbles | «Deco Bubble float times will vary if other types of balloons are placed inside.» |
+| Burbuja de 24": 3 a 5 semanas, dicho con cautela como dato de tienda (la tienda lo atribuye al fabricante sin nombrarlo; la tabla de Qualatex no da tiempo de flotación para Bubbles y qualatex.com no respondió el 3-dic-2026) | Bargain Balloons, «How long do Bubble Balloons float?»: https://support.bargainballoons.ca/support/solutions/articles/27000057402-how-long-do-bubble-balloons-float- ; Qualatex Helium Chart (PDF): https://www.balloons.com/docs/Qualatex-Helium-Chart.pdf | «24" Bubble Balloons: 3-5 Weeks»; «provided by the manufacturer»; Qualatex solo dice: «Over inflating or under inflating Bubbles can decrease float times» |
+| Burbuja de 24": unos 1,21 pies³ de helio (200 por cilindro de 242 pies³) | Qualatex Helium Chart (PDF), sección Bubbles: https://www.balloons.com/docs/Qualatex-Helium-Chart.pdf ; coincide con Bargain Balloons: https://support.bargainballoons.ca/support/solutions/articles/27000057630-amount-of-helium-required-to-fill-a-bubble-balloon | «The average number of Bubble Balloons inflated with a 242 cu. ft. tank is 250 for 22" Single balloons and 200 for 24" Double Bubbles» (242 ÷ 200 = 1,21); Bargain Balloons: «24 Inch Double Bubble Balloons: 1.21 Cubic Feet» |
+| Bolsa de transporte de 66 × 30 × 12 in: 15 globos de 11" inflados (los 7 del bouquet caben holgados: cuenta propia) | Bargain Balloons, «Hi-Float Transport Bags»: https://support.bargainballoons.ca/support/solutions/articles/27000070184-hi-float-transport-bags | «66 x 30 x 12 inches»; «Each bag holds 15 fully inflated 11-inch balloons.» |
+| Tanque desechable de 14,9 pies³ (mezcla 80/20 helio y aire): unos 27 globos de 11"; con la mezcla los globos flotan menos | Bargain Balloons, «Balloon Time Helium Tanks and Kits»: https://support.bargainballoons.ca/support/solutions/articles/27000056712-balloon-time-helium-tanks-and-kits (tomado de `fuentes/tanque-de-helio-para-globos.md`, mismo lote) | «A 14.9 cu. ft. tank of 80/20 helium/air mixture»; aprox. «27» globos de 11"; los tiempos de flotación «can be greatly reduced» |
+| Cinta atada bajo la válvula; nunca cinta metálica en globos con helio (fallas eléctricas en cables); calor en el carro revienta el globo; frío lo encoge; transporte del cilindro | Burton + Burton, «Helium, Helium-Filled Balloons and Weights»: https://www.burtonandburton.com/education/basics/balloon-basics/helium-filled-balloons-and-weights.aspx | «Be sure to tie the ribbon below the self-sealing valve»; «Curling ribbon tied above the self-sealing valve could cause helium to escape quickly»; «Never use metallic ribbon on helium-filled foil or latex balloons»; «the ribbon could cause electrical failure if caught in power lines»; «place it in a hot car … the helium inside of the balloon can expand and burst the balloon»; «Bring a hot balloon inside to a very cool, air conditioned room» |
+| Metalizados al aire libre: conducen la electricidad; una pesa por globo; no soltarlos | Hawaiian Electric, «Metallic Balloon Safety»: https://www.hawaiianelectric.com/safety-and-outages/electrical-safety/outdoor-safety/metallic-balloon-safety | «metallized nylon that can conduct electricity»; «Each metallic balloon should be individually attached to a weight.»; «Never intentionally release metallic balloons into the sky» |
+| Menores de 8 años: asfixia con globos desinflados o reventados | CPSC, alerta 5087 (PDF): https://www.cpsc.gov/s3fs-public/5087.pdf | «CHOKING HAZARD-Children under eight yrs. can choke or suffocate on uninflated or broken balloons.» |
+| Alergia al látex: metalizados (Mylar) y globos de plástico como sustitutos; el burbuja es de plástico | UMass Memorial Health, «Avoiding Latex»: https://www.ummhealth.org/health-library/avoiding-latex ; Qualatex Helium Chart (PDF): https://www.balloons.com/docs/Qualatex-Helium-Chart.pdf | Sustitutos seguros: «Mylar, vinyl, or plastic balloons»; Qualatex: «Qualatex Bubbles™ Stretchy Plastic Balloons» |
+| Flor de globo largo: 2 globos 260, uno de color para 6 pétalos y uno verde para centro, tallo y hojas | Guía publicada del sitio: https://cursodeglobosonline.com/blog/flores-con-globos/ | «Flor con globo largo: 2 globos 260, uno de color para 6 pétalos y uno verde para el centro, el tallo y las hojas.» |
+| Fórmula de precio: (materiales + mano de obra + gastos) ÷ (1 − % gastos generales y ganancia) | Guía publicada del sitio: https://cursodeglobosonline.com/blog/cuanto-cobrar-por-decoracion-con-globos/ (atribuida allí a Balloon HQ y al programa QBN de Qualatex) | «Precio = (materiales + mano de obra + gastos del evento) ÷ (1 − (% gastos generales + % ganancia))» |
+| Temario del curso: inflado y calibrado, elaboración partes 1 a 6, conclusiones y presupuesto, cómo cotizar tu bouquet, bono desayuno sorpresa | `ANEXO-plan-y-enlaces.md`, sección «Cursos», `curso-de-bouquets-de-globos` | «Inflado y calibrado, Elaboración parte 1 … parte 6; Presupuesto y cierre: Conclusiones y presupuesto, Cómo cotizar tu bouquet; Bono: bouquet desayuno sorpresa» |
+
+## Cuentas propias (se muestran en el texto)
+
+- Helio del bouquet: 6 × 0,5 + 1 × 0,5 = 3,5 pies³; 3,5 × 28,3 = 99 L.
+- Sustentación del bouquet: 6 × 10 g + 2 g = 62 g (mismo cálculo publicado en `/blog/bouquet-de-globos/`).
+- Pedido de grupo: 30 × 3,5 = 105 pies³; 30 × 7 = 210 globos de 11" o equivalentes (el redondo de 18" gasta 0,5 pies³, igual que el de 11"); 210 ÷ 27 = 7,8 → 8 tanques desechables de 14,9 pies³.
+- Burbuja: 1,21 × 28,3 = 34 L. Metalizado de 18" extra en el arreglo de flores: 0,5 × 28,3 = 14 L.
+- Bolsa: 66 in = 168 cm; 30 in = 76 cm.
+- Arreglo de mesa para 10 mesas: 10 × 5 = 50 látex de 11"; 10 × 8 = 80 de 5"; 10 metalizados.
+- Horas: de las 21:00 a las 23:00 del día siguiente = 26 h, más que las 18 a 24 h de la tabla.
+
+## Datos que se quitaron o se suavizaron
+
+- Helio y sustentación de los números metalizados de 34" o 40": no encontré una tabla de fabricante con esos datos (Qualatex no los lista; tablas de tiendas dan rangos sin fuente). Se diseñó el bouquet con números de 16" con aire y se dice solo que desde 18" flotan.
+- Fuerza de sustentación del globo burbuja: solo aparece en tablas de tiendas sin fuente; no se da cifra. Se dice que lo que se le agrega le resta flotación (Qualatex) y se recomienda colgar el birrete.
+- Temporada de grados en Colombia en «noviembre y diciembre»: no hay fuente que fije las ceremonias en diciembre; se dice que el calendario A termina en noviembre (MinEducación) y se da la fecha oficial de Bogotá 2027.
+- Fechas de graduación universitarias: varían por institución; no se dan.
+- «El arreglo más pedido», «la mayoría de los arreglos se pierden en la puerta»: sin fuente, quitados.
+- Precios de globos, helio o arreglos: Mercado Libre bloqueó la consulta automática y no reuní 3 publicaciones fechadas por país; sin precios, se explica cómo cotizar y se enlaza la guía de cuánto cobrar.
+
+## Cambios de la verificación (3-dic-2026)
+
+- URL del DOF cambiada de `www.dof.gob.mx` a `dof.gob.mx`: con `www` el certificado no coincide y el navegador muestra error de seguridad.
+- Burbuja: el helio (1,21 pies³) pasa a citarse de la tabla de Qualatex; las 3 a 5 semanas quedan como dato de tienda, con cautela, en resumen, tabla y cuerpo.
+- Birrete: ya no se cuelga del burbuja con helio (le resta flotación y no hay dato de sustentación del burbuja); va en la base.
+- Metalizado: «al menos 3 a 5 días», como dice Qualatex.
+- Enlaces internos reducidos a 4 útiles además de pilar, guía madre y curso: se quitaron `/blog/globos-con-confeti/` y `/blog/cuanto-dura-un-globo-con-helio/` (este sigue en `related`).
+- Foto 2 rehecha para que muestre el arreglo con flores que describe el texto (antes mezclaba dos arreglos).

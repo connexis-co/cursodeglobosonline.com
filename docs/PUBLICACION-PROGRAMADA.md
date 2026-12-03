@@ -48,6 +48,31 @@ Las pruebas `tests/scheduled-publishing.test.ts` fijan ese contrato (cron en los
 
 Del momento programado a verse en el índice: 82 s, sin despliegue ni purga manual.
 
+## Refuerzos programados (revisiones de artículos ya publicados)
+
+Un artículo publicado también puede llevar una **revisión programada**: la versión en vivo no cambia hasta la fecha y el cron publica la revisión igual que un artículo nuevo (probado en desarrollo el 3-dic: palabra clave de prueba programada a las 11:10 UTC, en vivo en el tick siguiente, luego revertida).
+
+- **Herramienta:** `node --import tsx scripts/cms/refuerzo.ts --environment=production --slug=<slug> [--publish] [--rehacer]`. Lee `docs/editorial/2026-12-03/refuerzos/<slug>.md` (secciones nuevas con anclas `<!-- al final de: ## Título -->` o `<!-- antes de: ## Título -->`) y `refuerzos/<slug>.json` (fecha `at`, palabras clave nuevas, FAQ, reemplazos puntuales). Inserta sobre el cuerpo en vivo sin reconvertirlo (conserva tablas e imágenes), fija `editorial_updated_at` = fecha del refuerzo (la fecha de modificación visible y la del schema solo cambian ese día), no toca la fecha de publicación original y exige el dictamen `PUBLICAR` en `verificacion/refuerzo-<slug>.md`. Valida que cada enlace interno nuevo ya esté publicado en esa fecha. `--rehacer` vuelve a armar un refuerzo ya programado desde el respaldo de la versión publicada (`.data/refuerzos/<entorno>/<slug>-antes.json`).
+- **Ojo:** mientras hay un refuerzo pendiente, la API de administración devuelve el **borrador** al leer la entrada; la página pública sigue mostrando la versión publicada. No edites esa entrada en el panel sin mirar el borrador.
+- **IndexNow** también avisa cuando sale un refuerzo (`editorial_updated_at` en la ventana del minuto).
+- 12 refuerzos programados del 5 al 30-dic-2026 a las 11:30 UTC (ver `connexis.co/docs/informes/2026-12-03-adsense/globos-calendario-editorial.md`).
+
+## Cambiar la fecha de algo programado
+
+Usa siempre `node scripts/cms/reprogramar.mjs --environment=production --slug=<slug> --at=<ISO>`: mueve `scheduled_at` y también `original_published_at` (la fecha que se ve). Reprogramar desde el panel deja la fecha visible vieja: así salió «Tanque de helio» el 3-dic mostrando el 5-dic (corregido).
+
+## Prueba de punta a punta con una entrada de prueba (3-dic-2026, desarrollo)
+
+`.data/estudio/e2e_dev.ts` (no versionado) crea una entrada de prueba en el clúster de arcos, la programa a 2-3 minutos y mide cada 15 s; al final la borra.
+
+| Hora (UTC) | Qué pasó |
+|---|---|
+| 11:39:59 | Creada y programada para las 11:42:00 (`scheduled`), 404, fuera del índice, del sitemap y del índice del pilar |
+| 11:42:42 | Publicada por el cron: 200, en `/blog/`, en `sitemap-blog.xml` y en «Todas las guías de arcos y guirnaldas» del pilar, con sus anuncios |
+| 11:42:53 | Borrada: 404 y fuera del índice y del sitemap |
+
+En desarrollo la caché se salta (autenticación básica) y no hay IndexNow; esas dos piezas se comprobaron en producción con las demostraciones de la mañana y con la salida de San Valentín (ver abajo).
+
 ## Operación
 
 - **Ver lo programado:** `node scripts/cms/programados.mjs --environment=production` (solo lee; muestra la hora en UTC y en Bogotá y los últimos publicados).

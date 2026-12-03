@@ -1,0 +1,71 @@
+{
+  "slug": "globos-led",
+  "title": "Globos LED: tipos, cuánto dura la luz, cuáles flotan y cómo armarlos",
+  "seoTitle": "Globos LED: tipos, duración de la luz y cómo armarlos",
+  "discoverTitle": "Globos con luz LED: cuánto alumbran, por qué la burbuja con luces va en varilla y el cuidado con las pilas",
+  "description": "Globos LED de látex y burbuja con luces: cuánto dura la luz, cuáles flotan con helio, cómo meter la guirnalda, seguridad con pilas de botón y precios.",
+  "primary": "globos led",
+  "keywords": [
+    "globos led",
+    "globo led",
+    "luces led globo",
+    "globos de luz",
+    "globo burbuja con luces led",
+    "globos transparentes con luz",
+    "centro de mesa con globo led",
+    "globos con luces led como se inflan"
+  ],
+  "pillar": "tipos-y-tamanos-de-globos",
+  "course": "curso-de-globos-burbuja",
+  "related": [
+    "como-inflar-un-globo-burbuja",
+    "globos-burbuja-decorados",
+    "decoracion-para-ano-nuevo-con-globos"
+  ],
+  "faqs": [
+    {
+      "q": "¿Los globos con luz LED se pueden apagar?",
+      "a": "Los de látex con LED de lengüeta, no: al tirar de ella se encienden y siguen así hasta que se gastan las pilas. Las guirnaldas de los globos burbuja sí se apagan, desde la caja o sacando las pilas, y la caja admite pilas nuevas."
+    },
+    {
+      "q": "¿Se pueden reutilizar las luces de un globo burbuja?",
+      "a": "Sí. Corta el cierre del cuello, saca el alambre con cuidado, enróllalo sin doblarlo y guárdalo con la caja. Quita las pilas antes de guardarlo y llévalas a reciclar si ya están gastadas."
+    },
+    {
+      "q": "¿Cómo se inflan los globos con luces LED?",
+      "a": "El de látex se enciende primero, tirando de la lengüeta, y después se infla con aire o con helio y se amarra. La burbuja con guirnalda se infla con aire y un inflador potente, con el alambre ya adentro y la caja de pilas por fuera. Con helio casi nunca sube, porque la caja de pilas pesa más de lo que levanta la burbuja."
+    },
+    {
+      "q": "¿Los globos LED son seguros para niños?",
+      "a": "Con un adulto cerca, sí. El riesgo está en las pilas de botón, que pueden causar quemaduras graves si se tragan, y en el látex roto, que puede asfixiar a menores de 8 años. Recoge de inmediato cualquier globo reventado con su módulo de luz."
+    },
+    {
+      "q": "¿Se pueden usar globos LED al aire libre?",
+      "a": "Algunas luces para globos se venden solo para uso en interiores, así que revisa el empaque, y el látex se oxida al aire libre. Si la fiesta es en un jardín, ponlos bajo techo o en una terraza cubierta, siempre anclados, y nunca los sueltes."
+    }
+  ],
+  "publishAt": "2027-01-08T11:00:00Z",
+  "heroAlt": "Mesa larga de noche con globos burbuja en varillas iluminados por guirnaldas de microluces con su cable y caja de pilas, y globos de látex con LED encendidos",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "scene": "Terraza cubierta al anochecer, cielo azul oscuro de fondo desenfocado. Sobre una mesa larga con mantel de lino claro, cinco globos burbuja transparentes de 20 pulgadas inflados con aire, cada uno sobre una varilla blanca con copa clavada en una maceta pequeña. Dentro de cada burbuja, una guirnalda de microluces cálidas sobre un alambre fino de cobre visible, enrollada en espiral suelta; el alambre sale por el cuello del globo, baja pegado a la varilla y termina en una cajita de pilas negra y pequeña sujeta con cinta justo debajo de la copa. Las luces se reflejan en el plástico curvo. Entre las macetas, globos de látex blancos y dorado claro de 12 pulgadas con LED encendido por dentro, que brillan de forma difusa: unos apoyados sobre la mesa tapando las bases y tres flotando con helio detrás, algo ladeados, con cintas que bajan a una pesa sobre la mesa. Exposición de noche, luz principal la de los propios globos, sin personas, sin velas, sin texto ni logos.",
+      "alt": "Mesa larga de noche con globos burbuja en varillas iluminados por guirnaldas de microluces con su cable y caja de pilas, y globos de látex con LED encendidos"
+    },
+    {
+      "id": "1",
+      "aspect": "3:2",
+      "scene": "Comparación sobre una mesa de madera, con luz ambiente baja: a la izquierda un globo burbuja con microluces cálidas dentro, con el alambre saliendo por el cuello, montado en una varilla con copa y, pegada con cinta transparente bajo la copa, una caja de pilas negra pequeña con dos pilas AA; a la derecha, un globo de látex blanco de 12 pulgadas con LED encendido flotando con helio, algo ladeado, sujeto por una cinta a una pesa pequeña. Sin manos, sin textos ni números legibles.",
+      "alt": "Globo burbuja con microluces en varilla y su caja de pilas bajo la copa, junto a un globo de látex con LED flotando con helio",
+      "caption": "La caja con dos pilas AA pesa más de lo que levanta la burbuja con helio: por eso va en varilla."
+    },
+    {
+      "id": "2",
+      "aspect": "4:3",
+      "scene": "Vista cenital de los materiales para una burbuja con luces sobre una mesa blanca: un globo burbuja transparente sin inflar, una guirnalda de microluces de alambre de cobre enrollada en espiral con su caja de pilas cerrada, dos pilas AA al lado, una varilla blanca con copa, un globo largo sin inflar color blanco, un rollo de cinta transparente y un cuenco pequeño con confeti dorado. Luz de día suave, sin manos, sin textos ni logos legibles.",
+      "alt": "Globo burbuja sin inflar, guirnalda de microluces de alambre con su caja, pilas AA, varilla con copa, globo largo, cinta y confeti dorado",
+      "caption": "Prueba la guirnalda con sus pilas antes de meterla en la burbuja."
+    }
+  ]
+}

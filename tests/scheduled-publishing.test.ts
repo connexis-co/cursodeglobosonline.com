@@ -163,3 +163,9 @@ test('refuerzo: inserta secciones por ancla sin tocar lo demás y con claves nue
  assert.equal(body[2]!.children[0]!.text,'Lista vieja','no muta el cuerpo original');
  assert.throws(()=>applyRefuerzo(body as any,parseInserciones('<!-- antes de: ## No existe -->\nx\n'),[],'r_'),/0 coincidencias/);
 });
+
+test('refuerzo --rehacer arma desde la versión publicada respaldada, no desde el borrador',()=>{
+ const src=readFileSync('scripts/cms/refuerzo.ts','utf8');
+ assert.match(src,/const body=applyRefuerzo\(antes\.item\.data\.body,/);
+ assert.match(src,/antes\.item\.liveRevisionId!==cur\.item\.liveRevisionId/,'si la versión publicada cambió, no rehace');
+});

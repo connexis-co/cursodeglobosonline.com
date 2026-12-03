@@ -26,3 +26,9 @@ node scripts/cms/programados.mjs --environment=production                       
 ```
 
 El script no carga un artículo sin dictamen «PUBLICAR», sin sus fotos o con campos SEO fuera de rango, y respalda cada entrada en `.data/release-2026-12-03-contenido/<entorno>/`. Cómo se publica solo: [`docs/PUBLICACION-PROGRAMADA.md`](../../PUBLICACION-PROGRAMADA.md).
+
+## Fase 2 (3-dic, tarde)
+
+- `ANEXO-fase2.md`: 12 artículos nuevos (13-dic a 2-feb) con su búsqueda, clúster, guía madre, curso, enfoque y la tabla de fechas para enlazar. Mismo flujo: redacción → verificación → fotos con juez (`imagenes/FASE2.md`) → carga con `release-2026-12-03-contenido.ts`.
+- `BRIEF-refuerzos.md` y `refuerzos/`: 12 refuerzos de artículos ya publicados (5 al 30-dic), como revisiones programadas con `scripts/cms/refuerzo.ts`; `refuerzos/base/*.vivo.md` son copias de lectura del artículo en vivo; `verificacion/refuerzo-<slug>.md`, sus dictámenes.
+- Banderín para imprimir: `public/descargas/banderin-feliz-cumpleanos.pdf` (generador en `scripts/descargas/`).

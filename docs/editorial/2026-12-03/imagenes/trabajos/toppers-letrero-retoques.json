@@ -1,0 +1,46 @@
+[
+ {
+  "out": "cand/toppers-para-torta/1_ed.png",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/toppers-para-torta/1_b.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only change the lengths of the three upper bamboo skewers so they are clearly different, cut in decreasing length from top to bottom: the top one the longest, the second about 15 percent shorter, the third about 25 percent shorter than the top one, all with their left (pointed) ends aligned on the same vertical line; the fourth skewer at the bottom stays as it is, uncut and longest. Keep everything else identical: same balloons, pump, cardboard sizer, pliers, tape roll, glue dots, wood, light, colors and grain. No text anywhere."
+ },
+ {
+  "out": "cand/toppers-para-torta/2_ed.png",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/toppers-para-torta/2_b.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only make each balloon knot small and tight like a real tied 5-inch latex balloon: the rolled lip of each balloon neck becomes a small neat ring about as wide as the skewer, tucked against the top of the skewer under the paper tape; remove the large floppy flared flaps of latex sticking out to the side. Keep everything else identical: same skewers, tape, cream, balloons, background, light, colors and grain. The tape and knots stay well above the cream."
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/2_ed.png",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/letrero-de-feliz-cumpleanos/2_b.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only make the short pulled-out piece of tape of the round grey tape measure completely plain white with no marks or numbers, and remove the two tiny grey marks on the folded paper tabs of the pennants. Keep everything else identical: same pennants, twine, scissors, ruler, glue stick, floor, light and grain."
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/hero_c.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and an 85mm lens wide open at f/1.4, extremely shallow depth of field, camera at table height, warm natural daylight from a window, subtle sensor grain, slightly imperfect casual framing. In the sharp foreground on the left: the corner of a party table with a white linen tablecloth, a simple real homemade cake covered in smooth white buttercream on a plain white cake stand, and a short stack of plain white plates. It looks fresh and edible. The camera stands right next to a long light cream wall on the right side of the frame, looking along it at a very steep grazing angle, so the wall recedes sharply toward the background. Hanging flat against that wall on a thin string runs a long line of narrow flat gold foil balloons, about 40 cm tall each; because the wall is seen almost edge-on, each one appears only as a thin vertical golden sliver a few centimeters wide, and all of them are completely melted into soft round golden bokeh highlights and blurry gold streaks by the extreme defocus. Below them, also very blurred, a small organic garland of white and gold latex balloons. No people, no candles. Composition: horizontal 16:9, the cake sharp in the left half of the frame, the blurred golden wall decoration in the right half and background. Absolutely no letters, words, numbers, text, logos, labels or printed patterns anywhere in the image; the gold foil shapes are abstract blurred slivers and bokeh, not recognizable characters. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/hero_d.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and an 85mm lens wide open at f/1.4, extremely shallow depth of field, camera at table height, warm natural daylight from a window, subtle sensor grain, slightly imperfect casual framing. In the sharp foreground on the left: the corner of a party table with a white linen tablecloth, a simple real homemade cake covered in smooth white buttercream on a plain white cake stand, and a short stack of plain white plates. It looks fresh and edible. The camera stands right next to a long light cream wall on the right side of the frame, looking along it at a very steep grazing angle, so the wall recedes sharply toward the background. Hanging flat against that wall on a thin string runs a long line of narrow flat gold foil balloons, about 40 cm tall each; because the wall is seen almost edge-on, each one appears only as a thin vertical golden sliver a few centimeters wide, and all of them are completely melted into soft round golden bokeh highlights and blurry gold streaks by the extreme defocus. Below them, also very blurred, a small organic garland of white and gold latex balloons. No people, no candles. Composition: horizontal 16:9, the cake sharp in the left half of the frame, the blurred golden wall decoration in the right half and background. Absolutely no letters, words, numbers, text, logos, labels or printed patterns anywhere in the image; the gold foil shapes are abstract blurred slivers and bokeh, not recognizable characters. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ }
+]

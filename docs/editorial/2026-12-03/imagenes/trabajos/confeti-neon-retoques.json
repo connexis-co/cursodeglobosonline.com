@@ -1,0 +1,29 @@
+[
+ {
+  "out": "cand/canon-de-confeti/hero_ed.png",
+  "refs": [
+   "cand/canon-de-confeti/hero_a.png"
+  ],
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only (1) remove the ring from the woman's lower hand so her fingers are bare, and (2) remove the thin band of tiny printed marks near the bottom end of the gold tube so the whole tube is perfectly plain smooth gold with no marks at all. Keep everything else identical: same framing, same woman, same tube angle, same confetti, same balloons, same light, same grain."
+ },
+ {
+  "out": "cand/fiesta-neon/1_c.png",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 28mm lens at f/2.8, ISO 3200, low angle near the floor, in a dark living room at night, subtle sensor grain, slightly imperfect casual framing. The camera stands behind and between two black light lamps on the floor, looking toward the backdrop, so we see the lamps from behind and from the side: their glowing faces point away from the camera, tilted upward and inward toward the center of a neon balloon garland. On the left, a short ultraviolet LED bar on a small tilting bracket, seen from behind at three-quarters, its edge of small LEDs glowing deep violet; on the right, about two meters away, a black light fluorescent tube in a plain black metal housing tilted upward, seen from behind at three-quarters, the tube glowing violet-blue. Each lamp has its own black power cable running separately along the floor. Two soft violet cones of light spread forward from the lamps across the floor and up onto the backdrop. The backdrop is a black matte fabric; on it, the lower part of an organic balloon garland of neon latex balloons (neon yellow, neon green, neon fuchsia, neon blue, neon orange; 5, 12 and 18 inch, filled with air), fixed to the fabric, glowing evenly by fluorescence, bright and saturated, with no dark patches. On a plain black box next to the right lamp, three closed transparent bags of uninflated neon balloons, the deflated balloons inside glowing faintly; the bags are plain with no labels or printing. Everything else stays dark with a slight violet tinge. No neon signs, no letters, no colored LED strips, no white objects. Composition: horizontal 3:2, both lamps in the foreground lower corners, the lower garland in the upper half. No people. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look."
+ },
+ {
+  "out": "cand/fiesta-neon/2_ed.png",
+  "refs": [
+   "cand/fiesta-neon/2_b.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the pink balloon at the back of the centerpiece, the one partly hidden behind the green balloon and the glass jar, and fill that spot with the dark background of the room, so the centerpiece has exactly five balloons around the base of the jar: one neon green, one neon fuchsia in front, one neon yellow, one neon orange and one neon blue. Keep everything else identical: same jar, same glasses, same tablecloth, same background garland and lamp, same light and grain."
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/hero_ed.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/letrero-de-feliz-cumpleanos/hero_c.png"
+  ],
+  "prompt": "Edit this photograph with minimal, natural retouching: only make the right half of the image, the wall decoration, strongly out of focus as with an 85mm lens at f/1.2 focused on the cake: the gold foil pieces hanging on the wall become very soft blurry golden streaks and bokeh with no recognizable shapes, and the white and gold balloons below become soft blurred spheres; remove the thin string that runs across the front of the white and gold balloons. Keep the cake, cake stand, plates, table, tablecloth and window on the left sharp and exactly identical, same light, colors and grain. No text, letters or numbers anywhere."
+ }
+]

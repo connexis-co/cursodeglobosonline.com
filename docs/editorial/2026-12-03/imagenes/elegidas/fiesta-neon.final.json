@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/fiesta-neon/hero_b.png",
+  "slug": "fiesta-neon",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/fiesta-neon/1_c_ed.png",
+  "slug": "fiesta-neon",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/fiesta-neon/2_ed.png",
+  "slug": "fiesta-neon",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]
