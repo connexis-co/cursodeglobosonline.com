@@ -18,7 +18,7 @@ Por qué existe: en la tienda contra entrega con Dropi no hay margen, así que s
 | Archivo | Qué hace |
 |---|---|
 | `src/lib/afiliados/config.ts` | **Única configuración.** IDs por programa, orden por país y constructor de búsquedas de Amazon. Un programa con `id: ''` está apagado. |
-| `src/lib/afiliados/productos.ts` | 22 productos (nombre, para qué sirve, búsqueda en español e inglés), los enlaces de Mercado Libre pegados (`ENLACES_ML`) y qué artículo muestra cuáles (`ARTICULOS`, 33 artículos). |
+| `src/lib/afiliados/productos.ts` | 26 productos (nombre, para qué sirve, búsqueda en español e inglés), los enlaces de Mercado Libre pegados (`ENLACES_ML`) y qué artículo muestra cuáles (`ARTICULOS`, 77 artículos, incluidos los programados hasta febrero de 2027). |
 | `src/lib/afiliados/pais-cliente.ts` | País del lector en el navegador: elección guardada, luego `/cdn-cgi/trace` y luego zona horaria. Las páginas se cachean, por eso no se usa `cf-ipcountry`. |
 | `src/themes/globos-classic/components/blog/AfiliadosBlock.astro` | El bloque. Sale oculto y solo se muestra si hay al menos un enlace para el país del lector. |
 | `src/pages/blog/[slug]/index.astro` | Lo coloca después del CTA del curso. |

@@ -127,3 +127,13 @@ test('la caché compartida no cruza la próxima publicación programada (la purg
  const snapshot=readFileSync('src/lib/cms/snapshot.ts','utf8');
  assert.match(snapshot,/scheduled_at IS NOT NULL AND deleted_at IS NULL AND scheduled_at>\?1/,'una programación atascada no apaga la caché');
 });
+
+test('los pilares listan las guías publicadas de su cluster (enlazado interno sin 404)',async()=>{
+ const {clusterGuides}=await import('../src/lib/cluster-guides.ts');
+ const mk=(id:string,cluster:string,title=id)=>({id,data:{cluster,title}}) as any;
+ const pilar=mk('arco-de-globos','arcos-y-guirnaldas');
+ const all=[pilar,mk('guirnalda-de-globos','arcos-y-guirnaldas','Guirnalda'),mk('estructura-para-arco-de-globos','arcos-y-guirnaldas','Estructura'),mk('globoflexia','globoflexia')];
+ assert.deepEqual(clusterGuides(pilar,all).map((p:any)=>p.id),['estructura-para-arco-de-globos','guirnalda-de-globos']);
+ const page=readFileSync('src/pages/blog/[slug]/index.astro','utf8');
+ assert.match(page,/const guides = d\.isPillar \? clusterGuides\(post, all\) : \[\];/,'solo en pilares, solo con lo publicado (all = getPublishedPostCards)');
+});
