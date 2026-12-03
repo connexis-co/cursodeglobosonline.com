@@ -32,6 +32,8 @@ Las páginas activan los anuncios con la prop `ads` de `BaseLayout` (hoy: `blog/
 
 ## Reglas que cumple
 
+- Los bloques display usan `data-ad-format="rectangle, horizontal"` en lugar del `auto` del código de AdSense: en móvil, `auto` llegó a servir un anuncio vertical de 812 px (una pantalla entera) en `/blog/`.
+
 - Rótulo «Publicidad» y alto reservado: 280 px; el multiplex, 620 px en móvil y 420 px en escritorio. Sin CLS aunque el bloque quede vacío.
 - En móvil la caja ocupa todo el ancho de la pantalla, para que `data-full-width-responsive` no se recorte.
 - `adsbygoogle.js` se carga **una vez**, cuando el navegador queda libre tras el `load` o con la primera interacción. Cada bloque se pide al estar a 1,25 pantallas, con un solo push por bloque.
