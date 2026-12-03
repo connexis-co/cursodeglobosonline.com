@@ -73,6 +73,8 @@ Usa siempre `node scripts/cms/reprogramar.mjs --environment=production --slug=<s
 
 En desarrollo la caché se salta (autenticación básica) y no hay IndexNow; esas dos piezas se comprobaron en producción con las demostraciones de la mañana y con la salida de San Valentín (ver abajo).
 
+**En producción, 3-dic 14:00 UTC, con un artículo real** (`decoracion-de-san-valentin-con-globos`): las copias en caché caducaron a las 14:00:11; el cron lo publicó en el tick de las 14:00:46; a las 14:01:25 daba 200 con 6 anuncios y estaba en `/blog/`, en el sitemap y en el índice del pilar (85 s). El aviso automático a IndexNow recibió 429 de Bing; un reintento manual a las 14:05 dio 200. Si el 429 se repite, conviene un reintento dentro del aviso.
+
 ## Operación
 
 - **Ver lo programado:** `node scripts/cms/programados.mjs --environment=production` (solo lee; muestra la hora en UTC y en Bogotá y los últimos publicados).
