@@ -75,6 +75,10 @@ En desarrollo la caché se salta (autenticación básica) y no hay IndexNow; esa
 
 **En producción, 3-dic 14:00 UTC, con un artículo real** (`decoracion-de-san-valentin-con-globos`): las copias en caché caducaron a las 14:00:11; el cron lo publicó en el tick de las 14:00:46; a las 14:01:25 daba 200 con 6 anuncios y estaba en `/blog/`, en el sitemap y en el índice del pilar (85 s). El aviso automático a IndexNow recibió 429 de Bing; un reintento manual a las 14:05 dio 200. Si el 429 se repite, conviene un reintento dentro del aviso.
 
+## Salida de San Valentín en producción (3-dic-2026)
+
+Programado a las 14:00:00 UTC. El CMS lo dio por publicado a las 14:01:02 y a las 14:01:25 ya daba 200, con 6 anuncios, en `/blog/`, en el sitemap y en la guía principal. Bing respondió 429 al aviso de IndexNow: si se repite, conviene agregar un reintento.
+
 ## Operación
 
 - **Ver lo programado:** `node scripts/cms/programados.mjs --environment=production` (solo lee; muestra la hora en UTC y en Bogotá y los últimos publicados).
