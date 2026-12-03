@@ -3,9 +3,12 @@ import {productionGate,productionHost,isPrivateCmsRequest,type ProductionAccessE
 import {protectResponse} from './lib/staging-access';
 import {parseLegacyRedirects,resolvePublicRedirect} from './lib/legacy-redirects';
 import {hasPrivateCookies} from './lib/public-cache';
+import {notifyRecentPublications} from './lib/indexnow';
 import redirects from '../public/_redirects?raw';
 export {PluginBridge};
 const rules=parseLegacyRedirects(redirects);
+// EmDash publica lo programado y purga la caché; aparte, se avisa a IndexNow de lo publicado (docs/PUBLICACION-PROGRAMADA.md).
+const emdashScheduled=createScheduledHandler();
 export default {...handler,async fetch(request,env,ctx){
   const url=new URL(request.url);
   // Workers Cache keys by path, not hostname: a stored www→apex redirect would answer the apex URL itself.
@@ -33,4 +36,7 @@ export default {...handler,async fetch(request,env,ctx){
   if(url.pathname==='/robots.txt')return finish(new Response(`User-agent: *\nAllow: /\nAllow: /_emdash/api/media/file/\nDisallow: /_emdash/\nDisallow: /api/\nDisallow: /landing/\nSitemap: https://${productionHost}/sitemap-index.xml\n`,{headers:{'Content-Type':'text/plain; charset=utf-8'}}));
   if(!handler.fetch)return finish(new Response('Application unavailable',{status:503}));
   return finish(await handler.fetch(request,env,ctx));
-},scheduled:createScheduledHandler()} satisfies ExportedHandler<ProductionAccessEnv & {ASSETS:Fetcher}>;
+},scheduled(controller,env,ctx){
+  emdashScheduled(controller,env,ctx);
+  ctx.waitUntil(notifyRecentPublications(env.DB,productionHost,controller.scheduledTime).catch(error=>console.error('[indexnow]',error)));
+}} satisfies ExportedHandler<ProductionAccessEnv & {ASSETS:Fetcher;DB:D1Database}>;
