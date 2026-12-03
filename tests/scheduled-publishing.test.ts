@@ -128,12 +128,23 @@ test('la caché compartida no cruza la próxima publicación programada (la purg
  assert.match(snapshot,/scheduled_at IS NOT NULL AND deleted_at IS NULL AND scheduled_at>\?1/,'una programación atascada no apaga la caché');
 });
 
-test('los pilares listan las guías publicadas de su cluster (enlazado interno sin 404)',async()=>{
- const {clusterGuides}=await import('../src/lib/cluster-guides.ts');
- const mk=(id:string,cluster:string,title=id)=>({id,data:{cluster,title}}) as any;
- const pilar=mk('arco-de-globos','arcos-y-guirnaldas');
- const all=[pilar,mk('guirnalda-de-globos','arcos-y-guirnaldas','Guirnalda'),mk('estructura-para-arco-de-globos','arcos-y-guirnaldas','Estructura'),mk('globoflexia','globoflexia')];
- assert.deepEqual(clusterGuides(pilar,all).map((p:any)=>p.id),['estructura-para-arco-de-globos','guirnalda-de-globos']);
+test('pilares y guías madre listan solo sus guías publicadas (enlazado interno sin 404)',async()=>{
+ const {guidesIndex,hubDe,TEMAS}=await import('../src/lib/cluster-guides.ts');
+ const mk=(id:string,cluster:string,title=id,isPillar=false)=>({id,data:{cluster,title,isPillar}}) as any;
+ const pilar=mk('arco-de-globos','arcos-y-guirnaldas','Arco',true);
+ const hub=mk('decoracion-de-cumpleanos','ideas-por-ocasion','Cumpleaños');
+ const all=[pilar,hub,mk('guirnalda-de-globos','arcos-y-guirnaldas','Guirnalda'),mk('estructura-para-arco-de-globos','arcos-y-guirnaldas','Estructura'),mk('globoflexia','globoflexia'),mk('decoracion-con-globos-para-hombre','ideas-por-ocasion','Hombre'),mk('decoracion-navidena-con-globos','ideas-por-ocasion','Navidad')];
+ const p=guidesIndex(pilar,all,'Arcos y guirnaldas')!;
+ assert.equal(p.heading,'Todas las guías de arcos y guirnaldas');
+ assert.deepEqual(p.items.map((x:any)=>x.id),['estructura-para-arco-de-globos','guirnalda-de-globos']);
+ const h=guidesIndex(hub,all,'Ideas por ocasión')!;
+ assert.equal(h.heading,'Todas las guías de cumpleaños');
+ assert.deepEqual(h.items.map((x:any)=>x.id),['decoracion-con-globos-para-hombre'],'solo miembros del tema y solo los publicados');
+ assert.equal(guidesIndex(mk('globoflexia-x','globoflexia'),all,'Globoflexia'),null);
+ assert.equal(hubDe('toppers-para-torta'),'decoracion-de-cumpleanos');
+ const miembros=TEMAS.flatMap((t:any)=>t.miembros);
+ assert.equal(new Set(miembros).size,miembros.length,'cada artículo en un solo tema');
  const page=readFileSync('src/pages/blog/[slug]/index.astro','utf8');
- assert.match(page,/const guides = d\.isPillar \? clusterGuides\(post, all\) : \[\];/,'solo en pilares, solo con lo publicado (all = getPublishedPostCards)');
+ assert.match(page,/const guides = guidesIndex\(post, all, cluster\.name\);/,'all = getPublishedPostCards: solo lo publicado');
+ assert.match(readFileSync('src/lib/blog.ts','utf8'),/const hub = hubDe\(post\.id\);/,'los satélites enlazan su guía madre en «Sigue leyendo»');
 });
