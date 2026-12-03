@@ -48,14 +48,15 @@ export const AD_UNITS: Record<AdSpace, AdUnit> = {
 /**
  * Alto reservado (px) por espacio, en móvil y escritorio, para que el contenido no se mueva
  * (CLS) mientras llega el anuncio. Es un mínimo: un anuncio más alto crece hacia abajo.
+ * En móvil, el display a todo el ancho llega casi cuadrado (375×375 en un teléfono de 375 px).
  */
 export const AD_RESERVE: Record<AdSpace, { mobile: number; desktop: number }> = {
-  'articulo-arriba': { mobile: 280, desktop: 280 },
+  'articulo-arriba': { mobile: 360, desktop: 280 },
   'articulo-medio': { mobile: 280, desktop: 300 },
-  'articulo-final': { mobile: 280, desktop: 280 },
+  'articulo-final': { mobile: 360, desktop: 280 },
   'multiplex-final': { mobile: 620, desktop: 420 },
-  listado: { mobile: 280, desktop: 250 },
-  footer: { mobile: 280, desktop: 250 },
+  listado: { mobile: 360, desktop: 250 },
+  footer: { mobile: 360, desktop: 250 },
 };
 
 /** Densidad media en artículos: bloques intermedios según el largo. */
