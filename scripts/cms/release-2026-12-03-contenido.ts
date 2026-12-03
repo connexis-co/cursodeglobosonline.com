@@ -51,9 +51,10 @@ async function upload(file:string,name:string,alt:string){
 }
 
 {
- const list=await api('/_emdash/api/content/blog?locale=es&limit=200');
- const idBySlug=new Map<string,string>(list.items.map((x:{slug:string;id:string})=>[x.slug,x.id]));
- const statusBySlug=new Map<string,string>(list.items.map((x:{slug:string;status:string})=>[x.slug,x.status]));
+ const listed:{slug:string;id:string;status:string}[]=[];let cursor:string|undefined;
+ do{const page=await api(`/_emdash/api/content/blog?locale=es&limit=100${cursor?`&cursor=${encodeURIComponent(cursor)}`:''}`);listed.push(...page.items);cursor=page.nextCursor;}while(cursor);
+ const idBySlug=new Map<string,string>(listed.map(x=>[x.slug,x.id]));
+ const statusBySlug=new Map<string,string>(listed.map(x=>[x.slug,x.status]));
  const files=(await import('node:fs/promises')).readdir(`${DIR}/meta`);
  const slugs=(await files).filter(f=>f.endsWith('.json')).map(f=>f.replace(/\.json$/,'')).filter(s=>!only||only.includes(s)).sort();
  const metas:Meta[]=[];for(const slug of slugs)metas.push(JSON.parse(await readFile(`${DIR}/meta/${slug}.json`,'utf8')));
@@ -62,7 +63,8 @@ async function upload(file:string,name:string,alt:string){
   const md=await readFile(`${DIR}/${m.slug}.md`,'utf8');
   const errors=checkMeta(m,md);if(errors.length){log.push(`! ${m.slug}: ${errors.join('; ')}`);continue;}
   const dictamen=await readFile(`${DIR}/verificacion/${m.slug}.md`,'utf8').catch(()=>'');
-  if(!/\bPUBLICAR\b/.test(dictamen)||/NO PUBLICAR/.test(dictamen)){log.push(`! ${m.slug}: sin dictamen PUBLICAR del verificador; se salta`);continue;}
+  const veredicto=[...dictamen.matchAll(/^\**Dictamen:?\**:?\s*\**(NO PUBLICAR|PUBLICAR)/gim)].at(-1)?.[1]?.toUpperCase();
+  if(veredicto!=='PUBLICAR'){log.push(`! ${m.slug}: sin dictamen PUBLICAR del verificador (${veredicto??'no hay'}); se salta`);continue;}
   const fotos=Object.fromEntries(await Promise.all(m.images.map(async i=>{const f=`${DIR}/fotos/${m.slug}-${i.id}.webp`;return [i.id,await exists(f)?f:null] as const;})));
   const faltan=m.images.filter(i=>!fotos[i.id]&&(i.id==='hero'||md.includes(`<!--IMG:${i.id}-->`))).map(i=>i.id);
   if(faltan.length){log.push(`! ${m.slug}: faltan fotos ${faltan.join(', ')}; se salta`);continue;}

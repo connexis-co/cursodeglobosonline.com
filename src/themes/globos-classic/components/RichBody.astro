@@ -3,6 +3,7 @@ import { PortableText, type PortableTextProps } from 'emdash/ui';
 import GithubSlugger from 'github-slugger';
 import {plainText} from '@/lib/emdash-content';
 import RichHeading from './RichHeading.astro';
+import RichImage from './RichImage.astro';
 import AdSlot from './ads/AdSlot.astro';
 import {adUnit,IN_ARTICLE_RULES} from '@/lib/ads/config';
 import {planInArticle,splitBlocks,type PtBlock} from '@/lib/ads/placement';
@@ -12,7 +13,7 @@ interface Props {value:PortableTextProps['value'];
 const slugger=new GithubSlugger();
 const values=Array.isArray(Astro.props.value)?Astro.props.value:[Astro.props.value];
 const value=values.map(b=>b._type==='block'&&/^h[1-6]$/.test(String(b.style))?{...b,anchor:slugger.slug(plainText(b.children))}:b);
-const components={block:{h1:RichHeading,h2:RichHeading,h3:RichHeading,h4:RichHeading,h5:RichHeading,h6:RichHeading}};
+const components={block:{h1:RichHeading,h2:RichHeading,h3:RichHeading,h4:RichHeading,h5:RichHeading,h6:RichHeading},type:{image:RichImage}};
 // Los anclajes de los títulos se calculan sobre el cuerpo entero antes de cortarlo en tramos.
 const plan=Astro.props.ads?planInArticle(value as PtBlock[],IN_ARTICLE_RULES):null;
 const top=plan&&adUnit('articulo-arriba')?plan.top:null;

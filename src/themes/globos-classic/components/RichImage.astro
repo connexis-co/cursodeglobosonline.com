@@ -1,0 +1,18 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+/**
+ * Imagen dentro del cuerpo de un artículo (bloque `image` de EmDash). Usa las mismas variantes
+ * `/cdn-cgi/image` que el resto del sitio (`src/lib/image-transforms.ts`) en lugar del servicio de
+ * imágenes de Astro, que en desarrollo no sirve orígenes fuera de `image.domains`.
+ */
+const {node}=Astro.props;
+const asset=(node?.asset??{}) as {_ref?:string;url?:string;src?:string;meta?:{storageKey?:string}};
+const fromKey=(key?:string)=>key&&/^[\w.-]+$/.test(key)?`/_emdash/api/media/file/${key}`:'';
+const src=(typeof asset.url==='string'&&asset.url.startsWith('/_emdash/api/media/file/')?asset.url:'')||fromKey(asset.meta?.storageKey)||fromKey(asset._ref);
+const width=Number(node?.width)||undefined;
+const height=Number(node?.height)||undefined;
+---
+{src&&<figure class="my-8 overflow-hidden rounded-2xl bg-crema-200">
+  <ResponsiveImage {src} alt={node?.alt??''} width={width} height={height} sizes="(min-width: 1200px) 760px, calc(100vw - 48px)" maxWidth={width} class="h-auto w-full" />
+  {node?.caption&&<figcaption class="bg-white px-4 py-2 text-center text-sm text-ciruela-600">{node.caption}</figcaption>}
+</figure>}
