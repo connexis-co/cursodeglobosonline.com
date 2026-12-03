@@ -4,6 +4,20 @@
 
 ---
 
+# Sesión 2026-12-03 (segunda tanda) — Años del blog para 2026-2027
+
+JP pidió llevar a 2027 o a «2026-2027» los años que sirven de etiqueta de temporada, sin tocar datos fechados.
+
+- **En producción y en desarrollo** con `scripts/cms/release-2026-12-03-anios.ts --publish`. Los respaldos están en `.data/release-2026-12-03-anios/<entorno>/`. También se actualizaron el seed y los MDX de respaldo.
+- **Cambios:**
+  - Año Nuevo: H2 «Tendencias en globos para despedir 2026 y recibir 2027», título SEO «Decoración para Año Nuevo 2027 con globos…» y título de Discover con «números 2027».
+  - Navidad: «Tendencia 2026-2027» y «temporada navideña 2026-2027».
+  - Graduación: ejemplo «Generación 2027».
+- **Sin tocar, con su año real:** precios consultados en septiembre de 2026, catálogos 2026, Christmasworld (febrero de 2026), Pantone 2026 (Cloud Dancer), cortes de luz de Luz del Sur (marzo de 2026), House Digest (julio de 2026) y el informe de color 2026 de HICO. Tampoco se tocó la parada del látex de 2024.
+- No cambian URLs ni la fecha «Actualizado»: es un cambio de etiqueta, no de contenido.
+
+---
+
 # Sesión 2026-12-03 — AdSense en el blog
 
 JP pidió AdSense integrado y desplegado en sus sitios propios. Este sitio es de categoría «venta con blog»: anuncios solo en el blog, más un bloque de footer. Detalle y operación en [`docs/ADSENSE.md`](ADSENSE.md).
