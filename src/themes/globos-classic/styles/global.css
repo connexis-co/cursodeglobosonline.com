@@ -399,6 +399,16 @@
   .anuncio[data-adslot-collapsed] {
     display: none;
   }
+  /* Móvil: caja a todo el ancho de la pantalla, como una foto a sangre. Así el anuncio
+     adaptable (data-full-width-responsive) no se recorta ni se sale de la caja. */
+  @media (max-width: 767.98px) {
+    .anuncio__caja {
+      margin-inline: calc(50% - 50vw);
+      border-inline: 0;
+      border-radius: 0;
+      padding-inline: 0;
+    }
+  }
   @media (min-width: 768px) {
     .anuncio__caja {
       min-height: var(--ad-h-d);

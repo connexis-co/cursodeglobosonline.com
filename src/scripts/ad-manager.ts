@@ -8,8 +8,8 @@
  *   antes del push para que ningún push({}) suelto «robe» un bloque diferido.
  * - Salvaguarda: un bloque que quede pegado a un botón de compra, enlace de curso, WhatsApp o
  *   formulario no se pide.
- * - Un bloque sin anuncio se retira solo si está por debajo de la pantalla (sin saltos visibles);
- *   si está a la vista conserva su hueco discreto.
+ * - Un bloque sin anuncio se retira cuando no está a la vista (sin saltos visibles); si está a
+ *   la vista conserva su hueco discreto hasta que el lector se aleja.
  * - Solo pide anuncios en el dominio de producción y nunca para navegadores automatizados
  *   (tráfico inválido). `?ads_debug` lo fuerza en dev para revisar.
  */
@@ -78,11 +78,25 @@ function whenActivated(): Promise<void> {
   return new Promise((r) => document.addEventListener('prerenderingchange', () => r(), { once: true }));
 }
 
-const isBelowViewport = (el: HTMLElement): boolean => el.getBoundingClientRect().top > window.innerHeight;
+const isOutOfView = (el: HTMLElement): boolean => {
+  const r = el.getBoundingClientRect();
+  return r.top > window.innerHeight || r.bottom < 0;
+};
+
+/** Retira los bloques vacíos en cuanto dejan de verse (el scroll anchoring evita saltos). */
+const collapseWhenHidden = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) continue;
+    const slot = e.target as HTMLElement;
+    slot.dataset.adslotCollapsed = 'true';
+    collapseWhenHidden.unobserve(slot);
+  }
+});
 
 function retire(slot: HTMLElement, reason: string): void {
   slot.dataset.adslotState = reason;
-  if (isBelowViewport(slot)) slot.dataset.adslotCollapsed = 'true';
+  if (isOutOfView(slot)) slot.dataset.adslotCollapsed = 'true';
+  else collapseWhenHidden.observe(slot);
 }
 
 /** Distancia entre dos rectángulos (0 si se tocan). */
