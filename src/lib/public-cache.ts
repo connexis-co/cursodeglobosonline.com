@@ -27,6 +27,10 @@ export function publicCacheEligible(request:Request):boolean {
 export interface PublicCachePolicy {maxAge:number;swr:number}
 /** Publishing purges by tag, so freshness only bounds changes that never purge (votes, offers). */
 const HTML_POLICY:PublicCachePolicy={maxAge:3600,swr:86400};
+/** Lo programado ya venció y el cron lo publica en el minuto: copias cortas hasta que salga. */
+const DUE_POLICY:PublicCachePolicy={maxAge:30,swr:0};
+/** Una entrada programada que el cron no publicó en este plazo (rechazada por una política) deja de limitar la caché. */
+export const STUCK_SCHEDULE_MS=10*60_000;
 /** Missing URLs are mostly crawler noise; publishing a page purges these too. */
 const NOT_FOUND_POLICY:PublicCachePolicy={maxAge:600,swr:3600};
 
@@ -34,9 +38,12 @@ const NOT_FOUND_POLICY:PublicCachePolicy={maxAge:600,swr:3600};
  * Freshness for shared HTML. Neither the fresh nor the stale window may cross the start or end of
  * a published and verified promotion, so an expired offer is never served while revalidating.
  */
-export function publicCachePolicy(promotions:Record<string,unknown>[],status=200,now=Date.now()):PublicCachePolicy {
- const base=status===404?NOT_FOUND_POLICY:HTML_POLICY;
- let boundary=Infinity;
+export function publicCachePolicy(promotions:Record<string,unknown>[],status=200,now=Date.now(),nextPublication:number|null=null):PublicCachePolicy {
+ // El cron publica lo programado, pero su purga por etiqueta no llega a la caché de la zona
+ // (un Cron Trigger no tiene zona): la copia compartida tampoco puede cruzar la próxima salida.
+ const due=nextPublication!==null&&nextPublication<=now;
+ const base=due?DUE_POLICY:status===404?NOT_FOUND_POLICY:HTML_POLICY;
+ let boundary=nextPublication!==null&&!due?Math.floor((nextPublication-now)/1000):Infinity;
  for(const promotion of promotions){
   // D1 guarda los booleanos como 0/1.
   if(promotion.offerVerified!==true&&promotion.offerVerified!==1)continue;

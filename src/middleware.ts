@@ -1,6 +1,7 @@
 import {defineMiddleware} from 'astro:middleware';
 import {publicCacheEligible,publicCachePolicy,publicMutationRequiresPurge,mediaMutationRequiresPurge,
- publicMediaRequest,PUBLIC_CONTENT_TAGS,MEDIA_TAG,MEDIA_POLICY} from './lib/public-cache';
+ publicMediaRequest,PUBLIC_CONTENT_TAGS,MEDIA_TAG,MEDIA_POLICY,STUCK_SCHEDULE_MS} from './lib/public-cache';
+import {nextScheduledPublication} from './lib/cms/snapshot';
 import {readAll,rowData} from './lib/emdash-content';
 import {withRequestUrl} from './lib/promotions';
 
@@ -23,7 +24,8 @@ export const onRequest=defineMiddleware((context,next)=>withRequestUrl(context.u
  if(publicCacheEligible(context.request)&&(response.status===200||response.status===404)
    &&SHAREABLE_TYPE.test(response.headers.get('Content-Type')??'')
    &&!response.headers.has('Set-Cookie')&&!context.locals.user){
-  const policy=publicCachePolicy((await readAll('promotions')).map(rowData),response.status);
+  const [promotions,next]=await Promise.all([readAll('promotions'),nextScheduledPublication(STUCK_SCHEDULE_MS)]);
+  const policy=publicCachePolicy(promotions.map(rowData),response.status,Date.now(),next);
   if(policy.maxAge>0){
    context.cache.set({...policy,tags:PUBLIC_CONTENT_TAGS});response.headers.set('Cache-Control','no-cache');
    // Astro's route cache does not decorate the error page it renders for unmatched URLs.

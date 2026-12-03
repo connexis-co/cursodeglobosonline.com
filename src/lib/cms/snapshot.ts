@@ -56,6 +56,24 @@ function signature():Promise<string|null> {
  const result=computeSignature();if(context)signatures.set(context,result);return result;
 }
 
+/** Próxima `scheduled_at` de cualquier colección pública, sin las atascadas (ver STUCK_SCHEDULE_MS). */
+const NEXT_SCHEDULED_SQL='SELECT '+COLLECTIONS.map(c=>`(SELECT MIN(scheduled_at) FROM ec_${c} WHERE scheduled_at IS NOT NULL AND deleted_at IS NULL AND scheduled_at>?1) AS ${c}`).join(',');
+const nextScheduledByRequest=new WeakMap<object,Promise<number|null>>();
+export function nextScheduledPublication(stuckAfterMs:number):Promise<number|null> {
+ const context=getRequestContext();
+ const cached=context&&nextScheduledByRequest.get(context);if(cached)return cached;
+ const result=(async()=>{
+  if(!runtime.DB)return null;
+  try{
+   const {results}=await runtime.DB.prepare(NEXT_SCHEDULED_SQL).bind(new Date(Date.now()-stuckAfterMs).toISOString()).all();
+   const times=Object.values(results[0]??{}).filter((v):v is string=>typeof v==='string').map(v=>Date.parse(v)).filter(Number.isFinite);
+   return times.length?Math.min(...times):null;
+  }catch(error){console.error('[snapshot] next scheduled failed',error);return null;}
+ })();
+ if(context)nextScheduledByRequest.set(context,result);
+ return result;
+}
+
 const DATE='$$globosDate';
 function encode(value:unknown):string {
  return JSON.stringify(value,function(this:Record<string,unknown>,key,val){const original=this[key];return original instanceof Date?{[DATE]:original.toISOString()}:val;});

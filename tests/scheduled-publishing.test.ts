@@ -110,3 +110,20 @@ test('las imágenes del cuerpo usan las variantes /cdn-cgi/image del sitio, no e
  assert.match(image,/import ResponsiveImage from '\.\/ResponsiveImage\.astro'/);
  assert.match(image,/\/_emdash\/api\/media\/file\//);
 });
+
+test('la caché compartida no cruza la próxima publicación programada (la purga del cron no llega a la zona)',async()=>{
+ const {publicCachePolicy,STUCK_SCHEDULE_MS}=await import('../src/lib/public-cache.ts');
+ const now=Date.parse('2026-12-05T10:58:00Z');
+ assert.deepEqual(publicCachePolicy([],200,now,now+120_000),{maxAge:120,swr:0},'el índice caduca a la hora de salida');
+ assert.deepEqual(publicCachePolicy([],404,now,now+300_000),{maxAge:300,swr:0},'el 404 de la URL nueva también');
+ assert.deepEqual(publicCachePolicy([],200,now,now+30*60_000),{maxAge:1800,swr:0});
+ assert.deepEqual(publicCachePolicy([],200,now,now+2*86400_000),{maxAge:3600,swr:86400},'lejos de una salida, la política normal');
+ assert.deepEqual(publicCachePolicy([],200,now,now-5_000),{maxAge:30,swr:0},'vencida y sin publicar aún: copias de 30 s');
+ assert.deepEqual(publicCachePolicy([],200,now,null),{maxAge:3600,swr:86400});
+ assert.equal(STUCK_SCHEDULE_MS,600_000);
+ const middleware=readFileSync('src/middleware.ts','utf8');
+ assert.match(middleware,/nextScheduledPublication\(STUCK_SCHEDULE_MS\)/);
+ assert.match(middleware,/publicCachePolicy\(promotions\.map\(rowData\),response\.status,Date\.now\(\),next\)/);
+ const snapshot=readFileSync('src/lib/cms/snapshot.ts','utf8');
+ assert.match(snapshot,/scheduled_at IS NOT NULL AND deleted_at IS NULL AND scheduled_at>\?1/,'una programación atascada no apaga la caché');
+});
