@@ -28,7 +28,10 @@ export interface AdUnit {
   attrs: Record<string, string>;
 }
 
-const DISPLAY = { 'data-ad-format': 'auto', 'data-full-width-responsive': 'true' };
+// Display: el código de AdSense trae data-ad-format="auto"; aquí se limita a rectángulo u horizontal
+// para que en móvil no salgan anuncios verticales de una pantalla entera (se vio uno de 812 px en
+// /blog/ el 3-dic). Sigue siendo adaptable y a todo el ancho.
+const DISPLAY = { 'data-ad-format': 'rectangle, horizontal', 'data-full-width-responsive': 'true' };
 const IN_ARTICLE = { 'data-ad-layout': 'in-article', 'data-ad-format': 'fluid' };
 const MULTIPLEX = { 'data-ad-format': 'autorelaxed' };
 
