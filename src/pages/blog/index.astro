@@ -4,6 +4,7 @@ const BLOG_CLUSTERS = await getClusters();
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import PostCard from '@/components/blog/PostCard.astro';
+import AdSlot from '@/components/ads/AdSlot.astro';
 import { getPublishedPostCards, postUrl } from '@/lib/blog';
 import { breadcrumbSchema } from '@/lib/seo';
 import { SITE } from '@/lib/site';
@@ -17,6 +18,22 @@ const clusters = BLOG_CLUSTERS.map((c) => ({
     .filter((p) => p.data.cluster === c.slug)
     .sort((a, b) => Number(b.data.isPillar) - Number(a.data.isPillar)),
 })).filter((c) => c.posts.length > 0);
+
+// Bloque «listado» entre temas, cada ~6 tarjetas (tope 3). Nunca tras el último tema: ahí
+// empieza la llamada a los cursos.
+const LISTADO_EVERY = 6;
+const LISTADO_MAX = 3;
+const adAfter = new Set<number>();
+{
+  let cards = 0;
+  clusters.forEach((c, i) => {
+    cards += c.posts.length;
+    if (i < clusters.length - 1 && cards >= LISTADO_EVERY && adAfter.size < LISTADO_MAX) {
+      adAfter.add(i);
+      cards = 0;
+    }
+  });
+}
 
 const schemas = [
   {
@@ -47,6 +64,7 @@ const schemas = [
   description="Guías gratis de decoración con globos: arcos, guirnaldas, bouquets, globoflexia, materiales y cuánto cobrar. Paso a paso, con medidas y costos reales."
   pageType="blog"
   {schemas}
+  ads
 >
   <div class="contenedor pt-10 pb-20 lg:pt-14">
     <header class="max-w-3xl">
@@ -88,7 +106,8 @@ const schemas = [
             ))}
           </nav>
 
-          {clusters.map((c) => (
+          {clusters.map((c, i) => (
+            <>
             <section id={c.slug} class="mt-16 scroll-mt-28" aria-labelledby={`t-${c.slug}`}>
               <div class="flex flex-col gap-1 border-b border-crema-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -104,6 +123,8 @@ const schemas = [
                 ))}
               </div>
             </section>
+            {adAfter.has(i) && <AdSlot space="listado" class="mt-14" />}
+            </>
           ))}
 
           <section class="mt-20">

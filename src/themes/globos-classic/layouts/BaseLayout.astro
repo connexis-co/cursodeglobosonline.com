@@ -11,6 +11,9 @@ import Footer from '@/components/Footer.astro';
 import GeoToast from '@/components/GeoToast.astro';
 import BalloonFlock from '@/components/BalloonFlock.astro';
 import PromoBar from '@/components/PromoBar.astro';
+import AdSlot from '@/components/ads/AdSlot.astro';
+import AdsRuntime from '@/components/ads/AdsRuntime.astro';
+import { adUnit } from '@/lib/ads/config';
 import type { Country } from '@/lib/countries';
 import type { ArticleMeta } from '@/components/Seo.astro';
 import type { HreflangAlternate } from '@/lib/seo';
@@ -38,6 +41,9 @@ interface Props {
   ogType?: 'website' | 'article';
   article?: ArticleMeta;
   canonicalPath?: string;
+  /** Página editorial con anuncios (blog): bloque «footer» y carga diferida de AdSense.
+   *  Fichas, landings, portada, catálogo, contacto y legales NO lo activan. */
+  ads?: boolean;
 }
 
 const {
@@ -59,6 +65,7 @@ const {
   ogType,
   article,
   canonicalPath,
+  ads = false,
 } = Astro.props;
 
 const allSchemas = [organizationSchema(), websiteSchema(), ...schemas];
@@ -128,7 +135,13 @@ const emdashPage:PublicPageContext={url:Astro.url.href,path:Astro.url.pathname,l
     <main id="main">
       <slot />
     </main>
+    {ads && adUnit('footer') && (
+      <div class="contenedor pt-8 pb-14">
+        <AdSlot space="footer" class="anuncio--banda" />
+      </div>
+    )}
     <Footer {country} />
+    {ads && <AdsRuntime />}
     <GeoToast {pathAfterCountry} currentCode={country?.code} />
 
     <script>
