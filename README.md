@@ -24,6 +24,8 @@ npm run deploy:prod
 
 `npm run build` y `npm run deploy` corresponden a desarrollo. `build:prod` selecciona explícitamente `wrangler.production.jsonc`; cada desplegador valida los recursos de destino. Desplegar código **nunca** ejecuta el seed ni importa de nuevo el contenido.
 
+Anuncios (AdSense, solo en el blog): configuración única en `src/lib/ads/config.ts`. Detalle y operación en [`docs/ADSENSE.md`](docs/ADSENSE.md).
+
 ## Contenido y módulos
 
 - 4 cursos y 28 artículos, relacionados con autores, temas, países, ciudades y categorías.

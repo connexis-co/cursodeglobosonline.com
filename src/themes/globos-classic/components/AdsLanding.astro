@@ -47,8 +47,8 @@ const h1 = isMeta
   ? `Imagina cobrar por decorar las fiestas de tu ciudad`
   : `${d.title} — ${discountPct ? `${discountPct}% OFF hoy` : 'inscripción abierta'}`;
 const sub = isMeta
-  ? `El ${d.title} te lleva de cero a tus primeros pedidos: ${d.lessonsCount} videos paso a paso, certificado de estudios y acceso para siempre.`
-  : `${d.lessonsCount} videos paso a paso · Certificado de estudios · Acceso de por vida · Garantía de 7 días.`;
+  ? `El ${d.title} te lleva de cero a tus primeros pedidos: ${d.lessonsCount} videos paso a paso, certificado de finalización y acceso para siempre.`
+  : `${d.lessonsCount} videos paso a paso · Certificado de finalización · Acceso de por vida · Garantía de 7 días.`;
 // Meta: CTA concreto con la técnica («Quiero aprender globoflexia»), sin emoji como icono.
 // Todo en minúscula: los títulos llevan mayúscula a mitad («Bouquets de Globos»).
 const skill = d.title.replace(/^Curso de /i, '');
@@ -68,7 +68,7 @@ const trackParams = JSON.stringify({
 
 const incluye = [
   `${d.lessonsCount} lecciones en video, técnica en cámara`,
-  'Certificado de estudios con validez internacional',
+  'Certificado de finalización (curso libre, no es un título oficial)',
   'Acceso de por vida, desde celular o computador',
   'Tareas calificadas y asistencia académica',
   'Bonos prácticos incluidos',
@@ -102,8 +102,8 @@ const faqs = [
     a: 'Pagas en Hotmart (métodos locales de tu país) y el acceso llega a tu correo al instante.',
   },
   {
-    q: '¿El certificado es válido?',
-    a: 'Sí, es un certificado de estudios digital con validez internacional y verificación en línea.',
+    q: '¿Qué validez tiene el certificado?',
+    a: 'Es un certificado de finalización digital de un curso libre y privado, emitido a través de Hotmart. No es un título oficial ni equivale a educación formal.',
   },
   {
     q: '¿Y si no me gusta?',

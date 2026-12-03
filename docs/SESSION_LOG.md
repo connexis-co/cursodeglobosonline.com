@@ -4,6 +4,31 @@
 
 ---
 
+# Sesión 2026-12-03 — AdSense en el blog
+
+JP pidió AdSense integrado y desplegado en sus sitios propios. Este sitio es de categoría «venta con blog»: anuncios solo en el blog, más un bloque de footer. Detalle y operación en [`docs/ADSENSE.md`](ADSENSE.md).
+
+- **Estado: en producción.** Worker `092932ed` (antes `714439ba`, sin anuncios). Rama `feature/adsense-2026-12-03`, PR #29 fusionado en `feat/seo-diseno-globos-2026-11-11`.
+- **Antes de tocar nada:** los cambios del 20-nov (certificado honesto) y del 27-nov (fotos realistas) estaban en producción pero sin commit en `emdash-dev`. Quedaron guardados en el commit `79373c2`.
+- **Bloques:** `articulo-arriba`, hasta 3 `articulo-medio`, `articulo-final`, `multiplex-final`, `listado` (índice y autores) y `footer` (solo en el blog). Portada, fichas, landings, catálogo, contacto, legales y 404 no cargan nada.
+- **Verificado:** 52 pruebas y `astro check` sin errores. En producción, 14 URLs con la presencia o ausencia esperada de bloques. AdSense ya sirve en `articulo-arriba` y `articulo-final`; los bloques nuevos tardan en rellenarse. Lighthouse del artículo con CLS 0 (móvil 79 → 75/94/85 por ruido; escritorio 99 → 100). `ads.txt` en 200.
+- **Ojo al desplegar:** el árbol de `emdash-dev` debe traer esta rama; si no, el siguiente deploy quita los anuncios.
+
+---
+
+# Sesión 2026-11-20 — Certificado honesto
+
+Pedido desde certificadossena.net: el sitio prometía un «certificado de estudios con validez internacional» y respondía «Sí» a «¿El certificado es válido en {país}?». Lo que entrega Hotmart es un certificado de finalización de un curso libre, sin valor oficial. Con esa promesa, certificadossena.net no puede enlazar al sitio sin riesgo.
+
+- **Estado: en producción.** Worker `1ba3feec` (dev `cd85f040`). CMS de producción y de desarrollo corregidos con `scripts/cms/release-2026-11-20-certificado.ts --publish`. Respaldos en `.data/release-2026-11-20/<entorno>/`.
+- **Texto nuevo:** «certificado de finalización», emitido a través de Hotmart; «es de un curso libre: no es un título oficial ni equivale a educación formal». La FAQ por país pasa a «¿Qué validez tiene el certificado en {país}?».
+- **Código:** `CourseLanding.astro` (FAQ por país, sección del certificado, etiquetas), `[country]/index.astro`, `index.astro`, `AdsLanding.astro`, `CertificateShowcase.astro`, `seo.ts` (`educationalCredentialAwarded`), `site.ts`, `llms*.ts`, `blog/index.astro`, y el seed y el MDX de respaldo.
+- **CMS:** FAQ y entradilla de `inicio`, cuerpo de `nosotros` (no se tocó `source_body`) y FAQ de cuatro fichas.
+- **Verificado:** 46 pruebas y `astro check` sin errores. Rastreo de las 133 URLs del sitemap, más `llms.txt` y `llms-full.txt`: no queda «validez internacional», «certificado de estudios» ni «¿es válido en…?». Solo sigue la mención real a la certificación CBA de Qualatex en `/blog/decoracion-con-globos/`.
+- **Sin commit:** los cambios están en el árbol de trabajo de la rama `feat/seo-diseno-globos-2026-11-11`.
+
+---
+
 # Sesión 2026-11-11 (cuarta tanda) — Globos: agarrar y reventar, y repaso en celular
 
 JP pidió corregir en celular la posición de los globos y el aviso de ubicación («Parece que estás en…»), que salía cortado; y que los globos se puedan agarrar y reventar bien en escritorio y en celular (doble clic o doble toque, o moviéndolos muy fuerte).

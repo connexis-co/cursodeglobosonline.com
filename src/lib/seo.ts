@@ -143,7 +143,7 @@ export function courseSchema(c: CourseSchemaInput) {
     publisher: { '@id': ORG_ID },
     educationalCredentialAwarded: {
       '@type': 'EducationalOccupationalCredential',
-      name: 'Certificado de estudios',
+      name: 'Certificado de finalización (curso libre, no oficial)',
       credentialCategory: 'certificate',
     },
     hasCourseInstance: {

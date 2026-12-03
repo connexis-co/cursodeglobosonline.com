@@ -350,3 +350,68 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Anuncios (AdSense, src/lib/ads): nativos con el sitio, rótulo «Publicidad» y alto reservado
+   para que el texto no salte cuando llega el anuncio. */
+@layer components {
+  .anuncio {
+    display: block;
+    clear: both;
+  }
+  .articulo > .anuncio {
+    margin-block: 2.4em;
+  }
+  .anuncio__rotulo {
+    display: block;
+    margin-bottom: 0.45rem;
+    text-align: center;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-ciruela-400);
+  }
+  .anuncio__caja {
+    display: flex;
+    min-height: var(--ad-h-m);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--color-crema-200);
+    border-radius: 1rem;
+    background: var(--color-crema-100);
+    padding: 0.5rem;
+    text-align: center;
+  }
+  .anuncio__ins {
+    width: 100%;
+  }
+  .anuncio--banda {
+    border-top: 1px solid var(--color-crema-200);
+    padding-top: 2.5rem;
+  }
+  .anuncio--banda .anuncio__caja {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+  .anuncio[data-adslot-collapsed] {
+    display: none;
+  }
+  /* Móvil: caja a todo el ancho de la pantalla, como una foto a sangre. Así el anuncio
+     adaptable (data-full-width-responsive) no se recorta ni se sale de la caja. */
+  @media (max-width: 767.98px) {
+    .anuncio__caja {
+      margin-inline: calc(50% - 50vw);
+      border-inline: 0;
+      border-radius: 0;
+      padding-inline: 0;
+    }
+  }
+  @media (min-width: 768px) {
+    .anuncio__caja {
+      min-height: var(--ad-h-d);
+    }
+  }
+}
