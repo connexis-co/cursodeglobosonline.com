@@ -69,8 +69,8 @@ const geoFaqs = [
     a: `Sí. El curso es 100% online: pagas en Hotmart con métodos disponibles en ${country.name}, recibes el acceso al correo de inmediato y estudias desde el celular o el computador.`,
   },
   {
-    q: `¿El certificado es válido en ${country.name}?`,
-    a: `Sí. El certificado de estudios es digital, con validez internacional y verificación en línea, útil para tu portafolio y tus clientes en ${placeName}.`,
+    q: `¿Qué validez tiene el certificado en ${country.name}?`,
+    a: `Es un certificado de finalización de un curso libre y privado, emitido a través de Hotmart cuando completas las lecciones. No es un título oficial ni equivale a educación formal en ${country.name}: sirve como constancia para tu portafolio y para mostrar a tus clientes en ${placeName} que te formaste.`,
   },
   {
     q: `¿En qué moneda pago desde ${country.name}?`,
@@ -235,7 +235,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
             {d.hotmartRating && <span class="text-coral-400" aria-hidden="true">·</span>}
             <span>{d.lessonsCount} videos</span>
             <span class="text-coral-400" aria-hidden="true">·</span>
-            <span>Certificado de estudios</span>
+            <span>Certificado de finalización</span>
             <span class="text-coral-400" aria-hidden="true">·</span>
             <span>Acceso de por vida</span>
           </div>
@@ -465,7 +465,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
             <Icon name="play" class="text-coral-600" />{d.lessonsCount} videos · acceso de por vida
           </li>
           <li class="flex items-center gap-2">
-            <Icon name="birrete" class="text-coral-600" />Certificado de estudios
+            <Icon name="birrete" class="text-coral-600" />Certificado de finalización
           </li>
         </ul>
         <HotmartBadge class="mt-4" />
@@ -578,7 +578,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
       <SectionHeading
         eyebrow="Certificado"
         title={`Certificado del ${d.title}`}
-        lead="Completa el 100% de las lecciones y descarga tu certificado de estudios con validez internacional."
+        lead="Completa el 100% de las lecciones y descarga tu certificado de finalización, emitido a través de Hotmart. Es la constancia de un curso libre: no es un título oficial ni equivale a educación formal."
       />
       <ul class="mt-6 space-y-3 text-sm text-ciruela-600">
         <li class="flex items-start gap-2">

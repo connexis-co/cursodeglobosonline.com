@@ -2484,7 +2484,7 @@
             },
             {
               "q": "¿Recibo certificado al terminar?",
-              "a": "Sí. Al completar el curso obtienes un certificado de estudios con validez internacional, con tareas calificadas y asistencia académica durante el curso."
+              "a": "Sí. Al completar el curso obtienes un certificado de finalización (curso libre, no es un título oficial), con tareas calificadas y asistencia académica durante el curso."
             },
             {
               "q": "¿Cómo accedo al curso después de pagar?",
@@ -83669,7 +83669,7 @@
             },
             {
               "q": "¿El certificado tiene validez?",
-              "a": "Al completar cada curso recibes un certificado de estudios con validez internacional, con tareas calificadas durante el curso. Sirve para tu portafolio y para generar confianza con clientes."
+              "a": "Al completar cada curso recibes un certificado de finalización, emitido a través de Hotmart, con tareas calificadas durante el curso. Es de un curso libre: no es un título oficial ni equivale a educación formal. Sirve para tu portafolio y para generar confianza con clientes."
             },
             {
               "q": "¿Necesito materiales costosos para empezar?",
