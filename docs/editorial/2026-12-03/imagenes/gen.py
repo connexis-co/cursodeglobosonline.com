@@ -11,7 +11,7 @@ se reintenta el mismo modelo por OpenRouter.
 import base64, concurrent.futures as cf, csv, datetime, fcntl, json, os, sys, time, urllib.error, urllib.request
 B = os.path.dirname(os.path.abspath(__file__))
 G = 'https://generativelanguage.googleapis.com/v1beta/'
-CSV, TOPE = os.path.join(B, 'gasto.csv'), 25.0
+CSV, TOPE = os.path.join(B, "gasto.csv"), 40.0
 TAR = {'gemini-3.1-flash-image': (1.5e-6, 30e-6, 7.5e-6, {'1K': .0336, '2K': .0504, '4K': .113}),
        'gemini-nano-banana-2.1': (1.5e-6, 30e-6, 7.5e-6, {'1K': .0336, '2K': .0504, '4K': .113}),
        'gemini-3-pro-image': (2e-6, 120e-6, 12e-6, {'1K': .134, '2K': .134, '4K': .24})}

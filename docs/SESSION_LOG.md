@@ -4,6 +4,18 @@
 
 ---
 
+# Sesión 2026-12-03 (cuarta tanda) — Fase 2: 12 artículos más, 12 refuerzos, afiliados y guías madre
+
+Pedido de la sesión coordinadora (JP dormía): ritmo constante hasta febrero, refuerzo de los 12 artículos fuertes, enlazado por tema, criterios de Discover, afiliados del PR #32 sin duplicar y comprobación de punta a punta.
+
+- **Código (PR #38, #39, #40, en producción `b6740761`):** PR #32 de afiliados integrado (apagado sin IDs; `ARTICULOS` con 77 artículos y 26 productos). Guías madre por tema (`src/lib/cluster-guides.ts`): los pilares y las guías de cumpleaños, grados y bebé cierran con «Todas las guías de …» (solo lo publicado) y cada satélite muestra su guía madre primero en «Sigue leyendo». Banderín para imprimir en `public/descargas/`. `scripts/cms/refuerzo.ts` (refuerzos como revisiones programadas, con `--rehacer`). `reprogramar.mjs` mueve también la fecha visible. IndexNow avisa también los refuerzos. Pruebas 73/73.
+- **Contenido:** 12 artículos nuevos con verificación adversaria y fotos con juez (13-dic a 2-feb; Día del Padre pasa al 4-feb) y 12 refuerzos programados del 5 al 30-dic a las 11:30 UTC. Enero queda con 18 artículos nuevos y la primera semana de febrero con 2. Todo en `docs/editorial/2026-12-03/` (`ANEXO-fase2.md`, `BRIEF-refuerzos.md`, `refuerzos/`, `imagenes/FASE2.md`).
+- **Arreglado en producción de paso:** 5 artículos publicados mostraban sus tablas como texto con barras (Año Nuevo, para hombre, cuánto cobrar, burbuja decorados, globos largos): se volvieron a convertir desde su fuente tras comprobar que el texto coincidía palabra por palabra. «Tanque de helio» mostraba como fecha el 5-dic (futura): corregida al 3-dic.
+- **Pendiente de JP:** IDs de afiliado (ver `docs/AFILIADOS.md`); Ubersuggest y Search Console siguen sin sesión.
+- **Informe:** `connexis.co/docs/informes/2026-12-03-adsense/globos-contenido.md` y el calendario día por día en `globos-calendario-editorial.md`.
+
+---
+
 # Sesión 2026-12-03 (tercera tanda) — Estudio de palabras clave, 32 artículos programados y publicación automática
 
 JP pidió un estudio a fondo de qué publicar y al menos 30 artículos curados programados para diciembre de 2026 y enero de 2027, con publicación automática.

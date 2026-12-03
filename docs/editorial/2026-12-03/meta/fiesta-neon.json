@@ -1,0 +1,68 @@
+{
+  "slug": "fiesta-neon",
+  "title": "Fiesta neón con globos: qué brilla con luz negra y cuántas lámparas poner",
+  "seoTitle": "Fiesta neón: globos que brillan y cuánta luz negra usar",
+  "discoverTitle": "Fiesta neón con globos: cuáles brillan de verdad con luz negra y cuántas lámparas necesita tu sala",
+  "description": "Fiesta neón con globos: cuáles brillan con luz negra, lámpara de 365 o 395 nm, cuántas por metro cuadrado, guirnalda y arco con cantidades y seguridad UV.",
+  "primary": "fiesta neon",
+  "keywords": [
+    "fiesta neon",
+    "decoracion neon",
+    "fiesta neon ideas",
+    "fiesta temática neon",
+    "decoracion globos neon",
+    "arco de globos neon",
+    "como decorar una fiesta neon en casa",
+    "decoracion neon para hombre",
+    "globos neon sempertex"
+  ],
+  "pillar": "decoracion-con-globos",
+  "course": "curso-de-decoracion-con-globos",
+  "related": [
+    "guirnalda-de-globos",
+    "arco-de-globos",
+    "decoracion-con-globos-para-hombre"
+  ],
+  "faqs": [
+    {
+      "q": "¿Los globos neón brillan en la oscuridad sin lámpara?",
+      "a": "No. Los globos neón son fluorescentes: necesitan luz ultravioleta para brillar. A oscuras y sin lámpara no se ven, y con luz normal son globos de color fuerte."
+    },
+    {
+      "q": "¿Qué luz negra es mejor, de 365 o de 395 nm?",
+      "a": "La de 365 nm. Según Waveform Lighting, la fluorescencia es más fuerte en ese punto y se ve menos luz morada. La de 395 nm es más barata, pero da menos efecto y deja un tono morado."
+    },
+    {
+      "q": "¿Es peligrosa la luz negra para los ojos?",
+      "a": "En uso normal, el riesgo es bajo: el Ejército de EE. UU. concluyó que las lámparas y linternas UV-A que evaluó no causan lesiones si no hay exposiciones largas o repetidas. No la apuntes a la cara ni mires el LED de frente. Los aparatos UV-C de desinfección son otra cosa: la FDA advierte que algunos lastiman ojos y piel en segundos, y no se usan en fiestas."
+    },
+    {
+      "q": "¿Cómo decorar una fiesta neón en casa con poco presupuesto?",
+      "a": "Concentra todo en un fondo: tela negra, guirnalda de 2 m con 65 globos neón y una lámpara que cubra la sala. Los centros de mesa pueden ser cinco globos R-5 por mesa. Prueba los colores antes de comprar todos."
+    }
+  ],
+  "publishAt": "2027-01-10T11:00:00Z",
+  "heroAlt": "Guirnalda de globos neón amarillos, verdes, fucsias, azules y naranjas que brilla con luz negra sobre una tela negra en una sala a oscuras",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "scene": "Sala de una casa casi a oscuras, de noche. Tela negra lisa colgada de pared a pared; delante, una guirnalda orgánica de globos de látex en cinco colores neón (amarillo, verde, fucsia, azul y naranja) en tres tamaños (5, 12 y 18 pulgadas), inflados con aire y sujetos a la tela en una diagonal amplia. Los globos brillan intensamente por fluorescencia bajo dos lámparas de luz negra UV colocadas en el piso a los lados de la tela, fuera de cuadro o apenas visibles como barras oscuras con resplandor violeta tenue en el suelo. A un lado, una mesa baja con tres vasos transparentes de agua tónica que brillan en azul claro. Sin personas, sin texto, sin números, sin logos.",
+      "alt": "Guirnalda de globos neón amarillos, verdes, fucsias, azules y naranjas que brilla con luz negra sobre una tela negra en una sala a oscuras"
+    },
+    {
+      "id": "1",
+      "aspect": "3:2",
+      "scene": "Vista lateral de un montaje a media luz: la parte baja de una guirnalda de globos neón sobre tela negra y, en el piso, dos lámparas de luz negra (una barra LED corta y un tubo fluorescente con su carcasa), separadas a los lados y apuntando hacia arriba y hacia el centro de la guirnalda. Se nota el haz violeta tenue en el piso y los globos encendidos de forma pareja, sin zonas oscuras. Sobre una caja negra al lado, tres paquetes cerrados de globos sin inflar, transparentes y sin etiquetas legibles. Sin personas, sin texto ni logos.",
+      "alt": "Dos lámparas de luz negra en el piso, a los lados de una guirnalda de globos neón, apuntando hacia arriba para evitar zonas oscuras",
+      "caption": "Dos lámparas desde los lados evitan las zonas apagadas."
+    },
+    {
+      "id": "2",
+      "aspect": "3:2",
+      "scene": "Centro de mesa bajo sobre un mantel negro, en una sala oscura iluminada solo con luz negra: cinco globos de látex neón de 5 pulgadas (verde, fucsia, amarillo, naranja y azul) pegados en racimo alrededor de la base de un frasco transparente, todos brillando por fluorescencia. Junto al centro, dos vasos transparentes con agua tónica que brilla en azul. Al fondo, desenfocada, la guirnalda neón encendida. Sin personas, sin texto ni logos.",
+      "alt": "Centro de mesa con cinco globos neón de 5 pulgadas y dos vasos de agua tónica que brillan en azul con luz negra",
+      "caption": "Cinco globos R-5 por mesa; el agua tónica brilla en azul."
+    }
+  ]
+}

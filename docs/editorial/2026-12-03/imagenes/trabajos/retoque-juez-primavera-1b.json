@@ -1,0 +1,4 @@
+[
+ {"out": "cand/decoracion-de-primavera-con-globos/1_ed3.png", "refs": ["cand/decoracion-de-primavera-con-globos/1_ed2.png"], "aspecto": "3:2", "modelo": "gemini-3.1-flash-image", "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only make the three uninflated long balloons (lilac, yellow and green, lying vertically between the piles of deflated balloons and the pink flower) about half as wide as they are now, so each is a thin, flat, limp latex strip roughly a quarter of the width of the deflated round balloons next to them. Keep for each one the small rolled lip at the top end and the closed rounded tip at the bottom end, the same length, colors and positions, slightly wavy. Change nothing else in the image. No text, no logos."}
+]

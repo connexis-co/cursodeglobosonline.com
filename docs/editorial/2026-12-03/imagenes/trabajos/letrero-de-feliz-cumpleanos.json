@@ -1,0 +1,44 @@
+[
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/hero_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 50mm lens at f/1.8, very shallow depth of field, camera at table height, warm natural daylight from a window on the right, neutral-warm white balance, subtle sensor grain, slightly imperfect casual framing. A living room decorated for a birthday, photographed from one end of a long light cream wall with the camera almost parallel to the wall. In the sharp foreground: the corner of a table with a white tablecloth, a simple real cake covered in smooth white buttercream on a plain white cake stand, and a small stack of plain white plates. Behind it, strongly out of focus, two rows of shiny gold foil balloon pieces, each about 40 cm tall, hang from a thin string on the wall, a short row above and a longer row below. Because of the steep angle they are seen almost exactly edge-on, as a receding sequence of thin, narrow golden slivers and soft bokeh highlights going away into the distance; their outlines cannot be made out at all and they read only as glittering gold strips. Below them a small organic garland of white and gold latex balloons runs diagonally along the wall, also out of focus. The window light makes sparkles on the gold foil. No people, no candles. Composition: horizontal 16:9, the cake in the left or center third and sharp, the wall with the gold foil receding toward the right side of the frame, everything on the wall blurred. Absolutely no readable letters, words, numbers, logos, watermarks, labels or printed patterns anywhere; no shape on the wall can be recognized as a letter. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/1_a.png",
+  "prompt": "Real photograph, close-up with a full-frame camera and a 90mm lens at f/3.5, soft warm daylight from a window, subtle sensor grain. Close-up of the narrow flat tail of a gold foil balloon that is half inflated, seen from the side and from behind so that the overall shape of the balloon is cut off by the frame and cannot be recognized: only a section of crinkled shiny gold foil with soft wrinkles and warm reflections, and the thin flat transparent self-sealing valve sleeve sticking out of the tail. A plain white paper drinking straw is inserted a short way into the flat valve. The thumb and index finger of one adult hand pinch the valve against the straw; short clean natural nails, no rings, only those two fingers and part of the hand visible. Background a neutral light, softly blurred wall. Composition: horizontal 4:3, the straw, valve and fingers sharp in the center. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere; the foil and the straw are completely plain. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/2_a.png",
+  "prompt": "Real photograph, top-down overhead shot with a full-frame camera and a 35mm lens at f/5.6, soft natural window daylight, neutral white balance, subtle sensor grain. A light natural wood floor. A section of a row of cut-out paper pennant flags, each a triangle about 15 cm wide and 20 cm tall, lying face down so only their completely blank plain white backs are visible, pointed ends toward the bottom of the frame, each with its top tab folded over and a natural jute twine running through the folds, evenly spaced a few centimeters apart. Beside them: a ball of jute twine, a pair of scissors with plain grey handles, a plain unmarked steel straightedge, a plain white glue stick without any label, and a closed round retractable tape measure in a plain grey case with only a short end of the tape pulled out, its markings out of view. Composition: horizontal 3:2, the pennants running diagonally across the frame, objects tidy, a margin of floor around them. Absolutely no text, letters, numbers, ruler markings, logos, watermarks, labels or printed patterns anywhere; every object is completely plain. No people, no hands. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/hero_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 50mm lens at f/1.8, very shallow depth of field, camera at table height, warm natural daylight from a window on the right, neutral-warm white balance, subtle sensor grain, slightly imperfect casual framing. A living room decorated for a birthday, photographed from one end of a long light cream wall with the camera almost parallel to the wall. In the sharp foreground: the corner of a table with a white tablecloth, a simple real cake covered in smooth white buttercream on a plain white cake stand, and a small stack of plain white plates. Behind it, strongly out of focus, two rows of shiny gold foil balloon pieces, each about 40 cm tall, hang from a thin string on the wall, a short row above and a longer row below. Because of the steep angle they are seen almost exactly edge-on, as a receding sequence of thin, narrow golden slivers and soft bokeh highlights going away into the distance; their outlines cannot be made out at all and they read only as glittering gold strips. Below them a small organic garland of white and gold latex balloons runs diagonally along the wall, also out of focus. The window light makes sparkles on the gold foil. No people, no candles. Composition: horizontal 16:9, the cake in the left or center third and sharp, the wall with the gold foil receding toward the right side of the frame, everything on the wall blurred. Absolutely no readable letters, words, numbers, logos, watermarks, labels or printed patterns anywhere; no shape on the wall can be recognized as a letter. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/1_b.png",
+  "prompt": "Real photograph, close-up with a full-frame camera and a 90mm lens at f/3.5, soft warm daylight from a window, subtle sensor grain. Close-up of the narrow flat tail of a gold foil balloon that is half inflated, seen from the side and from behind so that the overall shape of the balloon is cut off by the frame and cannot be recognized: only a section of crinkled shiny gold foil with soft wrinkles and warm reflections, and the thin flat transparent self-sealing valve sleeve sticking out of the tail. A plain white paper drinking straw is inserted a short way into the flat valve. The thumb and index finger of one adult hand pinch the valve against the straw; short clean natural nails, no rings, only those two fingers and part of the hand visible. Background a neutral light, softly blurred wall. Composition: horizontal 4:3, the straw, valve and fingers sharp in the center. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere; the foil and the straw are completely plain. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/2_b.png",
+  "prompt": "Real photograph, top-down overhead shot with a full-frame camera and a 35mm lens at f/5.6, soft natural window daylight, neutral white balance, subtle sensor grain. A light natural wood floor. A section of a row of cut-out paper pennant flags, each a triangle about 15 cm wide and 20 cm tall, lying face down so only their completely blank plain white backs are visible, pointed ends toward the bottom of the frame, each with its top tab folded over and a natural jute twine running through the folds, evenly spaced a few centimeters apart. Beside them: a ball of jute twine, a pair of scissors with plain grey handles, a plain unmarked steel straightedge, a plain white glue stick without any label, and a closed round retractable tape measure in a plain grey case with only a short end of the tape pulled out, its markings out of view. Composition: horizontal 3:2, the pennants running diagonally across the frame, objects tidy, a margin of floor around them. Absolutely no text, letters, numbers, ruler markings, logos, watermarks, labels or printed patterns anywhere; every object is completely plain. No people, no hands. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

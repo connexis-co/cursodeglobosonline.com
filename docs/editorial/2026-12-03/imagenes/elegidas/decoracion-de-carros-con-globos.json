@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-de-carros-con-globos/hero_g.png",
+  "slug": "decoracion-de-carros-con-globos",
+  "id": "hero",
+  "aspect": "16:9",
+  "crop": [
+   286,
+   310,
+   2466,
+   1536
+  ]
+ }
+]

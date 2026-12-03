@@ -13,7 +13,8 @@
  *   <!-- antes de: ## Título exacto -->      inserta justo antes de ese título
  *   (con ### para un H3: «al final de» un H3 inserta antes del siguiente H2 o H3)
  *
- * Uso: node --import tsx scripts/cms/refuerzo.ts --environment=production --slug=<slug> [--publish]
+ * Uso: node --import tsx scripts/cms/refuerzo.ts --environment=production --slug=<slug> [--publish] [--rehacer]
+ * --rehacer vuelve a armar un refuerzo ya programado (desde el respaldo de la versión publicada) y lo reprograma.
  * Sin --publish solo valida y muestra el resumen.
  */
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
@@ -86,9 +87,14 @@ if(import.meta.url===`file://${process.argv[1]}`){
  if(publish&&!/^Dictamen: PUBLICAR/m.test(verif))throw Error(`${slug}: falta verificacion/refuerzo-${slug}.md con «Dictamen: PUBLICAR»`);
  const at=new Date(cfg.at);if(Number.isNaN(+at))throw Error('Fecha inválida');
  const {api,json}=await adminApi(environment);
+ const rehacer=process.argv.includes('--rehacer');
  const cur=await api(`/_emdash/api/content/blog/${slug}?locale=es`);
  if(cur.item.status!=='published')throw Error(`${slug} no está publicado (${cur.item.status})`);
- if(cur.item.draftRevisionId)throw Error(`${slug} ya tiene un borrador pendiente: revísalo en el panel`);
+ // --rehacer: el refuerzo ya está programado y se vuelve a armar desde la versión publicada que se respaldó al cargarlo.
+ const antes=rehacer?JSON.parse(await readFile(`.data/refuerzos/${environment}/${slug}-antes.json`,'utf8')):cur;
+ if(rehacer&&!cur.item.draftRevisionId)throw Error(`${slug} no tiene un refuerzo pendiente que rehacer`);
+ if(rehacer&&antes.item.liveRevisionId!==cur.item.liveRevisionId)throw Error(`${slug}: la versión publicada cambió desde la carga del refuerzo`);
+ if(!rehacer&&cur.item.draftRevisionId)throw Error(`${slug} ya tiene un borrador pendiente: revísalo en el panel o usa --rehacer`);
  // enlaces internos: publicados o que salen antes de la fecha del refuerzo
  const list:any[]=[];let cursor:string|undefined;
  do{const r=await api(`/_emdash/api/content/blog?locale=es&limit=100${cursor?`&cursor=${encodeURIComponent(cursor)}`:''}`);list.push(...(r.items??r));cursor=r.nextCursor;}while(cursor);
@@ -96,14 +102,14 @@ if(import.meta.url===`file://${process.argv[1]}`){
  const malos=internalLinks(md).filter(u=>!((when.get(u)??Infinity)<+at));
  if(malos.length)throw Error(`Enlaces que no existen o salen después del ${cfg.at}: ${malos.join(', ')}`);
  const inserciones=parseInserciones(md);
- const body=applyRefuerzo(cur.item.data.body,inserciones,cfg.reemplazos??[],`r${at.toISOString().slice(5,10).replace('-','')}_`);
- const kw=[...(cur.item.data.keywords??[])];for(const k of cfg.keywordsAdd??[])if(!kw.some((x:any)=>x.text===k))kw.push({text:k});
- const data={...cur.item.data,body,keywords:kw,editorial_updated_at:at.toISOString(),...(cfg.faqs?{faqs:cfg.faqs}:{}),...(cfg.description?{description:cfg.description}:{})};
+ const body=applyRefuerzo(antes.item.data.body,inserciones,cfg.reemplazos??[],`r${at.toISOString().slice(5,10).replace('-','')}_`);
+ const kw=[...(antes.item.data.keywords??[])];for(const k of cfg.keywordsAdd??[])if(!kw.some((x:any)=>x.text===k))kw.push({text:k});
+ const data={...antes.item.data,body,keywords:kw,editorial_updated_at:at.toISOString(),...(cfg.faqs?{faqs:cfg.faqs}:{}),...(cfg.description?{description:cfg.description}:{})};
  const palabras=(b:Block[])=>b.map(plain).join(' ').split(/\s+/).filter(Boolean).length;
- console.log(`${slug}: ${inserciones.length} secciones, ${cfg.reemplazos?.length??0} reemplazos, +${palabras(body)-palabras(cur.item.data.body)} palabras, ${kw.length-(cur.item.data.keywords?.length??0)} palabras clave nuevas, FAQ ${cfg.faqs?.length??'sin cambio'}, sale ${at.toISOString()}`);
+ console.log(`${slug}${rehacer?' (rehecho)':''}: ${inserciones.length} secciones, ${cfg.reemplazos?.length??0} reemplazos, +${palabras(body)-palabras(antes.item.data.body)} palabras, ${kw.length-(antes.item.data.keywords?.length??0)} palabras clave nuevas, FAQ ${cfg.faqs?.length??'sin cambio'}, sale ${at.toISOString()}`);
  if(!publish)process.exit(0);
  await mkdir(`.data/refuerzos/${environment}`,{recursive:true});
- await writeFile(`.data/refuerzos/${environment}/${slug}-antes.json`,JSON.stringify(cur,null,1));
+ if(!rehacer)await writeFile(`.data/refuerzos/${environment}/${slug}-antes.json`,JSON.stringify(cur,null,1));
  await api(`/_emdash/api/content/blog/${cur.item.id}?locale=es`,json('PUT',{_rev:cur._rev,data}));
  const fresh=await api(`/_emdash/api/content/blog/${slug}?locale=es`);
  if(+at<=Date.now())await api(`/_emdash/api/content/blog/${cur.item.id}/publish?locale=es`,json('POST',{_rev:fresh._rev}));

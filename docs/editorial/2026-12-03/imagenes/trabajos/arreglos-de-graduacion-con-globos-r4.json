@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/arreglos-de-graduacion-con-globos/hero_ed3.png",
+  "refs": [
+   "cand/arreglos-de-graduacion-con-globos/hero_ed2.png"
+  ],
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only replace the gold tissue tassel under the clear bubble balloon on the right with a short, straight, taut thin white ribbon running from the bubble's sealed neck straight down to a small round gold balloon weight sitting on the center of the white column top. Keep the bubble's size, height, gold confetti and reflections exactly as they are, and keep everything else in the image unchanged. No text, no letters or numbers, no logos."
+ },
+ {
+  "out": "cand/arreglos-de-graduacion-con-globos/1_ed2.png",
+  "refs": [
+   "cand/arreglos-de-graduacion-con-globos/1_ed.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only rearrange the loose end of the white satin ribbon next to the ribbon roll: make it a short, straight tail lying flat toward the lower right of the roll, not looping around the roll, so the roll and ribbon do not form any shape resembling a digit or letter. Keep the roll, the four sticks with cups and every other object exactly as they are. No text, no logos."
+ }
+]
