@@ -34,7 +34,7 @@ Las pruebas `tests/scheduled-publishing.test.ts` fijan ese contrato (cron en los
 | 10:37:46 | Tick del cron: `[scheduled] Published 1 scheduled item(s)`; `publishedAt` = 10:37:00 |
 | 10:38:00-10:38:13 | **Fallo:** el CMS lo da por publicado, pero la URL sigue en 404 desde caché (`age: 300`) y `/blog/` y el sitemap sin el artículo. La purga del cron no llega a la caché de la zona |
 | 10:39:46 | Aviso a IndexNow, una sola vez, según lo previsto: `api.indexnow.org` respondió 429 (luego se pasó a `bing.com/indexnow`, que responde 200) |
-| ~10:45 | Desplegado el arreglo (PR #35, versión `9e9bd202`): artículo 200 con 7 bloques de anuncio, `FAQPage` y `BlogPosting`, 2 imágenes internas por `/cdn-cgi/image` (200), presente en `/blog/` y en `/sitemaps/sitemap-blog.xml` |
+| 10:41 | Desplegado el arreglo (PR #35, versión `9e9bd202`): artículo 200 con 7 bloques de anuncio, `FAQPage` y `BlogPosting`, 2 imágenes internas por `/cdn-cgi/image` (200), presente en `/blog/` y en `/sitemaps/sitemap-blog.xml` |
 
 **Segunda demostración, ya con el arreglo y sin tocar nada** (`tanque-de-helio-para-globos`, adelantado del 5-dic a las 10:54:00 UTC con `scripts/cms/reprogramar.mjs`):
 
