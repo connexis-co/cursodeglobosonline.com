@@ -52,6 +52,7 @@ test('IndexNow consulta solo lo publicado en la ventana y no llama si no hay nad
  assert.deepEqual(await notifyRecentPublications(db(['globos-metalicos','../malo']),'cursodeglobosonline.com',Date.parse('2026-12-05T11:02:00Z'),fetcher),['globos-metalicos']);
  assert.equal(sent,1);
  assert.match(String(calls[0]![0]),/status='published'.*published_at>=\?1 AND published_at<\?2/s);
+ assert.match(String(calls[0]![0]),/editorial_updated_at>=\?1 AND editorial_updated_at<\?2/,'los refuerzos programados también avisan');
  assert.deepEqual(calls[0]!.slice(1),['2026-12-05T11:00:00.000Z','2026-12-05T11:01:00.000Z']);
 });
 

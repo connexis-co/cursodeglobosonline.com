@@ -3,7 +3,8 @@
  *
  * Corre en el `scheduled()` del Worker de producción, **aparte** del manejador de EmDash: no toca el
  * camino que publica ni la purga de caché. En cada minuto T avisa de los artículos con
- * `published_at` en [T−2 min, T−1 min): así cada URL se envía una sola vez, un minuto después de
+ * `published_at` en [T−2 min, T−1 min), o con `editorial_updated_at` en esa ventana (un refuerzo
+ * programado: la fila solo trae la fecha nueva cuando la revisión ya salió). Así cada URL se envía una sola vez, un minuto después de
  * que el barrido la publicó, y nunca antes de que exista. Si el cron se salta un minuto, ese aviso se
  * pierde; el sitemap sigue siendo la fuente de verdad. Bing (que alimenta la búsqueda de ChatGPT y
  * Copilot), Yandex, Seznam, Naver y Yep comparten los envíos. Google no usa IndexNow.
@@ -24,7 +25,7 @@ interface Db{prepare(sql:string):{bind(...values:unknown[]):{all():Promise<{resu
 
 export async function recentlyPublishedPosts(db:Db,window:PublicationWindow):Promise<string[]>{
  const {results}=await db.prepare(
-  "SELECT slug FROM ec_blog WHERE status='published' AND deleted_at IS NULL AND locale='es' AND published_at>=?1 AND published_at<?2 ORDER BY published_at"
+  "SELECT slug FROM ec_blog WHERE status='published' AND deleted_at IS NULL AND locale='es' AND ((published_at>=?1 AND published_at<?2) OR (editorial_updated_at>=?1 AND editorial_updated_at<?2)) ORDER BY published_at"
  ).bind(window.from,window.to).all();
  return results.map(r=>String(r.slug)).filter(s=>/^[a-z0-9-]+$/.test(s));
 }
