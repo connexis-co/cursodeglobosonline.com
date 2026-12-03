@@ -1,0 +1,93 @@
+---
+/**
+ * «Lo que necesitas para este montaje»: productos con enlace de afiliado según el país del lector.
+ *
+ * - No se renderiza si no hay ningún programa encendido (src/lib/afiliados/config.ts) o si el
+ *   artículo no tiene productos asignados (src/lib/afiliados/productos.ts).
+ * - Sale oculto y el script lo muestra solo si hay al menos un producto con enlace para el país
+ *   del lector. Las páginas se cachean, por eso la elección se hace en el navegador.
+ * - `data-afiliados` está en la lista protegida del ad-manager: ningún anuncio a menos de 100 px.
+ * - Enlaces con rel="sponsored nofollow" y aviso visible de afiliación.
+ */
+import { AFILIADOS_ACTIVOS, PROGRAMAS } from '@/lib/afiliados/config';
+import { itemsDelArticulo } from '@/lib/afiliados/productos';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const items = AFILIADOS_ACTIVOS ? itemsDelArticulo(slug) : [];
+const tiendas = JSON.stringify(Object.fromEntries(Object.entries(PROGRAMAS).map(([k, v]) => [k, v.tienda])));
+---
+
+{
+  items.length > 0 && (
+    <aside
+      data-afiliados
+      data-articulo={slug}
+      data-tiendas={tiendas}
+      hidden
+      class="not-prose my-12 rounded-3xl border border-crema-200 bg-crema-50 p-6 sm:p-8"
+      aria-labelledby="afiliados-titulo"
+    >
+      <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-coral-600 uppercase">Materiales</p>
+      <h2 id="afiliados-titulo" class="mt-1 font-display text-2xl font-semibold text-ciruela-900">
+        Lo que necesitas para este montaje
+      </h2>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+        {items.map((it) => (
+          <li data-producto={it.id} data-enlaces={JSON.stringify(it.enlaces)} class="flex flex-col gap-2 rounded-2xl border border-crema-200 bg-white p-4">
+            <p class="font-semibold text-ciruela-900">{it.nombre}</p>
+            <p class="text-sm leading-snug text-ciruela-600">{it.uso}</p>
+            <a
+              href="#"
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              class="mt-auto inline-flex w-fit items-center rounded-xl border border-coral-200 px-4 py-2 text-sm font-bold text-coral-700 transition-colors hover:bg-coral-50"
+            >
+              Ver precio
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-xs text-ciruela-500">
+        Enlaces de afiliado: si compras, recibimos una pequeña comisión sin costo adicional para ti.
+      </p>
+    </aside>
+  )
+}
+
+<script>
+  import { trackEvent } from '@/lib/analytics';
+  import { elegirEnlace, type Programa } from '@/lib/afiliados/config';
+  import { paisDelLector } from '@/lib/afiliados/pais-cliente';
+
+  async function iniciar(caja: HTMLElement) {
+    const pais = await paisDelLector();
+    const tiendas = JSON.parse(caja.dataset.tiendas ?? '{}') as Record<Programa, string>;
+    let visibles = 0;
+    for (const li of caja.querySelectorAll<HTMLElement>('[data-producto]')) {
+      const elegido = elegirEnlace(JSON.parse(li.dataset.enlaces ?? '{}'), pais);
+      const a = li.querySelector('a');
+      if (!elegido || !a) {
+        li.remove();
+        continue;
+      }
+      a.href = elegido.url;
+      a.textContent = `Ver en ${tiendas[elegido.programa]}`;
+      a.addEventListener('click', () =>
+        trackEvent('click_affiliate', {
+          program: elegido.programa,
+          product: li.dataset.producto,
+          article: caja.dataset.articulo,
+          country: pais || 'desconocido',
+        }),
+      );
+      visibles++;
+    }
+    if (visibles > 0) caja.hidden = false;
+  }
+
+  for (const caja of document.querySelectorAll<HTMLElement>('[data-afiliados]')) iniciar(caja);
+</script>

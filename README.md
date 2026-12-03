@@ -26,6 +26,8 @@ npm run deploy:prod
 
 Anuncios (AdSense, solo en el blog): configuración única en `src/lib/ads/config.ts`. Detalle y operación en [`docs/ADSENSE.md`](docs/ADSENSE.md).
 
+Enlaces de afiliado (Mercado Libre y Amazon por país, apagados hasta tener los IDs): configuración única en `src/lib/afiliados/config.ts`. Activación en [`docs/AFILIADOS.md`](docs/AFILIADOS.md).
+
 ## Contenido y módulos
 
 - 4 cursos y 28 artículos, relacionados con autores, temas, países, ciudades y categorías.

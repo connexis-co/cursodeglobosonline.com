@@ -15,6 +15,7 @@ import { getBlogRating } from '@/lib/ratings';
 import BlogComments from '@/themes/globos-classic/components/blog/BlogComments.astro';
 import PostCard from '@/components/blog/PostCard.astro';
 import AdSlot from '@/components/ads/AdSlot.astro';
+import AfiliadosBlock from '@/components/blog/AfiliadosBlock.astro';
 import { getPublishedPostCards, relatedPosts, readingMinutes, formatDate, lastModified, type Post } from '@/lib/blog';
 import { getBlogCluster } from '@/lib/emdash-content';
 import { getAuthor } from '@/lib/emdash-content';
@@ -178,6 +179,9 @@ const trackParams = JSON.stringify({
         }
 
         <CourseCta curso={d.moneyPage} />
+
+        {/* Materiales con enlace de afiliado: después del curso (lo principal) y lejos de los anuncios. */}
+        <AfiliadosBlock slug={post.id} />
 
         {
           pillar && (

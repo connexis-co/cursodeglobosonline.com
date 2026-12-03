@@ -26,7 +26,7 @@ declare global {
 const LOADER = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 /** Elementos a los que un anuncio no puede quedar pegado. */
 const PROTECTED =
-  '[data-ad-guard], [data-cta], a[data-track^="click_"], a[href*="hotm.art"], a[href*="hotmart.com"], a[href*="wa.me"], a[href*="whatsapp"], form';
+  '[data-ad-guard], [data-cta], [data-afiliados], a[data-track^="click_"], a[href*="hotm.art"], a[href*="hotmart.com"], a[href*="wa.me"], a[href*="whatsapp"], form';
 const MIN_GAP_STACKED = 100; // px, cuando están uno encima del otro
 const MIN_GAP_SIDE = 24; // px, cuando están en columnas distintas
 
