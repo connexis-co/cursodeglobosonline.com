@@ -148,3 +148,17 @@ test('pilares y guías madre listan solo sus guías publicadas (enlazado interno
  assert.match(page,/const guides = guidesIndex\(post, all, cluster\.name\);/,'all = getPublishedPostCards: solo lo publicado');
  assert.match(readFileSync('src/lib/blog.ts','utf8'),/const hub = hubDe\(post\.id\);/,'los satélites enlazan su guía madre en «Sigue leyendo»');
 });
+
+test('refuerzo: inserta secciones por ancla sin tocar lo demás y con claves nuevas',async()=>{
+ const {parseInserciones,applyRefuerzo}=await import('../scripts/cms/refuerzo.ts');
+ const blk=(style:string,text:string,key:string)=>({_type:'block',_key:key,style,markDefs:[],children:[{_type:'span',_key:key+'s',text,marks:[]}]});
+ const body=[blk('normal','Intro','g0'),blk('h2','Materiales','g1'),blk('normal','Lista vieja','g2'),blk('h3','Detalle','g3'),blk('normal','x','g4'),blk('h2','Cierre','g5'),blk('normal','fin','g6')];
+ const md='<!-- al final de: ## Materiales -->\n## Cuánto cuesta\n\nRango con [fuente](https://example.com).\n\n<!-- antes de: ## Cierre -->\nPárrafo nuevo.\n';
+ const out=applyRefuerzo(body as any,parseInserciones(md),[['Lista vieja','Lista nueva']],'rT_');
+ const texts=out.map((b:any)=>b.children.map((c:any)=>c.text).join(''));
+ assert.deepEqual(texts,['Intro','Materiales','Lista nueva','Detalle','x','Cuánto cuesta','Rango con fuente.','Párrafo nuevo.','Cierre','fin']);
+ const keys=out.flatMap((b:any)=>[b._key,...b.children.map((c:any)=>c._key)]);
+ assert.equal(new Set(keys).size,keys.length,'sin claves repetidas');
+ assert.equal(body[2]!.children[0]!.text,'Lista vieja','no muta el cuerpo original');
+ assert.throws(()=>applyRefuerzo(body as any,parseInserciones('<!-- antes de: ## No existe -->\nx\n'),[],'r_'),/0 coincidencias/);
+});
