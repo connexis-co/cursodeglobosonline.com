@@ -28,6 +28,8 @@ Anuncios (AdSense, solo en el blog): configuración única en `src/lib/ads/confi
 
 Publicación programada del blog (Cron Trigger cada minuto, purga de caché y aviso a IndexNow): [`docs/PUBLICACION-PROGRAMADA.md`](docs/PUBLICACION-PROGRAMADA.md). Para ver lo programado: `node scripts/cms/programados.mjs --environment=production`.
 
+Enlaces de afiliado (Mercado Libre y Amazon por país, apagados hasta tener los IDs): configuración única en `src/lib/afiliados/config.ts`. Activación en [`docs/AFILIADOS.md`](docs/AFILIADOS.md).
+
 ## Contenido y módulos
 
 - 4 cursos y 28 artículos, relacionados con autores, temas, países, ciudades y categorías.
