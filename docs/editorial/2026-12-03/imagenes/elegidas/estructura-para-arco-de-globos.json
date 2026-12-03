@@ -1,0 +1,21 @@
+[
+ {
+  "src": "cand/estructura-para-arco-de-globos/hero_a.png",
+  "slug": "estructura-para-arco-de-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/estructura-para-arco-de-globos/1_a.png",
+  "slug": "estructura-para-arco-de-globos",
+  "id": "1",
+  "aspect": "3:2",
+  "alt_propuesto": "Materiales para una estructura de arco de PVC: tubo de ¾ de pulgada enrollado, un cople, dos cubetas con concreto y varilla, cintas, cinchos e hilo"
+ },
+ {
+  "src": "cand/estructura-para-arco-de-globos/2_b.png",
+  "slug": "estructura-para-arco-de-globos",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

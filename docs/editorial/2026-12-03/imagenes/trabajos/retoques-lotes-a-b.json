@@ -1,0 +1,86 @@
+[
+ {
+  "out": "cand/decoracion-de-cumpleanos/1_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the small metal pin marks and squiggles on the round faces of both white adhesive hooks, leaving smooth plain white plastic like the rest of each hook; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-cumpleanos/1_b.png"
+  ]
+ },
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/hero_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: In the reflections on the gold chrome balloons, especially the large one at the upper right of the arch and the one at the lower right, remove the small dark standing human figures, leaving only the reflected empty room with its windows and door; keep the chrome shine and change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/tematicas-para-fiestas-con-globos/hero_b.png"
+  ]
+ },
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/2_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the faint printed lettering on the dark housing of the UV black-light bar lying on the floor (near its left end) and the small label marks near its right end, leaving plain matte black metal; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/tematicas-para-fiestas-con-globos/2_a.png"
+  ]
+ },
+ {
+  "out": "cand/estructura-para-arco-de-globos/1_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Make the white PVC coupler next to the coiled tube much slimmer: a 3/4-inch slip coupler whose outer diameter is only slightly larger than the coiled white tube (about 3 cm wide and 4 cm long), standing in the same spot with the same lighting and shadow; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/estructura-para-arco-de-globos/1_a.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-dia-de-la-madre-con-globos/hero_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the small white sign plate with printed text and number above the wooden door at the far left edge of the image, leaving plain grey plastered wall with the same texture and light; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-dia-de-la-madre-con-globos/hero_a.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-dia-de-la-madre-con-globos/1_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: In the clear plastic bag on the floor, give every inflated balloon a small tight knot at its neck instead of an open rolled lip, and remove the long thin white string hanging from the pink balloon at the right end of the top row on the mesh; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-dia-de-la-madre-con-globos/1_b.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-dia-del-padre-con-globos/hero_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: In both silver foil star balloons on top of the two columns, replace the mirrored reflection of the room with soft, blurred neutral white and grey highlights and a hint of the window light; no people, figures, furniture or picture frames visible in the reflections. Change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-dia-del-padre-con-globos/hero_a.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-para-pedida-de-mano-con-globos/hero_ra.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/2.8, eye level, warm evening light, neutral-warm white balance, subtle sensor grain. An evening apartment scene (night window with city lights, two warm floor lamps, LED candles in glass votives, rose petals on a wooden floor, an organic standing heart garland about 1.5 m tall in white, nude and wine-red latex of 5, 11 and 16 inches on a hidden weighted base). Fix the physics: either remove the helium balloons entirely, or use three small bouquets of 3 to 5 white helium latex balloons whose ribbons run taut and straight down to plain, visible balloon weights on the floor or into the heart's weighted base. Never tie or touch a ribbon to another balloon; ribbons attach only at the knot under each helium balloon. The floor path is air-filled clusters (one 11-inch white on two 5-inch wine) with no ribbons. No TV, no logos, no text anywhere. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No people. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-para-pedida-de-mano-con-globos/hero_rb.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/2.8, eye level, warm evening light, neutral-warm white balance, subtle sensor grain. An evening apartment scene (night window with city lights, two warm floor lamps, LED candles in glass votives, rose petals on a wooden floor, an organic standing heart garland about 1.5 m tall in white, nude and wine-red latex of 5, 11 and 16 inches on a hidden weighted base). Fix the physics: either remove the helium balloons entirely, or use three small bouquets of 3 to 5 white helium latex balloons whose ribbons run taut and straight down to plain, visible balloon weights on the floor or into the heart's weighted base. Never tie or touch a ribbon to another balloon; ribbons attach only at the knot under each helium balloon. The floor path is air-filled clusters (one 11-inch white on two 5-inch wine) with no ribbons. No TV, no logos, no text anywhere. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No people. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

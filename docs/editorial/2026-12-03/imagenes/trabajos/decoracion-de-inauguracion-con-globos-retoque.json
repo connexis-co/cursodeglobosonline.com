@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-inauguracion-con-globos/2_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the small red-and-white sticker on top of the grey electric balloon inflator, leaving plain grey plastic. Keep everything else identical: same framing, light, colors, grain and every other object. Absolutely no text, letters, numbers or logos anywhere.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-inauguracion-con-globos/2_b.png"
+  ]
+ }
+]

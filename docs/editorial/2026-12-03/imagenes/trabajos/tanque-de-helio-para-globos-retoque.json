@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/tanque-de-helio-para-globos/hero_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the small stamped engraved characters on the grey shoulder of the gas cylinder so the paint there is smooth and plain; make the round pressure gauge face completely blank white with only its black needle, no numbers, ticks or markings; remove any marking on the metal ratchet buckle of the black strap. Keep everything else identical: same framing, light, colors, grain and every other object.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/tanque-de-helio-para-globos/hero_a.png"
+  ]
+ },
+ {
+  "out": "cand/tanque-de-helio-para-globos/2_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the white latex balloon that is partly hidden behind the round gold foil balloon at the upper right, together with its ribbon, filling that area with the plain wall behind. Keep everything else identical: same framing, light, colors, grain and every other object.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/tanque-de-helio-para-globos/2_a.png"
+  ]
+ }
+]

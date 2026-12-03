@@ -1,0 +1,30 @@
+[
+ {
+  "out": "cand/decoracion-despedida-de-soltera-con-globos/hero_a.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, daytime, soft natural light from a window just outside the frame on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. Living room of a tidy middle-class home in Latin America with a smooth bone-white wall and light wood floor. Against the wall, a finished organic balloon garland about 2 meters long runs diagonally from the floor at the left up to the upper right: matte latex balloons filled with air in white and blush pink plus metallic gold latex balloons, in three sizes (5, 11 and 16 inch), and six clear transparent balloons with small gold confetti stuck to the inside. Everything is attached to the wall, nothing floats, no ribbons hanging, knots toward the wall. The gold and clear balloons show only soft window highlights and the wall. Below, a dusty-pink velvet loveseat and a low wooden coffee table with four crystal coupe glasses, a glass vase of white roses and a small tray of strawberries. No people. Composition: wide 16:9, the garland in the upper two thirds, the whole garland and sofa inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-despedida-de-soltera-con-globos/hero_b.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, daytime, soft natural light from a window just outside the frame on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. Living room of a tidy middle-class home in Latin America with a smooth bone-white wall and light wood floor. Against the wall, a finished organic balloon garland about 2 meters long runs diagonally from the floor at the left up to the upper right: matte latex balloons filled with air in white and blush pink plus metallic gold latex balloons, in three sizes (5, 11 and 16 inch), and six clear transparent balloons with small gold confetti stuck to the inside. Everything is attached to the wall, nothing floats, no ribbons hanging, knots toward the wall. The gold and clear balloons show only soft window highlights and the wall. Below, a dusty-pink velvet loveseat and a low wooden coffee table with four crystal coupe glasses, a glass vase of white roses and a small tray of strawberries. No people. Composition: wide 16:9, the garland in the upper two thirds, the whole garland and sofa inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-despedida-de-soltera-con-globos/1_a.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft even daylight, neutral white balance, subtle sensor grain. A light natural wood worktable with materials for a bridal shower balloon garland neatly grouped with table between groups: a small heap of deflated 11-inch white latex balloons and another of deflated blush pink ones; a handful of deflated 5-inch metallic gold latex balloons; three deflated large 16-inch white balloons; a roll of clear perforated plastic balloon decorating strip; a plain grey double-action hand balloon pump with no markings; a plain brown cardboard balloon sizer with three round holes of different sizes and nothing written on it; a small roll of glue dots; a small spool of clear nylon fishing line; three plain white adhesive wall hooks; a small clear unlabeled bag of gold confetti. Any bags are clear and unlabeled. No hands, no people. Composition: 3:2, every object fully inside the frame with a margin of wood around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-despedida-de-soltera-con-globos/1_b.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft even daylight, neutral white balance, subtle sensor grain. A light natural wood worktable with materials for a bridal shower balloon garland neatly grouped with table between groups: a small heap of deflated 11-inch white latex balloons and another of deflated blush pink ones; a handful of deflated 5-inch metallic gold latex balloons; three deflated large 16-inch white balloons; a roll of clear perforated plastic balloon decorating strip; a plain grey double-action hand balloon pump with no markings; a plain brown cardboard balloon sizer with three round holes of different sizes and nothing written on it; a small roll of glue dots; a small spool of clear nylon fishing line; three plain white adhesive wall hooks; a small clear unlabeled bag of gold confetti. Any bags are clear and unlabeled. No hands, no people. Composition: 3:2, every object fully inside the frame with a margin of wood around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/decoracion-de-san-valentin-para-negocios/hero_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: remove the faint ghostly reflection of a person's legs and white sneakers on the lower part of the glass door, in front of the pastry counter; the glass shows only the counter front and the floor behind it. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-san-valentin-para-negocios/hero_b.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-san-valentin-para-negocios/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: remove the large soft dark shadow shaped like a head and shoulders on the light exterior wall and frame to the right of the shop window, leaving the wall evenly lit by the warm sun. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-san-valentin-para-negocios/1_b.png"
+  ]
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "out": "cand/espada-de-globo/hero_a.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, camera at 45 degrees above a light natural wood work table next to a window, soft natural afternoon light from the window, neutral white balance, subtle sensor grain. In the foreground, a finished balloon sword made from one single long 260 twisting balloon in satin metallic silver latex (soft pearly sheen, not mirror chrome), lying diagonally across the table. Its shape: at the knot end, the handle is a closed loop of balloon about 12 cm long, big enough for a child's hand, with two small round pinch-twist bubbles on the loop; right above the loop, the cross guard: two short round bubbles of about 5 cm sticking out to each side, perpendicular to the blade; then the blade, one long, straight, evenly inflated tube about 5 cm thick, ending at the tip in a short limp uninflated tail of about 7 cm. The twists are tight and realistic, the balloon is one continuous tube. Behind, out of focus, a plain grey double-action hand balloon pump with a short nozzle and a small handful of uninflated long 260 balloons in silver, black and red lying loose on the table. No people, no hands. Composition: wide 16:9, the sword takes about two thirds of the width, the whole sword including the tail inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/hero_b.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, camera at 45 degrees above a light natural wood work table next to a window, soft natural afternoon light from the window, neutral white balance, subtle sensor grain. In the foreground, a finished balloon sword made from one single long 260 twisting balloon in satin metallic silver latex (soft pearly sheen, not mirror chrome), lying diagonally across the table. Its shape: at the knot end, the handle is a closed loop of balloon about 12 cm long, big enough for a child's hand, with two small round pinch-twist bubbles on the loop; right above the loop, the cross guard: two short round bubbles of about 5 cm sticking out to each side, perpendicular to the blade; then the blade, one long, straight, evenly inflated tube about 5 cm thick, ending at the tip in a short limp uninflated tail of about 7 cm. The twists are tight and realistic, the balloon is one continuous tube. Behind, out of focus, a plain grey double-action hand balloon pump with a short nozzle and a small handful of uninflated long 260 balloons in silver, black and red lying loose on the table. No people, no hands. Composition: wide 16:9, the sword takes about two thirds of the width, the whole sword including the tail inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/1_b.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft diffuse daylight, gentle soft shadows, neutral white balance, subtle sensor grain. A matte white table. On it, one long 260 twisting balloon in satin metallic silver latex, inflated and knotted, lying in a gentle curve. At the knot end, four freshly twisted bubbles in a straight line, not yet closed into a loop: from the knot, a small bubble about 2.5 cm, a long bubble about 15 cm, another small bubble about 2.5 cm and a medium bubble about 10 cm; after them the rest of the balloon is one long smooth tube that ends in a limp uninflated tail of about 7 cm at the far end. Next to the four bubbles, aligned with them, a plain clear acrylic ruler 30 cm long with only fine tick marks and no numerals. No hands, no people. Composition: 3:2, the four bubbles and the ruler large in the lower half, the uninflated tail visible near the upper edge. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/1_c.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft diffuse daylight, gentle soft shadows, neutral white balance, subtle sensor grain. A matte white table. On it, one long 260 twisting balloon in satin metallic silver latex, inflated and knotted, lying in a gentle curve. At the knot end, four freshly twisted bubbles in a straight line, not yet closed into a loop: from the knot, a small bubble about 2.5 cm, a long bubble about 15 cm, another small bubble about 2.5 cm and a medium bubble about 10 cm; after them the rest of the balloon is one long smooth tube that ends in a limp uninflated tail of about 7 cm at the far end. Next to the four bubbles, aligned with them, a plain clear acrylic ruler 30 cm long with only fine tick marks and no numerals. No hands, no people. Composition: 3:2, the four bubbles and the ruler large in the lower half, the uninflated tail visible near the upper edge. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze. The ruler is plain light wood with only engraved tick marks and no numerals.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/2_b.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/2.8, camera at the height of a chair seat, on the patio of a tidy middle-class house with a terracotta tile floor and potted green plants, soft overcast afternoon light, neutral white balance, subtle sensor grain, background softly out of focus. Two balloon swords leaning against a simple wooden chair: one straight sword made of a single satin silver 260 balloon, with its handle loop of the same silver balloon, two small round ears on the loop and a two-ear cross guard; the other a pirate sabre whose long blade is a white 260 balloon in a smooth gentle curve, with a handle loop made of a black 260 balloon. Both blades end in a short uninflated tail. Next to the chair on the floor, a small plain white plastic bag with its top open containing a few collected scraps of popped balloon, nothing spilled on the floor. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/2_c.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/2.8, camera at the height of a chair seat, on the patio of a tidy middle-class house with a terracotta tile floor and potted green plants, soft overcast afternoon light, neutral white balance, subtle sensor grain, background softly out of focus. Two balloon swords leaning against a simple wooden chair: one straight sword made of a single satin silver 260 balloon, with its handle loop of the same silver balloon, two small round ears on the loop and a two-ear cross guard; the other a pirate sabre whose long blade is a white 260 balloon in a smooth gentle curve, with a handle loop made of a black 260 balloon. Both blades end in a short uninflated tail. Next to the chair on the floor, a small plain white plastic bag with its top open containing a few collected scraps of popped balloon, nothing spilled on the floor. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze. The chair is painted white and the plants are a bit further back.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

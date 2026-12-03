@@ -1,0 +1,44 @@
+[
+ {
+  "out": "cand/estructura-para-arco-de-globos/hero_a.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, slightly diagonal frontal view, mid-morning natural side light from large windows, neutral white balance, subtle sensor grain. An empty events room with light wood floor and plain light walls. In the center stands a balloon arch frame made of one white flexible PVC tube bent into an arch about 2.2 meters tall and 2.4 meters wide; each end goes straight down into a plain black 20-liter plastic bucket filled with grey concrete standing on the floor. The left half of the arch is already covered by a dense organic garland of matte latex balloons filled with air in sage green, cream and white, in three sizes (5, 11 and 16 inch), tight with no gaps, tied to the tube; the right half still shows the bare tube wrapped in white tape, with two loose white plastic cable ties hanging from it. On the floor at the foot of the right bucket, an open plain clear plastic bag of deflated balloons and a small plain cardboard box of white cable ties. No people. Composition: wide 16:9, the whole arch and both buckets fully inside the frame, space above the arch and floor below. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/estructura-para-arco-de-globos/hero_b.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, slightly diagonal frontal view, mid-morning natural side light from large windows, neutral white balance, subtle sensor grain. An empty events room with light wood floor and plain light walls. In the center stands a balloon arch frame made of one white flexible PVC tube bent into an arch about 2.2 meters tall and 2.4 meters wide; each end goes straight down into a plain black 20-liter plastic bucket filled with grey concrete standing on the floor. The left half of the arch is already covered by a dense organic garland of matte latex balloons filled with air in sage green, cream and white, in three sizes (5, 11 and 16 inch), tight with no gaps, tied to the tube; the right half still shows the bare tube wrapped in white tape, with two loose white plastic cable ties hanging from it. On the floor at the foot of the right bucket, an open plain clear plastic bag of deflated balloons and a small plain cardboard box of white cable ties. No people. Composition: wide 16:9, the whole arch and both buckets fully inside the frame, space above the arch and floor below. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/estructura-para-arco-de-globos/1_a.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft even daylight, short soft shadows, neutral white balance, subtle sensor grain. A clean smooth grey concrete workshop floor with materials for a PVC balloon arch frame laid out in a tidy row: two lengths of white flexible 3/4-inch PVC tube loosely coiled; one white PVC coupling; two plain black 20-liter plastic buckets seen from above, filled with set grey concrete, each with a ribbed steel rebar rod rising from the center; a roll of white tape; a roll of plain grey duct tape; a small handful of white plastic cable ties; a small spool of clear fishing line. No hands, no tape measure, no tools with markings, no brands. Composition: 3:2, every object fully inside the frame with a margin of floor around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/estructura-para-arco-de-globos/1_b.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft even daylight, short soft shadows, neutral white balance, subtle sensor grain. A clean smooth grey concrete workshop floor with materials for a PVC balloon arch frame laid out in a tidy row: two lengths of white flexible 3/4-inch PVC tube loosely coiled; one white PVC coupling; two plain black 20-liter plastic buckets seen from above, filled with set grey concrete, each with a ribbed steel rebar rod rising from the center; a roll of white tape; a roll of plain grey duct tape; a small handful of white plastic cable ties; a small spool of clear fishing line. No hands, no tape measure, no tools with markings, no brands. Composition: 3:2, every object fully inside the frame with a margin of floor around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/estructura-para-arco-de-globos/2_a.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, camera at knee height, overcast late-afternoon light, even and soft, neutral white balance, subtle sensor grain. A neatly mowed green lawn in a garden. Detail of the base of an outdoor balloon arch: the white PVC tube of the arch slides down over a steel rod driven into the grass; two small sandbags covered in plain white fabric lean against the foot of the tube; a thin clear fishing line runs straight and taut diagonally from the tube, about 1 meter up, down to a small metal tent stake driven into the lawn about 1 meter away. In the upper part of the frame, the first clusters of matte latex balloons filled with air in sand beige and white are tied to the tube, still. No people. Composition: 3:2, the tube base, both sandbags, the whole guy line and the stake inside the frame, balloons along the top edge. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/estructura-para-arco-de-globos/2_b.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, camera at knee height, overcast late-afternoon light, even and soft, neutral white balance, subtle sensor grain. A neatly mowed green lawn in a garden. Detail of the base of an outdoor balloon arch: the white PVC tube of the arch slides down over a steel rod driven into the grass; two small sandbags covered in plain white fabric lean against the foot of the tube; a thin clear fishing line runs straight and taut diagonally from the tube, about 1 meter up, down to a small metal tent stake driven into the lawn about 1 meter away. In the upper part of the frame, the first clusters of matte latex balloons filled with air in sand beige and white are tied to the tube, still. No people. Composition: 3:2, the tube base, both sandbags, the whole guy line and the stake inside the frame, balloons along the top edge. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

@@ -4,6 +4,18 @@
 
 ---
 
+# Sesión 2026-12-03 (tercera tanda) — Estudio de palabras clave, 32 artículos programados y publicación automática
+
+JP pidió un estudio a fondo de qué publicar y al menos 30 artículos curados programados para diciembre de 2026 y enero de 2027, con publicación automática.
+
+- **Estudio y calendario:** en `connexis.co/docs/informes/2026-12-03-adsense/` (`globos-estudio-palabras-clave.md`, `globos-calendario-editorial.md` y los CSV `globos-*.csv`). Keyword Planner en 12 países (48 meses), DataForSEO (competencia, SERP móvil de 52 búsquedas, Trends a 5 años) y GA4. Datos de trabajo en `.data/estudio/` (no versionado).
+- **Publicación programada:** EmDash 1.1 ya la tenía (Cron Trigger `* * * * *` + `createScheduledHandler`, con purga por etiqueta de índice, artículos y sitemaps). Se documentó en [`PUBLICACION-PROGRAMADA.md`](PUBLICACION-PROGRAMADA.md) y se fijó con `tests/scheduled-publishing.test.ts`. Nuevo: aviso a IndexNow un minuto después de cada publicación (`src/lib/indexnow.ts`, solo producción, aislado del cron de EmDash) e imágenes dentro del artículo con las variantes `/cdn-cgi/image` del sitio (`RichImage.astro`). PR #33 y #34 fusionados en `feat/seo-diseno-globos-2026-11-11`; producción `383f21fb`, desarrollo `4ca3b806`.
+- **Contenido:** `docs/editorial/2026-12-03/` (encargos, artículos en Markdown, `meta/`, `fuentes/`, `verificacion/`, `fotos/` en WebP e `imagenes/` con el generador, los jueces y `gasto.csv`). Carga con `scripts/cms/release-2026-12-03-contenido.ts` (respalda cada entrada en `.data/release-2026-12-03-contenido/<entorno>/`; exige el dictamen «PUBLICAR» del verificador). Ver lo programado: `node scripts/cms/programados.mjs --environment=production`.
+- **Respaldo de la base antes de escribir:** `wrangler d1 export` no funciona en esta base (tablas FTS5) y además la bloquea mientras corre; se usó el marcador de Time Travel de D1 y un volcado JSON de 9 tablas en `.data/respaldos/2026-12-03-antes-contenido/`.
+- **Informe completo:** `connexis.co/docs/informes/2026-12-03-adsense/globos-contenido.md`.
+
+---
+
 # Sesión 2026-12-03 (segunda tanda) — Años del blog para 2026-2027
 
 JP pidió llevar a 2027 o a «2026-2027» los años que sirven de etiqueta de temporada, sin tocar datos fechados.

@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-dia-de-la-mujer-con-globos/hero_a.png",
+  "slug": "decoracion-dia-de-la-mujer-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-dia-de-la-mujer-con-globos/1_b.png",
+  "slug": "decoracion-dia-de-la-mujer-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ }
+]

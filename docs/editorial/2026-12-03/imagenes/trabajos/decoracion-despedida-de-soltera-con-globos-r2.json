@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-despedida-de-soltera-con-globos/1_ed.png",
+  "refs": [
+   "cand/decoracion-despedida-de-soltera-con-globos/1_b.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the three small printed size marks next to the round holes of the brown cardboard balloon sizer, so the cardboard is completely plain brown with just the three round holes. Keep everything else identical: same balloons, pump, strip roll, tape, spool, hooks, confetti bag, wood table, light and framing. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain."
+ }
+]

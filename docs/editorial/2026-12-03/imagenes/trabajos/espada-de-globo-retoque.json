@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/espada-de-globo/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only fix the balloon so it is one single continuous balloon: the knot stays at the far left end of the first small bubble, then the long bubble, the second small bubble and the medium bubble in a line to the right; the long curved smooth tube must start directly from the right end of the medium bubble (connected by a twist) and curve up and back to the uninflated tail at the top right; the long tube must not touch or connect to the knot. Keep everything else identical: same framing, light, colors, grain and every other object. Absolutely no text, letters, numbers or logos anywhere.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/espada-de-globo/1_b.png"
+  ]
+ },
+ {
+  "out": "cand/espada-de-globo/2_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the small white bubble with its nozzle lying on the tiles at the bottom of the black sword handle (show tile floor there), and make the scraps inside the white plastic bag look like thin torn pieces of popped latex balloon in silver, white and black instead of thick colored fabric. Keep everything else identical: same framing, light, colors, grain and every other object. Absolutely no text, letters, numbers or logos anywhere.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/espada-de-globo/2_b.png"
+  ]
+ }
+]
