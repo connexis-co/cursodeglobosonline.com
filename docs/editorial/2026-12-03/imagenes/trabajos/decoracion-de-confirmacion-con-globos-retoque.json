@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-confirmacion-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: on the grey hand balloon pump at the right, replace the T-shaped piece at the lower end with a short tapered grey nozzle for inflating balloons (keep the T-handle at the top end); and remove the small printed tick marks along the yellow utility knife, leaving plain yellow plastic. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-confirmacion-con-globos/1_b.png"
+  ]
+ }
+]

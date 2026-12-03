@@ -1,0 +1,43 @@
+{
+  "slug": "decoracion-con-globos",
+  "at": "2026-12-14T11:30:00Z",
+  "motivo": "Agrega la decoración con globos sencilla y económica con materiales, cantidades calculadas y costo fechado por país (México, Colombia, Chile), el costo del nivel medio con bolsas o kits, errores que la encarecen y la FAQ de «sin helio»; corrige la cuenta de la versión sencilla (30 a 40 → 20 a 25, la suma de su propia descripción); enlaza la guía madre de cumpleaños, mesa de dulces, inflador y tanque de helio.",
+  "keywordsAdd": [
+    "decoracion de globos",
+    "decoracion con globos sencilla y economica",
+    "cuanto cuesta una decoracion con globos",
+    "decoracion con globos sin helio"
+  ],
+  "faqs": [
+    {
+      "q": "¿Qué ideas hay para hacer con globos?",
+      "a": "Las más pedidas son un arco o una guirnalda detrás de la mesa del pastel, una pared de fotos, columnas en la entrada, bouquets para regalar, centros de mesa y figuras de globoflexia para los niños. Con poco tiempo, un racimo de globos en cada lado de la mesa y globos con helio en el techo ya cambian el espacio."
+    },
+    {
+      "q": "¿Cómo decorar con globos sin helio?",
+      "a": "Todo lo que va pegado o apoyado se infla con aire: guirnaldas y arcos sobre cinta perforada, racimos amarrados a la mesa y números metalizados apoyados o pegados a la pared. Para el techo, los globos con aire se pegan con puntos de pegamento o se cuelgan con hilo de nailon desde ganchos removibles."
+    },
+    {
+      "q": "¿Qué puedo arreglar para un cumpleaños?",
+      "a": "Con poco presupuesto, un fondo con una guirnalda de unos 2 metros detrás de la mesa del pastel, un globo metalizado con la edad y un bouquet pequeño para regalar. Si es una sorpresa en casa, globos con helio en el techo del cuarto y globos con aire en el piso."
+    },
+    {
+      "q": "¿Qué tipos de bombas hay para decorar?",
+      "a": "En Colombia se les dice bombas. Para decorar se usan sobre todo las de látex redondas en varios tamaños (de 5 a 18 pulgadas), las largas 260 para figuras, las metalizadas o foil con forma de número, letra o figura, y las burbuja, que son transparentes y se pueden rellenar o personalizar."
+    },
+    {
+      "q": "¿Cómo se llaman los arreglos con globos?",
+      "a": "Reciben el nombre de su forma: bouquet o ramo de globos, centro de mesa, columna o torre, arco, guirnalda orgánica, globo burbuja decorado y flores de globo. Los que se entregan armados en una caja o canasta, con peluche o desayuno, se suelen llamar arreglos sorpresa."
+    }
+  ],
+  "reemplazos": [
+    [
+      "30 a 40",
+      "20 a 25"
+    ],
+    [
+      "Decoración con globos sencilla, con 30 o 40 globos",
+      "Decoración con globos sencilla, con unos 25 globos"
+    ]
+  ]
+}

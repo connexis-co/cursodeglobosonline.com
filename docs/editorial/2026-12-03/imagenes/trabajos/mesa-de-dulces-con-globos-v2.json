@@ -1,0 +1,26 @@
+[
+ {
+  "out": "cand/mesa-de-dulces-con-globos/1v2_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, three-quarter view from the front left at about 45 degrees to the table, soft daylight from a window on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A candy table in a bright living room with a smooth off-white wall and a light wood floor: a 1.8 m table covered in a plain white tablecloth falling to the floor, with clear glass jars of plain pastel wrapped candies, a tall glass cake stand with a plain white two-tier cake and low glass trays of macarons. Directly BEHIND the table and centered on it, a 2 m round thin gold metal hoop stands on its own flat round weighted base on the floor, with a dense organic garland of latex balloons in dusty rose, white and chrome gold (5, 11 and 18 inch) climbing diagonally over it. Because of the angled view, a clear empty strip of floor about 25 cm wide is visible between the back edge of the table and the hoop base, and the lowest balloons are clearly behind the jars, not touching them. The hoop and the garland stay between the table and the wall, about 40 cm in front of the wall. All balloons are filled with air and attached to the hoop; nothing floats loose. Latex balloons are round, matte with a soft sheen, knots turned to the back, no tape visible. Composition: 3:2, the whole table, the gap of floor and the whole hoop with its base inside the frame, wall margin above. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/mesa-de-dulces-con-globos/1v2_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, three-quarter view from the front left at about 45 degrees to the table, soft daylight from a window on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A candy table in a bright living room with a smooth off-white wall and a light wood floor: a 1.8 m table covered in a plain white tablecloth falling to the floor, with clear glass jars of plain pastel wrapped candies, a tall glass cake stand with a plain white two-tier cake and low glass trays of macarons. Directly BEHIND the table and centered on it, a 2 m round thin gold metal hoop stands on its own flat round weighted base on the floor, with a dense organic garland of latex balloons in dusty rose, white and chrome gold (5, 11 and 18 inch) climbing diagonally over it. Because of the angled view, a clear empty strip of floor about 25 cm wide is visible between the back edge of the table and the hoop base, and the lowest balloons are clearly behind the jars, not touching them. The hoop and the garland stay between the table and the wall, about 40 cm in front of the wall. All balloons are filled with air and attached to the hoop; nothing floats loose. Latex balloons are round, matte with a soft sheen, knots turned to the back, no tape visible. Composition: 3:2, the whole table, the gap of floor and the whole hoop with its base inside the frame, wall margin above. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/mesa-de-dulces-con-globos/hero_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: make the plain white tablecloth fall straight down to the wooden floor on the front and both sides, fully hiding the folding table legs, the gold hoop base and the balloon under the table; the hem just touches the floor with a soft fold. Keep everything else identical: same composition, balloons, jars, cake, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/mesa-de-dulces-con-globos/hero_b.png"
+  ]
+ }
+]

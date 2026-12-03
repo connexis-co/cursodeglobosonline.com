@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/fiesta-de-los-80-con-globos/hero_ed.png",
+  "slug": "fiesta-de-los-80-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/fiesta-de-los-80-con-globos/1_ed2.png",
+  "slug": "fiesta-de-los-80-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/fiesta-de-los-80-con-globos/2_k.png",
+  "slug": "fiesta-de-los-80-con-globos",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "out": "cand/mesa-de-dulces-con-globos/1_sa.png",
+  "prompt": "Three-quarter side view from the left of the same candy table: white floor-length tablecloth on a 1.8 m table, glass jars at three heights, and directly BEHIND the table (not beside it) a 2 m gold metal hoop on a round floor base, its stem centred under the bottom of the hoop, with an organic half-garland of dusty pink, white and chrome gold balloons in three sizes rising from the lower left. Show a clear gap of about 25 cm of floor between the back edge of the table and the hoop base, the balloons not touching any jar. Plain light wall, soft daylight, no people, no text, no table legs visible. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/mesa-de-dulces-con-globos/1_sb.png",
+  "prompt": "Three-quarter side view from the left of the same candy table: white floor-length tablecloth on a 1.8 m table, glass jars at three heights, and directly BEHIND the table (not beside it) a 2 m gold metal hoop on a round floor base, its stem centred under the bottom of the hoop, with an organic half-garland of dusty pink, white and chrome gold balloons in three sizes rising from the lower left. Show a clear gap of about 25 cm of floor between the back edge of the table and the hoop base, the balloons not touching any jar. Plain light wall, soft daylight, no people, no text, no table legs visible. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/2_k.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the orange balloon partly hidden behind the black can on the right, filling the gap with the black can and the matte black tablecloth behind it, and smooth out the V-shaped crease on the front yellow balloon so it looks evenly inflated; keep the other five balloons, the can, the dried flowers and the record exactly as they are, no new text. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/fiesta-de-los-80-con-globos/2_ed.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-safari-con-globos/1_k.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: On the grey elephant: replace the flat disc-shaped ear attached to the left side of the head with a normal round grey latex balloon of the same size, slightly squashed where it touches the head, and remove the long grey modelling balloon lying on the table at the far right behind the loose round grey balloon, filling the area with the same wooden tabletop; keep the lion, the trunk under the head, the loose round ear, the glue dots, the vinyl scraps and the scissors unchanged, no text. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-safari-con-globos/1_ed.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-confirmacion-con-globos/1_sa.png",
+  "prompt": "Overhead angled shot of a work table: a white foam-board dove silhouette about 70 x 50 cm with open wings, its right half covered with only about ten white 5-inch latex balloons inflated to about 10 cm (soft matte latex, not glossy plastic balls), glued edge to edge starting from the wing outline, knots hidden underneath; the left half still bare board. Beside it a finished flame made of exactly THREE long 260 modelling balloons, one red, one orange, one yellow, tied together at the base and curving upward, standing in a small white foam disc. Also a closed utility knife, a sheet of glue dots, a clear bag of uninflated small white balloons and a grey hand pump with a conical nozzle. Soft window light, no hands, no text or markings anywhere. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-confirmacion-con-globos/1_sb.png",
+  "prompt": "Overhead angled shot of a work table: a white foam-board dove silhouette about 70 x 50 cm with open wings, its right half covered with only about ten white 5-inch latex balloons inflated to about 10 cm (soft matte latex, not glossy plastic balls), glued edge to edge starting from the wing outline, knots hidden underneath; the left half still bare board. Beside it a finished flame made of exactly THREE long 260 modelling balloons, one red, one orange, one yellow, tied together at the base and curving upward, standing in a small white foam disc. Also a closed utility knife, a sheet of glue dots, a clear bag of uninflated small white balloons and a grey hand pump with a conical nozzle. Soft window light, no hands, no text or markings anywhere. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-xv-anos-con-globos/1_sa.png",
+  "prompt": "Documentary photograph of a quinceañera banquet room before guests arrive, warm crystal-chandelier light plus soft window daylight, natural film grain, camera at the eye level of a seated guest, 3:2. LEFT-FOREGROUND TABLE (sharp focus, fills the lower-left half of the frame): a round banquet table with a white tablecloth, white dinner plates, folded white napkins, cutlery and tall clear wine glasses. Its centerpiece is LOW and SMALL: a short clear glass bud vase with three pink roses cut very short, surrounded by a ring of nine tiny 5-inch matte latex balloons in burgundy and nude; each tiny balloon is about the size of an orange, less than half the diameter of the dinner plate beside it and lower than the bowl of the wine glasses; the whole centerpiece, roses included, stays clearly below the rim of the wine glasses. This front table has NO ribbons, NO balloon weight and NO floating balloons anywhere above it. RIGHT-BACKGROUND TABLE (about 4 m behind, on the right third of the frame, slightly out of focus): a TALL helium bouquet of three 11-inch latex balloons (burgundy, nude, burgundy) and one 18-inch round gold foil balloon, each on its own straight taut gold curling ribbon, all four ribbons going down to ONE small gold balloon weight standing on the center of that back table; the balloons float about 1 m above that back table, well above a seated person's head. The only balloon weight in the whole image is on the back table. White dressed chair covers around both tables. The gold foil reflects only blurred warm chandelier light. Matte latex with a soft sheen, real contact shadows. No people, no faces, no mirrors, no text, letters, numbers or logos anywhere. No HDR, no golden haze, no oversaturation, no plastic look. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-xv-anos-con-globos/1_sb.png",
+  "prompt": "Documentary photograph of a quinceañera banquet room before guests arrive, warm crystal-chandelier light plus soft window daylight, natural film grain, camera at the eye level of a seated guest, 3:2. LEFT-FOREGROUND TABLE (sharp focus, fills the lower-left half of the frame): a round banquet table with a white tablecloth, white dinner plates, folded white napkins, cutlery and tall clear wine glasses. Its centerpiece is LOW and SMALL: a short clear glass bud vase with three pink roses cut very short, surrounded by a ring of nine tiny 5-inch matte latex balloons in burgundy and nude; each tiny balloon is about the size of an orange, less than half the diameter of the dinner plate beside it and lower than the bowl of the wine glasses; the whole centerpiece, roses included, stays clearly below the rim of the wine glasses. This front table has NO ribbons, NO balloon weight and NO floating balloons anywhere above it. RIGHT-BACKGROUND TABLE (about 4 m behind, on the right third of the frame, slightly out of focus): a TALL helium bouquet of three 11-inch latex balloons (burgundy, nude, burgundy) and one 18-inch round gold foil balloon, each on its own straight taut gold curling ribbon, all four ribbons going down to ONE small gold balloon weight standing on the center of that back table; the balloons float about 1 m above that back table, well above a seated person's head. The only balloon weight in the whole image is on the back table. White dressed chair covers around both tables. The gold foil reflects only blurred warm chandelier light. Matte latex with a soft sheen, real contact shadows. No people, no faces, no mirrors, no text, letters, numbers or logos anywhere. No HDR, no golden haze, no oversaturation, no plastic look. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-inauguracion-con-globos/2_k.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the white printed label panel with pseudo-text and the small fine print on the clear zip bag of uninflated balloons (leave plain clear plastic showing the balloons inside), remove the small dark nameplate with faint lettering next to the handle on top of the grey inflator (leave plain grey plastic), and remove the tiny embossed mark on the bottom aluminium rail of the glass door; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-inauguracion-con-globos/2_rb.png"
+  ]
+ }
+]

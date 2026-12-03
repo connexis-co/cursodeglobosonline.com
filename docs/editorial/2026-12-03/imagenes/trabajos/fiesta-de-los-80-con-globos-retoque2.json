@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/1_ed2.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: the glowing UV fluorescent tube of the small lamp at the left must be completely clean and uniform from top to bottom; remove every small dark mark, scribble and printed glyph near the bottom end of the tube and near its top cap. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/fiesta-de-los-80-con-globos/1_ed.png"
+  ]
+ }
+]

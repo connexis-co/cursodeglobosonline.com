@@ -1,0 +1,32 @@
+[
+ {
+  "out": "cand/globos-metalicos/hero_ed.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-metalicos/hero_b.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only make the reflections inside the large silver round foil balloon at the top center, the silver star and the two pink foil hearts smooth and abstract: soft blurred gradients of the warm off-white wall tones, one soft vertical highlight of window light and the colors of the neighbouring balloons, with no rectangular window shapes, no window frames, no room and no dark figure reflected. Keep everything else identical: same framing, light, colors, grain and every other object. No text, letters, numbers or logos anywhere."
+ },
+ {
+  "out": "cand/globos-metalicos/1_ed.png",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-metalicos/1_b.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only replace the two gold latex balloons lying in the open kraft cardboard folder with two flat, fully deflated gold foil balloons lying flat in the folder, one round and one heart-shaped, each with a crimped seam around its edge and a narrow flat tail, soft wrinkles and a dull diffuse gold sheen, slightly out of focus like the rest of the folder. Keep everything else identical: same framing, light, colors, grain and every other object. No text, letters, numbers or logos anywhere."
+ },
+ {
+  "out": "cand/globos-metalicos/2_ed.png",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-metalicos/2_c.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only (1) remove the small dark human figure reflected in the center of both gold foil stars and the faint figure in the pink foil hearts, so the foil shows only smooth warm lamp highlights and golden and pink tones; (2) on the grey hand pump lying in front, replace the round disc knob at the end of the plunger rod with a short straight T-shaped crossbar handle of the same grey plastic. Keep everything else identical: same framing, light, colors, grain and every other object. No text, letters, numbers or logos anywhere."
+ }
+]

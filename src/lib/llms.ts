@@ -1,3 +1,4 @@
+import { sortCourses } from '@/lib/course-order';
 import { getCollection, type CollectionEntry } from '@/lib/emdash-content';
 import { getCountries, getClusters } from './emdash-content';
 
@@ -34,7 +35,7 @@ export async function courseRatingLine(c: Course): Promise<string> {
 }
 
 export async function loadLlmsData() {
-  const courses = (await getCollection('courses')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+  const courses = sortCourses(await getCollection('courses'));
   const posts = await getPublishedPosts();
   const clusters = (await getClusters()).map((c) => ({
     ...c,
@@ -56,7 +57,7 @@ export async function siteFacts(){const COUNTRIES=await getCountries();return [
   'Idioma: español. Modalidad: 100% online, en video, a tu ritmo, desde celular o computador.',
   'Compra y acceso: a través de Hotmart (plataforma de pago segura); el acceso llega al correo al instante.',
   'Garantía: 7 días de Hotmart con devolución del 100% del pago.',
-  'Certificado de estudios al terminar; acceso de por vida.',
+  'Certificado de finalización al terminar (curso libre: no es un título oficial ni equivale a educación formal); acceso de por vida.',
   `Mercados atendidos: ${COUNTRIES.map((c) => c.name).join(', ')} (precio convertido a moneda local en el checkout).`,
   `Parte del ecosistema Sably (${SITE.parent.url}). Productor de los cursos en Hotmart: MasterClasses.La.`,
   `Contacto: ${SITE.email} · WhatsApp ${COUNTRIES.find(c=>c.code==='co')?.phoneDisplay??''}.`,

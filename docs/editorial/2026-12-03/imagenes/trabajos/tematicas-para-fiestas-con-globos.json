@@ -1,0 +1,44 @@
+[
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/hero_a.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, frontal, chest height, natural daylight from a window on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A simple, pretty events room with a smooth white wall and light tile floor. On the wall, a finished organic balloon garland about 2 meters long arching over a dessert table: matte latex balloons filled with air in jungle green, olive green and beige, in three sizes (5, 11 and 16 inch), a few chrome gold balloons whose reflections show only the window light and the white wall, and tucked between the balloons several large green foil palm-leaf balloons about 80 cm long, flat, filled with air and attached to the garland. The garland is attached to the wall, nothing floats, knots face the wall. Below it, a dessert table with a plain beige tablecloth: a simple round cake with smooth white frosting on a wooden cake stand and two plain wooden trays of round plain cookies. No animal figures, no characters, no people. Composition: wide 16:9, the whole garland and the table inside the frame, with wall space above. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/hero_b.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, frontal, chest height, natural daylight from a window on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A simple, pretty events room with a smooth white wall and light tile floor. On the wall, a finished organic balloon garland about 2 meters long arching over a dessert table: matte latex balloons filled with air in jungle green, olive green and beige, in three sizes (5, 11 and 16 inch), a few chrome gold balloons whose reflections show only the window light and the white wall, and tucked between the balloons several large green foil palm-leaf balloons about 80 cm long, flat, filled with air and attached to the garland. The garland is attached to the wall, nothing floats, knots face the wall. Below it, a dessert table with a plain beige tablecloth: a simple round cake with smooth white frosting on a wooden cake stand and two plain wooden trays of round plain cookies. No animal figures, no characters, no people. Composition: wide 16:9, the whole garland and the table inside the frame, with wall space above. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/1_a.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, about 1.2 meters from the wall, soft natural daylight, neutral white balance, subtle sensor grain. Medium close detail of an organic balloon garland on a white wall: matte latex balloons filled with air in pastel lilac, pastel pink and pale yellow, 11-inch and 5-inch, knots toward the wall. Resting on top of the round balloons are three simple butterflies twisted from long thin latex modelling balloons (260 type): each butterfly has two pairs of rounded loop wings, upper pair larger, made from one modelling balloon in lilac or pink, twisted together at the center, and a short straight body with two short thin antennae made from a second, lighter modelling balloon in pale yellow or white. Matte latex, smooth twists, symmetrical but handmade. No faces drawn, no people. Composition: 3:2, all three butterflies fully inside the frame, garland filling the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/1_b.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, about 1.2 meters from the wall, soft natural daylight, neutral white balance, subtle sensor grain. Medium close detail of an organic balloon garland on a white wall: matte latex balloons filled with air in pastel lilac, pastel pink and pale yellow, 11-inch and 5-inch, knots toward the wall. Resting on top of the round balloons are three simple butterflies twisted from long thin latex modelling balloons (260 type): each butterfly has two pairs of rounded loop wings, upper pair larger, made from one modelling balloon in lilac or pink, twisted together at the center, and a short straight body with two short thin antennae made from a second, lighter modelling balloon in pale yellow or white. Matte latex, smooth twists, symmetrical but handmade. No faces drawn, no people. Composition: 3:2, all three butterflies fully inside the frame, garland filling the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/2_a.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, visible fine sensor noise, in a dark living room corner at night. A plain matte black fabric backdrop hangs on the wall; on it, an organic balloon garland of matte latex balloons filled with air in neon green, neon fuchsia, neon orange and neon yellow, 11-inch and 5-inch, attached to the fabric, knots toward the backdrop. A plain black ultraviolet light bar lies on the floor below, pointing up, glowing violet; the neon balloons fluoresce brightly in the UV light while the rest of the room stays dark with only a faint violet spill on the floor. Nothing floats. No people. Composition: 3:2, the whole garland and the light bar inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no plastic look, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/tematicas-para-fiestas-con-globos/2_b.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, visible fine sensor noise, in a dark living room corner at night. A plain matte black fabric backdrop hangs on the wall; on it, an organic balloon garland of matte latex balloons filled with air in neon green, neon fuchsia, neon orange and neon yellow, 11-inch and 5-inch, attached to the fabric, knots toward the backdrop. A plain black ultraviolet light bar lies on the floor below, pointing up, glowing violet; the neon balloons fluoresce brightly in the UV light while the rest of the room stays dark with only a faint violet spill on the floor. Nothing floats. No people. Composition: 3:2, the whole garland and the light bar inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no plastic look, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

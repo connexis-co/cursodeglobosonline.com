@@ -14,7 +14,7 @@
 
 @theme {
   /* ── Tipografía ─────────────────────────────────────────── */
-  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-display: 'Gabarito Variable', 'Nunito Sans Variable', 'Segoe UI', system-ui, sans-serif;
   --font-sans: 'Nunito Sans Variable', 'Segoe UI', system-ui, sans-serif;
 
   /* ── Paleta: crema (fondo casi-blanco, apenas cálido — sobrio como sably) ── */
@@ -170,11 +170,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-variation-settings:
-      'SOFT' 55,
-      'WONK' 1;
-    letter-spacing: -0.015em;
-    line-height: 1.12;
+    letter-spacing: -0.022em;
+    line-height: 1.1;
     text-wrap: balance;
   }
   ::selection {
@@ -185,6 +182,10 @@
 
 /* ── Utilidades propias ───────────────────────────────────── */
 @utility contenedor {
+  /* El contenido va por encima de la bandada de globos (capa fija con z-index 1 en
+     BalloonFlock.astro): los globos pasan entre el fondo de la sección y el contenido. */
+  position: relative;
+  z-index: 2;
   margin-inline: auto;
   width: 100%;
   max-width: 74rem;
@@ -205,21 +206,6 @@
   background-clip: text;
   color: transparent;
   animation: shimmer 6s linear infinite;
-}
-
-/* Parallax sutil de globos al hacer scroll (compone `translate` con el
-   `transform` del floating — dos propiedades distintas, sin conflicto). */
-@keyframes globo-plx {
-  to {
-    translate: 0 var(--plx, 80px);
-  }
-}
-@supports (animation-timeline: scroll()) {
-  .globo-plx {
-    animation: globo-plx linear both;
-    animation-timeline: scroll();
-    animation-range: 0 130vh;
-  }
 }
 
 @layer utilities {
@@ -362,5 +348,70 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Anuncios (AdSense, src/lib/ads): nativos con el sitio, rótulo «Publicidad» y alto reservado
+   para que el texto no salte cuando llega el anuncio. */
+@layer components {
+  .anuncio {
+    display: block;
+    clear: both;
+  }
+  .articulo > .anuncio {
+    margin-block: 2.4em;
+  }
+  .anuncio__rotulo {
+    display: block;
+    margin-bottom: 0.45rem;
+    text-align: center;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-ciruela-400);
+  }
+  .anuncio__caja {
+    display: flex;
+    min-height: var(--ad-h-m);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--color-crema-200);
+    border-radius: 1rem;
+    background: var(--color-crema-100);
+    padding: 0.5rem;
+    text-align: center;
+  }
+  .anuncio__ins {
+    width: 100%;
+  }
+  .anuncio--banda {
+    border-top: 1px solid var(--color-crema-200);
+    padding-top: 2.5rem;
+  }
+  .anuncio--banda .anuncio__caja {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+  .anuncio[data-adslot-collapsed] {
+    display: none;
+  }
+  /* Móvil: caja a todo el ancho de la pantalla, como una foto a sangre. Así el anuncio
+     adaptable (data-full-width-responsive) no se recorta ni se sale de la caja. */
+  @media (max-width: 767.98px) {
+    .anuncio__caja {
+      margin-inline: calc(50% - 50vw);
+      border-inline: 0;
+      border-radius: 0;
+      padding-inline: 0;
+    }
+  }
+  @media (min-width: 768px) {
+    .anuncio__caja {
+      min-height: var(--ad-h-d);
+    }
   }
 }

@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/globos-personalizados/hero_ed.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-personalizados/hero_a.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only (1) make the steel ruler on the right a completely plain brushed steel straightedge with no scale, tick marks or numbers; (2) clean the reflections in the large clear bubble balloon on the left: remove the reflected window panes, window frames and the faint dark human figure, so the bubble shows only two soft window highlights and the plain pale wall seen through it. Keep everything else identical: same framing, light, colors, grain and every other object. No text, letters, numbers, symbols or logos anywhere."
+ },
+ {
+  "out": "cand/globos-personalizados/2_ed.png",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-personalizados/2_b.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only clean the reflections in the two round gold foil balloons: smooth warm golden gradients with one soft highlight of window light, with no reflected room, window frames or dark human figure in them. Keep everything else identical: same framing, light, colors, grain and every other object. No text, letters, numbers, symbols or logos anywhere."
+ }
+]

@@ -1,0 +1,69 @@
+[
+ {
+  "out": "cand/globos-metalicos/1_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: On the two flat gold foil balloons inside the open kraft folder, reshape both tails into flat, thin heat-sealed foil strips like the tail of the silver balloon in the foreground (flat ribbon of foil with a straight sealed end, lying flat on the cardboard), with no round tubular opening; change nothing else in the image. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-metalicos/1_ed.png"
+  ]
+ },
+ {
+  "out": "cand/inflador-de-globos/hero_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the black cable that comes out of the small round socket on the lower front face of the grey inflator and runs across the table and down over the front edge to the floor; keep the socket empty, keep the cable that leaves the back-left of the inflator and drops to the floor, keep the cable that runs from the right side of the inflator to the foot pedal, and change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/inflador-de-globos/hero_ed.png"
+  ]
+ },
+ {
+  "out": "cand/inflador-de-globos/2_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the thin ring from the finger of the decorator's visible upper hand that is holding the balloon knots, leaving natural bare skin with the same knuckle creases and skin tone; also remove the tiny white crumb on the tiled floor near the left stand base; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/inflador-de-globos/2_ed.png"
+  ]
+ },
+ {
+  "out": "cand/globos-personalizados/hero_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: On the white vinyl sheet on the table, replace the faint half-formed ghost shapes in its middle-left area (blurry partial circle, smeared curls and crescents) with clean, crisp punched-out dots and small stars matching the rest of the sheet; and make the three knots under the pink balloons look like small, tight pink latex knots with a rolled lip instead of dark red flower-like discs; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-personalizados/hero_ed.png"
+  ]
+ },
+ {
+  "out": "cand/globos-personalizados/1_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Replace the narrow doubled paper-like strip with one wide sheet of thin, semi-transparent glossy transfer tape: its right half still lies flat over the right part of the white vinyl design on the green balloon, and its left half is peeled back on itself at a low angle and held between the thumb and index finger; the white vinyl shapes stay on the balloon and are visible through the tape; change nothing else (same hand, same balloon, same bucket, same light). Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-personalizados/1_c.png"
+  ]
+ },
+ {
+  "out": "cand/globos-personalizados/2_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: In the left gold foil balloon, remove the reflected standing human figure in the centre-right of the balloon and, in the right gold foil balloon, the dark vertical shape in its lower right; fill both areas with the same warm, softly blurred gold reflection of the beige wall that surrounds them, keeping the radial pleats, the seam and the metallic sheen of the foil exactly as they are; no dark blobs, no smooth plastic look; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/globos-personalizados/2_b.png"
+  ]
+ },
+ {
+  "out": "cand/globos-personalizados/1_rb.png",
+  "prompt": "Side close-up of an inflated sage-green latex balloon held in the mouth of a white bucket. A single wide sheet of semi-transparent transfer tape covers a white abstract vinyl design (waves, dots, leaves — no letters); one woman's hand without rings pinches the top-left corner between thumb and index and peels the sheet back slowly at a low angle, the white vinyl staying on the balloon. Only the hand and forearm in frame, no face. Neutral blurred background, side window light. Absolutely no text, letters, numbers, logos or watermarks anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

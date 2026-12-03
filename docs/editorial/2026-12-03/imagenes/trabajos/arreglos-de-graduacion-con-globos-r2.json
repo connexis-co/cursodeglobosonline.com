@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/arreglos-de-graduacion-con-globos/hero_ed.png",
+  "refs": [
+   "cand/arreglos-de-graduacion-con-globos/hero_b.png"
+  ],
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only inside the clear bubble balloon on the right, remove the flat round disc shape near its bottom so the bubble is one single clean transparent sphere with the gold confetti dots, and remove the faint reflected balloon shape at the left edge of the bubble; its reflections show only soft window highlights. Keep everything else identical: same framing, light, colors, balloons and objects."
+ },
+ {
+  "out": "cand/arreglos-de-graduacion-con-globos/1_ed.png",
+  "refs": [
+   "cand/arreglos-de-graduacion-con-globos/1_a.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only replace the four uninflated latex balloons at the top left with exactly six uninflated latex balloons of the same size and look, arranged neatly in the same area in three rows of two: top row two black, middle row two white, bottom row two metallic gold. No cream balloon. The round gold foil balloon below stays where it is and is not covered. Keep everything else identical: same framing, light, colors, balloons and objects."
+ }
+]

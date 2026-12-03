@@ -1,0 +1,32 @@
+[
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/hero_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: make the center labels of all six vinyl records on the low black table plain solid colors (red, pale blue, blue, orange) with no marks, dots, text or printing on them. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/fiesta-de-los-80-con-globos/hero_b.png"
+  ]
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: remove the small printed markings at the bottom of the glowing UV tube and the small label on the black base of the lamp, leaving plain black plastic and a plain tube. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/fiesta-de-los-80-con-globos/1_b.png"
+  ]
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/2_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: hide the balloon knots: remove the small knotted necks sticking up on top of the pink, green and yellow balloons around the can, so every balloon shows a smooth round surface as if its knot were turned toward the can. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/fiesta-de-los-80-con-globos/2_b.png"
+  ]
+ }
+]

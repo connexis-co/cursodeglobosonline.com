@@ -1,0 +1,29 @@
+[
+ {
+  "out": "cand/decoracion-de-graduacion-preescolar/hero_ed.png",
+  "refs": [
+   "cand/decoracion-de-graduacion-preescolar/hero_b.png"
+  ],
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only on the dark glass door and windows of the building at the left behind the diploma table, remove every letter, sticker, sign and printed shape so the glass is plain and dark with only soft reflections. Keep everything else identical: same framing, light, colors, balloons and objects."
+ },
+ {
+  "out": "cand/decoracion-de-graduacion-preescolar/2_ed.png",
+  "refs": [
+   "cand/decoracion-de-graduacion-preescolar/2_b.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only make the white tablecloth longer so it falls in soft natural folds all the way down to the wooden floor on the near end and along the side, completely hiding the metal folding table legs; the balloon garland stays attached along the side edge exactly as it is. Keep everything else identical: same framing, light, colors, balloons and objects."
+ },
+ {
+  "out": "cand/decoracion-de-graduacion-preescolar/1_c.png",
+  "aspecto": "4:3",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, soft even morning daylight under the roof of a clean covered school patio, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A classic spiral balloon arch, taller than it is wide (about 2.2 m tall and 1.5 m wide), made only of air-filled 11-inch latex balloons in red, yellow, blue and green, all the same size, round and taut, in a neat repeating four-color spiral, with no other colors and no popped or torn balloons. It stands at the entrance of the patio. The camera is close to the left leg of the arch, low at hip height, looking through and along the arch at a steep angle, so the arch is seen strongly from the side and curves away across the frame. The left leg rests in a heavy square plain grey concrete-look base on the floor; it is the sharpest part of the image. At the very top of the arch, four gold foil number balloons about 40 cm tall are fixed side by side with cable ties; because of the side angle they show only their thin edges, a soft out-of-focus cluster of upright gold shapes with no recognizable outline. Background far behind and softly blurred: the plain light walls and columns of the patio and a distant low stage with colorful balloons; no posters, no notices, no bunting, no signs, no murals. Composition: horizontal 4:3, the near base and the full near leg in frame, the arch crown near the top edge with a little space above it. No people, no children. Absolutely no text, letters, numbers, digits, logos, watermarks, labels, stickers, emblems, posters, notices or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze."
+ }
+]

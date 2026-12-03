@@ -1,0 +1,30 @@
+[
+ {
+  "out": "cand/decoracion-dia-de-la-mujer-con-globos/hero_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/4, subtle sensor grain, neutral white balance, slightly imperfect casual framing. Eye level, wide view, soft morning daylight from large windows on the right mixed with warm ceiling lights. The reception area of a modern small office: a smooth plain light grey wall with no signage, a light oak wood reception counter. A finished organic balloon garland about 2 m long rises diagonally from the end of the counter up the wall, attached flat to the wall: matte latex balloons of 10, 8 and 6 inches with a few 18-inch ones at the bottom, half purple, the rest lilac, pearl white and a few small satin gold ones, grouped in twos and threes of the same color. Set into the lower third of the garland, three large balloon flowers about 60 cm across, each with five round purple petal balloons around a gold center balloon. On the counter, a plain clear glass vase holding five simple flowers made from long twisting balloons, purple and lilac blossoms on green balloon stems, standing upright like a bouquet. All balloons are filled with air: they hang, rest or are attached; none float. Balloons are round, not pear-shaped, matte latex with a soft sheen, knots turned toward the wall and hidden, no strip, tape or wire visible, no balloon pierced by anything, no balloons fused together. Composition: wide 16:9, the whole garland, the flowers and the vase fully inside the frame with margin above and below. No people. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-dia-de-la-mujer-con-globos/hero_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/4, subtle sensor grain, neutral white balance, slightly imperfect casual framing. Eye level, wide view, soft morning daylight from large windows on the right mixed with warm ceiling lights. The reception area of a modern small office: a smooth plain light grey wall with no signage, a light oak wood reception counter. A finished organic balloon garland about 2 m long rises diagonally from the end of the counter up the wall, attached flat to the wall: matte latex balloons of 10, 8 and 6 inches with a few 18-inch ones at the bottom, half purple, the rest lilac, pearl white and a few small satin gold ones, grouped in twos and threes of the same color. Set into the lower third of the garland, three large balloon flowers about 60 cm across, each with five round purple petal balloons around a gold center balloon. On the counter, a plain clear glass vase holding five simple flowers made from long twisting balloons, purple and lilac blossoms on green balloon stems, standing upright like a bouquet. All balloons are filled with air: they hang, rest or are attached; none float. Balloons are round, not pear-shaped, matte latex with a soft sheen, knots turned toward the wall and hidden, no strip, tape or wire visible, no balloon pierced by anything, no balloons fused together. Composition: wide 16:9, the whole garland, the flowers and the vase fully inside the frame with margin above and below. No people. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-dia-de-la-mujer-con-globos/1_a.png",
+  "prompt": "Real photograph with a full-frame camera and a 35mm lens at f/5.6, looking down at the table at a 45 degree angle, soft natural light from a window on the left, neutral white balance, subtle sensor grain. A plain white work table. In a loose row, five finished flowers made from long 260 twisting balloons: each blossom is a ring of six equal rounded petal loops in purple or lilac around a small round green center, on a straight green balloon stem with two small leaf loops. Beside them: an opened plain clear bag with deflated long 260 balloons in purple and green; a plain grey double-action hand pump for balloons with a short nozzle; a small stack of blank white cards tied with a purple satin ribbon. No hands, no people. Composition: 3:2, everything fully inside the frame with a margin of table around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-dia-de-la-mujer-con-globos/1_b.png",
+  "prompt": "Real photograph with a full-frame camera and a 35mm lens at f/5.6, looking down at the table at a 45 degree angle, soft natural light from a window on the left, neutral white balance, subtle sensor grain. A plain white work table. In a loose row, five finished flowers made from long 260 twisting balloons: each blossom is a ring of six equal rounded petal loops in purple or lilac around a small round green center, on a straight green balloon stem with two small leaf loops. Beside them: an opened plain clear bag with deflated long 260 balloons in purple and green; a plain grey double-action hand pump for balloons with a short nozzle; a small stack of blank white cards tied with a purple satin ribbon. No hands, no people. Composition: 3:2, everything fully inside the frame with a margin of table around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

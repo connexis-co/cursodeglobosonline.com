@@ -24,6 +24,14 @@ npm run deploy:prod
 
 `npm run build` y `npm run deploy` corresponden a desarrollo. `build:prod` selecciona explícitamente `wrangler.production.jsonc`; cada desplegador valida los recursos de destino. Desplegar código **nunca** ejecuta el seed ni importa de nuevo el contenido.
 
+Anuncios (AdSense, solo en el blog): configuración única en `src/lib/ads/config.ts`. Detalle y operación en [`docs/ADSENSE.md`](docs/ADSENSE.md).
+
+Publicación programada del blog (Cron Trigger cada minuto, purga de caché y aviso a IndexNow): [`docs/PUBLICACION-PROGRAMADA.md`](docs/PUBLICACION-PROGRAMADA.md). Para ver lo programado: `node scripts/cms/programados.mjs --environment=production`. Cambiar una fecha: `scripts/cms/reprogramar.mjs`. Reforzar un artículo publicado con fecha: `scripts/cms/refuerzo.ts`.
+
+Descargas gratuitas en `public/descargas/` (banderín «Feliz cumpleaños» en PDF, generado por `scripts/descargas/banderin-feliz-cumpleanos.py`).
+
+Enlaces de afiliado (Mercado Libre y Amazon por país, apagados hasta tener los IDs): configuración única en `src/lib/afiliados/config.ts`. Activación en [`docs/AFILIADOS.md`](docs/AFILIADOS.md).
+
 ## Contenido y módulos
 
 - 4 cursos y 28 artículos, relacionados con autores, temas, países, ciudades y categorías.
@@ -37,6 +45,7 @@ npm run deploy:prod
 
 - [Operación y mapa de contenido](docs/migration/README.md)
 - [Lanzamiento, recursos y reversión](docs/migration/PRODUCTION.md)
+- [Rendimiento: caché compartida y snapshot de contenido](docs/seo/2026-10-05-rendimiento-cache-y-snapshot.md)
 - [Auditoría SEO y limitación de Ahrefs](docs/seo/2026-10-03-launch.md)
 - [Datos de Search Console](docs/seo/2026-10-03-search-console.md)
 - [Plugins y pendientes](docs/migration/PLUGINS.md)

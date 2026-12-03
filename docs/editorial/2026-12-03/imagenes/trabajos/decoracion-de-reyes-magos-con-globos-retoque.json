@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-reyes-magos-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the two small clear adhesive wall hooks on the wall above the balloon crown, leaving plain smooth cream wall. Keep everything else identical: same framing, light, colors, grain and every other object.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-reyes-magos-con-globos/1_b.png"
+  ]
+ }
+]

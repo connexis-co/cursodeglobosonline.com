@@ -1,0 +1,32 @@
+[
+ {
+  "out": "cand/decoracion-vaquera-con-globos/hero_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: In the front glass candy jar on the right, next to the right wooden crate, replace everything inside it with the same loose unwrapped red and brown candies as in the jar behind it, removing the dark grey vertical strip with light marks so no label, stripes or marks remain in the jar; on top of each of the two straw bales add two parallel strands of orange-brown polypropylene baling twine running along the length of the bale about 10 cm in from the long edges, slightly sunk into the straw; change nothing else, no text. Keep everything else identical: same framing, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-vaquera-con-globos/hero_b.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-vaquera-con-globos/1_ed2.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Add baling twine to both straw bales: two parallel strands of orange-brown polypropylene twine running along the top of each bale and continuing down across the visible cut end of the right-hand bale, slightly sunk into the straw and passing under the red bandana and the leather gloves; in the three copper chrome balloons resting on the right bale, blend the faint dark vertical smudges in the reflections into the same soft blurred room reflection (ceiling lights, pale wall, the red bandana patch), with no shapes that could read as people; change nothing else, no text. Keep everything else identical: same framing, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-vaquera-con-globos/1_ed.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-vaquera-con-globos/2_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the brown cardboard balloon sizer with three round holes, between the glue dot sheet and the grey hand pump, and fill its area with the same light wood tabletop, continuing the grain and the soft even light; keep every other object exactly as and where it is, no text. Keep everything else identical: same framing, colors, light and grain.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-vaquera-con-globos/2_b.png"
+  ]
+ }
+]

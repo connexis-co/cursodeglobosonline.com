@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
     return `## ${d.title}
 URL: ${SITE.url}/co/${c.id}/
 ${d.shortDescription}
-- ${d.lessonsCount} videos · nivel: ${d.level} · certificado de estudios · acceso de por vida · garantía de 7 días (Hotmart)
+- ${d.lessonsCount} videos · nivel: ${d.level} · certificado de finalización (no oficial) · acceso de por vida · garantía de 7 días (Hotmart)
 - ${coursePriceLine(c)}${ratingLines[i] ? `\n- ${ratingLines[i]}` : ''}
 
 Qué aprenderás:

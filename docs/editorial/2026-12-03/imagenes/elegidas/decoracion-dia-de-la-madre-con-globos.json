@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/decoracion-dia-de-la-madre-con-globos/hero_a.png",
+  "slug": "decoracion-dia-de-la-madre-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-dia-de-la-madre-con-globos/1_a.png",
+  "slug": "decoracion-dia-de-la-madre-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/decoracion-dia-de-la-madre-con-globos/2_a.png",
+  "slug": "decoracion-dia-de-la-madre-con-globos",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

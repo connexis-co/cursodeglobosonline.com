@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/arreglos-de-graduacion-con-globos/hero_ed2.png",
+  "refs": [
+   "cand/arreglos-de-graduacion-con-globos/hero_b.png"
+  ],
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only the clear bubble balloon on the right. In its lower part there is a flat elliptical disc with confetti lying on it, like a false bottom inside the bubble: remove that disc completely, so the lower half of the bubble is the same clear, thin transparent wall as the rest, through which the blurred chairs behind are seen, with a few gold confetti dots stuck to the inside. Also remove the faint reflection of a balloon at the left edge of the bubble. Keep the confetti in the upper half, the gold tassel and the white column exactly as they are. Keep everything else identical: same framing, light, colors, bouquet and box."
+ }
+]

@@ -1,0 +1,70 @@
+{
+  "slug": "decoracion-de-bienvenida-con-globos",
+  "title": "Decoración de bienvenida con globos: casa, bebé, aeropuerto y oficina",
+  "seoTitle": "Decoración de bienvenida con globos: ideas y cantidades",
+  "discoverTitle": "Bienvenida con globos para un viajero, un bebé o un nuevo compañero: cuántos globos y qué llevar",
+  "description": "Decoración de bienvenida con globos para la casa, un bebé, el aeropuerto o la oficina: cantidades, paletas, normas de hospitales y montaje la víspera.",
+  "primary": "decoracion de bienvenida",
+  "keywords": [
+    "decoracion de bienvenida",
+    "decoracion de bienvenida a casa",
+    "decoracion de bienvenida aeropuerto",
+    "decoracion bienvenida bebe a casa",
+    "arreglos de globos de bienvenida",
+    "decoracion de bienvenida con globos",
+    "bienvenida nuevo empleado oficina"
+  ],
+  "pillar": "decoracion-con-globos",
+  "course": "curso-de-decoracion-con-globos",
+  "related": [
+    "guirnalda-de-globos",
+    "bouquet-de-globos",
+    "como-decorar-con-globos-en-la-pared"
+  ],
+  "faqs": [
+    {
+      "q": "¿Qué se pone en una decoración de bienvenida a casa?",
+      "a": "Una guirnalda de globos alrededor de la puerta y letras metalizadas con el nombre en la sala. Con 2 m de guirnalda (de 39 a 66 globos) la entrada queda enmarcada. Todo se infla con aire la víspera."
+    },
+    {
+      "q": "¿Se pueden llevar globos al aeropuerto para recibir a alguien?",
+      "a": "No encontramos una norma general que lo prohíba, pero cada aeropuerto pone sus reglas: consulta antes. Lleva globos con aire en varillas o un metalizado con aire, no helio, y nunca los sueltes. Si quien los lleva va a volar, aerolíneas como JetBlue no aceptan globos con helio."
+    },
+    {
+      "q": "¿Puedo llevar globos al hospital cuando nace el bebé?",
+      "a": "Pregunta primero. Hay hospitales que prohíben los globos de látex y algunos también los metalizados en las salas de recién nacidos y de partos. Lo seguro es esperar a que la familia llegue a casa."
+    },
+    {
+      "q": "¿Cuántos globos necesito para decorar una puerta?",
+      "a": "Para una guirnalda de 2 m, entre 39 y 66 globos según lo tupida que la quieras. Con la mezcla de tres tamaños y la reserva del 15 %, compra unos 58."
+    },
+    {
+      "q": "¿Cuánto dura una decoración de bienvenida inflada con aire?",
+      "a": "Bajo techo y lejos del sol, varios días: la guía de arcos de Burton + Burton cuenta que lo inflado con aire se mantiene varios días. Con helio dura bastante menos."
+    }
+  ],
+  "publishAt": "2027-01-12T11:00:00Z",
+  "heroAlt": "Puerta de casa abierta enmarcada por una guirnalda de globos blancos, dorados y verde azulado que sube por el lado izquierdo y cruza el marco superior; adentro, una maleta sobre piso de baldosa",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "scene": "Entrada de una casa de barrio latinoamericano, puerta de madera abierta hacia un recibidor con piso de baldosa, luz cálida de las 5 de la tarde que entra de lado. Una guirnalda orgánica de globos de látex mate en blanco, dorado perlado y azul petróleo, de tres tamaños y bien apretada, sube por el lado izquierdo del marco y cruza todo el marco superior; queda colgada de ganchos ocultos. Al fondo, desenfocada, una maleta de viaje junto a la puerta. Sin letras ni texto, sin personas. Encuadre frontal desde la calle, a la altura del pecho.",
+      "alt": "Puerta de casa abierta enmarcada por una guirnalda de globos blancos, dorados y verde azulado que sube por el lado izquierdo y cruza el marco superior; adentro, una maleta sobre piso de baldosa"
+    },
+    {
+      "id": "1",
+      "aspect": "3:2",
+      "scene": "Sala de una casa con pared blanca, luz de mañana. Sobre una mesa baja de madera, los materiales de la guirnalda ordenados: una bolsa abierta con globos sin inflar en blanco, dorado y azul petróleo, un rollo de tira perforada para guirnalda, un paquete de ganchos adhesivos transparentes, un inflador manual de doble acción y un cartón con tres huecos redondos de distinto tamaño para calibrar. Al lado, ya inflados, cuatro globos de distintos tamaños. Vista cenital en ángulo, sin manos, sin marcas legibles.",
+      "alt": "Materiales para una guirnalda de bienvenida: globos sin inflar, tira perforada, ganchos adhesivos, inflador manual y calibrador de cartón",
+      "caption": "Todo lo de la guirnalda de la puerta se prepara la víspera."
+    },
+    {
+      "id": "2",
+      "aspect": "3:2",
+      "scene": "Escritorio de oficina moderno con monitor apagado, teclado y una planta pequeña, luz fría de ventanal. En una esquina del escritorio, un bouquet de cuatro globos de látex inflados con aire, en azul marino y blanco, sostenidos en varillas plásticas blancas que salen de una base pesada y lisa. El borde superior del cubículo lleva una guirnalda corta de unos 60 cm en los mismos colores. Sin personas, sin papeles con texto legible.",
+      "alt": "Escritorio de oficina con un bouquet de cinco globos azul marino y blanco en varillas y una guirnalda corta sujeta con pinzas al borde del cubículo",
+      "caption": "Para un nuevo compañero: globos con aire en varilla y nada en el paso."
+    }
+  ]
+}

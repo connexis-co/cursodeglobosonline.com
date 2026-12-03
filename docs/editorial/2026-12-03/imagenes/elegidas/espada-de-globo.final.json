@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/espada-de-globo/hero_b.png",
+  "slug": "espada-de-globo",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/espada-de-globo/1_ra.png",
+  "slug": "espada-de-globo",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/espada-de-globo/2_j.png",
+  "slug": "espada-de-globo",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

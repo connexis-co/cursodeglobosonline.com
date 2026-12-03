@@ -1,0 +1,32 @@
+[
+ {
+  "out": "cand/tanque-de-helio-para-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: remove the straight cut lines and seams on the kraft cardboard balloon sizer: the slit running from the top hole to the right edge and the short cuts joining the three holes to each other; leave one solid piece of plain kraft cardboard with three clean round holes, and change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/tanque-de-helio-para-globos/1_a.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-reyes-magos-con-globos/hero_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: in the gold foil star balloon, remove the dark standing human silhouette and the lit doorway reflected in the center of the star; replace them with a smooth continuation of the warm, softly blurred gold reflections around them, keeping the foil seams, the pleats and the white ribbon intact, and change nothing else in the image. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-reyes-magos-con-globos/hero_b.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-unicornio-con-globos/2_ed2.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: on the right half of the clear bubble balloon, remove the reflected window frame and the blurry outdoor view (from about the 2 o'clock to the 5 o'clock position along the bubble's edge) and replace them with a soft, even white highlight like the plain wall behind; keep the left-side window reflection, the small balloons inside, the horn, the ears, the base, the cake and everything else unchanged. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-unicornio-con-globos/2_ed.png"
+  ]
+ }
+]
