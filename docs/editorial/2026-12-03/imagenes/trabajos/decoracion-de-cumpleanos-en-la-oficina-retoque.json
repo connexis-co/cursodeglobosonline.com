@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-cumpleanos-en-la-oficina/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the two small white adhesive hooks on the wall just below the balloon garland, beside the upper corners of the door frame, leaving plain smooth wall. Keep everything else identical: same framing, light, colors, grain and every other object.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-cumpleanos-en-la-oficina/1_b.png"
+  ]
+ }
+]

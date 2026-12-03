@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-para-pedida-de-mano-con-globos/hero_ed.png",
+  "slug": "decoracion-para-pedida-de-mano-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-para-pedida-de-mano-con-globos/1_b.png",
+  "slug": "decoracion-para-pedida-de-mano-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ }
+]

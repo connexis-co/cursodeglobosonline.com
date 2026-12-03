@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-bienvenida-con-globos/hero_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the small silver logo plate on the front of the brown suitcase, leaving plain brown fabric. Keep everything else identical: same framing, light, colors, grain and every other object. Absolutely no text, letters, numbers or logos anywhere.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-bienvenida-con-globos/hero_a.png"
+  ]
+ }
+]

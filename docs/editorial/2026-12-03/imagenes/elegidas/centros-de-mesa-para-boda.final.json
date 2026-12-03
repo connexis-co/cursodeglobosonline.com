@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/centros-de-mesa-para-boda/hero_b.png",
+  "slug": "centros-de-mesa-para-boda",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/centros-de-mesa-para-boda/1_b.png",
+  "slug": "centros-de-mesa-para-boda",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/centros-de-mesa-para-boda/2_a.png",
+  "slug": "centros-de-mesa-para-boda",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

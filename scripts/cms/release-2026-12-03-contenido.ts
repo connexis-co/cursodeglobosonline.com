@@ -59,7 +59,7 @@ async function upload(file:string,name:string,alt:string){
  const slugs=(await files).filter(f=>f.endsWith('.json')).map(f=>f.replace(/\.json$/,'')).filter(s=>!only||only.includes(s)).sort();
  const metas:Meta[]=[];for(const slug of slugs)metas.push(JSON.parse(await readFile(`${DIR}/meta/${slug}.json`,'utf8')));
  metas.sort((a,b)=>Date.parse(a.publishAt)-Date.parse(b.publishAt)); // los relacionados apuntan hacia atrás
- for(const m of metas){
+ for(const m of metas){try{
   const md=await readFile(`${DIR}/${m.slug}.md`,'utf8');
   const errors=checkMeta(m,md);if(errors.length){log.push(`! ${m.slug}: ${errors.join('; ')}`);continue;}
   const dictamen=await readFile(`${DIR}/verificacion/${m.slug}.md`,'utf8').catch(()=>'');
@@ -77,6 +77,8 @@ async function upload(file:string,name:string,alt:string){
   const [pillar,course]=await Promise.all([entry('blog',m.pillar),entry('courses',m.course)]);
   const related=m.related.map(s=>idBySlug.get(s));
   assert.ok(related.every(Boolean)&&statusBySlug.get(m.pillar)==='published',`${m.slug}: pilar o relacionados inexistentes`);
+  const noPublicados=m.related.filter(s=>statusBySlug.get(s)!=='published');
+  assert.ok(!noPublicados.length,`${m.slug}: relacionados sin publicar (globos-integrity los rechaza): ${noPublicados.join(', ')}`);
   const heroImg=m.images.find(i=>i.id==='hero')!;
   const hero=await upload(fotos.hero!,`${m.slug}.webp`,m.heroAlt||heroImg.alt);
   const blocks:Record<string,Record<string,unknown>>={};
@@ -97,7 +99,7 @@ async function upload(file:string,name:string,alt:string){
   else await api(`/_emdash/api/content/blog/${created.item.id}/schedule?locale=es`,json('POST',{_rev:created._rev,scheduledAt:when.toISOString()}));
   const after=await entry('blog',m.slug);
   log.push(`  ✓ ${after.item.status}${after.item.scheduledAt?' para '+after.item.scheduledAt:''}`);
- }
+ }catch(error){log.push(`  ✗ ${m.slug}: ${String(error).slice(0,300)}`);}}
  console.log(log.join('\n'));
  console.log(publish?`Aplicado en ${environment} (${origin}). Respaldos en ${backupDir}.`:`Simulación en ${environment}: nada se modificó. Añade --publish para aplicar.`);
 }

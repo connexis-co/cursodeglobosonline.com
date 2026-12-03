@@ -1,0 +1,64 @@
+{
+  "slug": "globos-personalizados",
+  "title": "Globos personalizados: cómo ponerles nombre y frases en vinil o rotulador",
+  "seoTitle": "Globos personalizados: cómo ponerles nombre y frases",
+  "discoverTitle": "Globos personalizados con nombre: qué método va en cada globo, tamaño de letra y vinil sin burbujas",
+  "description": "Globos personalizados con nombre: vinil, stickers, rotulador o impresión, en qué globo va cada uno, tamaño de letra y cómo pegar el vinil sin burbujas.",
+  "primary": "globos personalizados",
+  "keywords": [
+    "globos personalizados",
+    "globos personalizados con nombre",
+    "globo burbuja personalizado",
+    "vinil para globos",
+    "letras de vinil para globos",
+    "globos personalizados de cumpleaños",
+    "como personalizar globos",
+    "como escribir en un globo"
+  ],
+  "pillar": "tipos-y-tamanos-de-globos",
+  "course": "curso-de-globos-burbuja",
+  "related": [
+    "globos-burbuja-decorados",
+    "como-inflar-un-globo-burbuja",
+    "cuanto-dura-un-globo-con-helio"
+  ],
+  "faqs": [
+    {
+      "q": "¿Qué vinil se usa para globos?",
+      "a": "Vinil adhesivo permanente y delgado, del que se usa para rotular, junto con cinta de transferencia de adherencia baja o media. Una guía de decoración con globos recomienda el Oracal 651 permanente. El vinil textil de planchar no sirve: necesita calor, y Bargain Balloons advierte que el látex se funde con el calor."
+    },
+    {
+      "q": "¿Se puede poner vinil en un globo de látex?",
+      "a": "Sí, pero es el más difícil: tiene más curva y encoge rápido, sobre todo con helio. Pega el vinil con el globo ya inflado y calibrado, el mismo día de la entrega, y usa letras de un tamaño que quepa en el frente."
+    },
+    {
+      "q": "¿Cómo escribir en un globo sin que se corra?",
+      "a": "Usa rotulador permanente o marcador de pintura que no sea al agua, y deja secar el tiempo que indique el rotulador antes de tocar o de terminar de inflar. Practica antes el espacio con un rotulador lavable sobre un globo de prueba."
+    },
+    {
+      "q": "¿Dónde mandar a imprimir globos personalizados?",
+      "a": "En imprentas de globos promocionales, que trabajan sobre todo en serigrafía. Pide cotización indicando cantidad, tamaño del globo, colores del globo y número de tintas: el mínimo y el plazo los fija cada imprenta."
+    },
+    {
+      "q": "¿Se pueden personalizar globos con helio?",
+      "a": "Sí. En un metálico, que flota al menos de 3 a 5 días según Qualatex, el vinil acompaña al globo todo ese tiempo. En látex con helio, pega las letras justo antes de entregarlo: un 11 pulgadas sin tratar flota de 18 a 24 horas y, al encoger, arruga el vinil."
+    }
+  ],
+  "publishAt": "2026-12-18T11:00:00Z",
+  "heroAlt": "Mesa de trabajo con un globo burbuja transparente apoyado en un balde, tres globos de látex rosa palo, una hoja de vinil blanco con estrellas y puntos recortados, cinta de transferencia, espátula, bisturí y regla metálica",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "scene": "Mesa de trabajo blanca junto a una ventana, luz suave de mañana. A la izquierda, un globo burbuja transparente de 24 pulgadas inflado, apoyado en la boca de un balde blanco para que no ruede; a la derecha, tres globos de látex rosa palo de 12 pulgadas inflados con aire. Sobre la mesa, una hoja de vinil blanco con formas recortadas abstractas (sin letras legibles), un rollo de cinta de transferencia semitransparente, una espátula plástica, un bisturí y una regla metálica. Sin personas, sin texto legible en ningún objeto.",
+      "alt": "Mesa de trabajo con un globo burbuja transparente apoyado en un balde, tres globos de látex rosa palo, una hoja de vinil blanco con estrellas y puntos recortados, cinta de transferencia, espátula, bisturí y regla metálica"
+    },
+    {
+      "id": "1",
+      "aspect": "3:2",
+      "scene": "Primer plano lateral de un globo de látex color salvia inflado, sujeto en la boca de un balde, con una tira de cinta de transferencia semitransparente a medio retirar sobre su frente; debajo se ve vinil blanco ya adherido con formas curvas abstractas (no letras legibles). Una sola mano de mujer, sin anillos, sostiene la esquina de la cinta despegándola despacio. Fondo neutro desenfocado, luz de ventana lateral.",
+      "alt": "Mano despega despacio la cinta de transferencia de un vinil blanco pegado sobre un globo de látex salvia apoyado en un balde",
+      "caption": "La cinta se retira despacio, del centro hacia los lados."
+    }
+  ]
+}

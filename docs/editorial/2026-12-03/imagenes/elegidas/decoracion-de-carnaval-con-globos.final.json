@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-de-carnaval-con-globos/hero_b.png",
+  "slug": "decoracion-de-carnaval-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-carnaval-con-globos/1_c.png",
+  "slug": "decoracion-de-carnaval-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ }
+]

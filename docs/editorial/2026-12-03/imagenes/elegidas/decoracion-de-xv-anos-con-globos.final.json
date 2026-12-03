@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-de-xv-anos-con-globos/hero_a.png",
+  "slug": "decoracion-de-xv-anos-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-xv-anos-con-globos/1_sb.png",
+  "slug": "decoracion-de-xv-anos-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ }
+]

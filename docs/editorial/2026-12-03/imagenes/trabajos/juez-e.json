@@ -1,0 +1,94 @@
+[
+ {
+  "out": "cand/decoracion-de-xv-anos-con-globos/hero_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the small red illuminated emergency exit sign above the door on the far left wall, leaving plain beige wall; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-xv-anos-con-globos/hero_a.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-xv-anos-con-globos/1_ra.png",
+  "prompt": "Documentary photograph of a quinceañera banquet room before guests arrive, warm light from a crystal chandelier plus soft daylight, camera at the eye level of a seated guest, 3:2. Two round banquet tables with white tablecloths, dressed white chair covers, white plates, folded white napkins, cutlery and clear wine glasses. FRONT TABLE (sharp focus): a LOW centerpiece only — seven small 5-inch matte latex balloons (each about 12 cm across, clearly smaller than the bowl of a wine glass, about half the height of the wine glasses next to them) in burgundy and nude, sitting in a tight ring around a short clear glass vase with a few pink roses; the whole centerpiece, roses included, stays below the rim of the wine glasses, under 30 cm tall; NO ribbons, NO helium balloons and NO weight on the front table. BACK TABLE (slightly out of focus): a TALL helium bouquet — three 11-inch latex balloons (burgundy, nude, burgundy) and one 18-inch round gold foil balloon, each on its own straight taut gold curling ribbon, all ribbons converging to one small gold balloon weight in the center of the back table, the balloons floating about 1 m above the table, well above a seated person's head. The gold foil reflects only blurred warm chandelier light. Matte latex with a soft sheen, real contact shadows, no HDR, no golden haze. No people, no faces, no mirrors showing people, no text, letters, numbers or logos anywhere. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-xv-anos-con-globos/1_rb.png",
+  "prompt": "Documentary photograph of a quinceañera banquet room before guests arrive, warm light from a crystal chandelier plus soft daylight, camera at the eye level of a seated guest, 3:2. Two round banquet tables with white tablecloths, dressed white chair covers, white plates, folded white napkins, cutlery and clear wine glasses. FRONT TABLE (sharp focus): a LOW centerpiece only — seven small 5-inch matte latex balloons (each about 12 cm across, clearly smaller than the bowl of a wine glass, about half the height of the wine glasses next to them) in burgundy and nude, sitting in a tight ring around a short clear glass vase with a few pink roses; the whole centerpiece, roses included, stays below the rim of the wine glasses, under 30 cm tall; NO ribbons, NO helium balloons and NO weight on the front table. BACK TABLE (slightly out of focus): a TALL helium bouquet — three 11-inch latex balloons (burgundy, nude, burgundy) and one 18-inch round gold foil balloon, each on its own straight taut gold curling ribbon, all ribbons converging to one small gold balloon weight in the center of the back table, the balloons floating about 1 m above the table, well above a seated person's head. The gold foil reflects only blurred warm chandelier light. Matte latex with a soft sheen, real contact shadows, no HDR, no golden haze. No people, no faces, no mirrors showing people, no text, letters, numbers or logos anywhere. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/1_ra.png",
+  "prompt": "Overhead top-down photograph on a plain matte white table, soft diffuse daylight from a window on the left, gentle soft shadows, natural photographic grain, no hands, no people. ONE single silver satin 260 twisting balloon (modelling balloon, about 5 cm thick), inflated and tied with ONE small knot at its left end; the knot shows the rolled latex lip. Starting right after the knot, in a straight horizontal line from left to right: a small round 2.5 cm bubble, a long 15 cm bubble, a small round 2.5 cm bubble and a medium 10 cm bubble, each separated by a tight twist; the four bubbles are NOT closed into a loop. From the far end of the 10 cm bubble the SAME balloon continues as one long smooth uninterrupted tube that curves up and back across the table in a wide gentle arc, and ends in a limp, flat, uninflated tail about 7 cm long, the closed rounded tip of the balloon, lying loose on the table. There is NO second knot and NO second neck anywhere: the only knot is at the start of the bubble chain. Directly below the four bubbles, parallel to them, a plain clear acrylic 30 cm ruler with fine black tick marks only, no numbers, no text, no logos. Clean, minimal, realistic product photograph, true-to-life latex texture with a soft sheen, not chrome, no HDR, no glow. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/1_rb.png",
+  "prompt": "Overhead top-down photograph on a plain matte white table, soft diffuse daylight from a window on the left, gentle soft shadows, natural photographic grain, no hands, no people. ONE single silver satin 260 twisting balloon (modelling balloon, about 5 cm thick), inflated and tied with ONE small knot at its left end; the knot shows the rolled latex lip. Starting right after the knot, in a straight horizontal line from left to right: a small round 2.5 cm bubble, a long 15 cm bubble, a small round 2.5 cm bubble and a medium 10 cm bubble, each separated by a tight twist; the four bubbles are NOT closed into a loop. From the far end of the 10 cm bubble the SAME balloon continues as one long smooth uninterrupted tube that curves up and back across the table in a wide gentle arc, and ends in a limp, flat, uninflated tail about 7 cm long, the closed rounded tip of the balloon, lying loose on the table. There is NO second knot and NO second neck anywhere: the only knot is at the start of the bubble chain. Directly below the four bubbles, parallel to them, a plain clear acrylic 30 cm ruler with fine black tick marks only, no numbers, no text, no logos. Clean, minimal, realistic product photograph, true-to-life latex texture with a soft sheen, not chrome, no HDR, no glow. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/espada-de-globo/2_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Same composition, but a Latin American home patio: smooth warm-white stucco wall, terracotta floor tiles, potted geraniums, ferns and a bougainvillea, an old wooden chair; keep both balloon swords and the white bag of silver, white and black popped balloon scraps exactly as described; no text. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/espada-de-globo/2_ed.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-inauguracion-con-globos/2_ra.png",
+  "prompt": "Documentary photo, knee-height view at dawn, cool low blue-hour light, slight film grain. On a clean, swept concrete sidewalk in front of a small light-painted Latin American shopfront (plain smooth wall, aluminium-framed glass door, no signage), the base of a balloon column stands right against the facade, touching the wall. The column base is a square dark steel plate with a vertical silver metal pole; a canvas sandbag wrapped in plain white cloth sits on the plate around the pole as extra weight. Starting directly above the base, the first three layers of the column are tight four-balloon clusters of 11-inch matte latex balloons, alternating white and sand-beige layers, each cluster fully wrapping the pole so the pole is completely hidden between the balloons, knots turned inward, balloons round and evenly sized. Beside the base on the sidewalk: a small clear plastic storage box holding a bundle of white cable ties, a closed grey electric balloon inflator with exactly two black nozzles on top and one single carrying handle, its black power cord neatly coiled, and a clear zip bag of uninflated white and sand latex balloons. The sidewalk is clean, no debris, no balloon scraps, no peeling paint. No people, no text, no numbers, no logos, no stickers or labels anywhere (box, bag, inflator, door, wall). Shallow depth of field, focus on the sandbag and the lowest clusters. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-inauguracion-con-globos/2_rb.png",
+  "prompt": "Documentary photo, knee-height view at dawn, cool low blue-hour light, slight film grain. On a clean, swept concrete sidewalk in front of a small light-painted Latin American shopfront (plain smooth wall, aluminium-framed glass door, no signage), the base of a balloon column stands right against the facade, touching the wall. The column base is a square dark steel plate with a vertical silver metal pole; a canvas sandbag wrapped in plain white cloth sits on the plate around the pole as extra weight. Starting directly above the base, the first three layers of the column are tight four-balloon clusters of 11-inch matte latex balloons, alternating white and sand-beige layers, each cluster fully wrapping the pole so the pole is completely hidden between the balloons, knots turned inward, balloons round and evenly sized. Beside the base on the sidewalk: a small clear plastic storage box holding a bundle of white cable ties, a closed grey electric balloon inflator with exactly two black nozzles on top and one single carrying handle, its black power cord neatly coiled, and a clear zip bag of uninflated white and sand latex balloons. The sidewalk is clean, no debris, no balloon scraps, no peeling paint. No people, no text, no numbers, no logos, no stickers or labels anywhere (box, bag, inflator, door, wall). Shallow depth of field, focus on the sandbag and the lowest clusters. Absolutely no text, letters, numbers, logos, watermarks or printed patterns anywhere. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-aniversario-con-globos/hero_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the three large burgundy and dusty-rose balloons hovering at mid-height between the dresser and the wall on the right side of the room (between the dresser top and the balloon cluster on the floor); fill in the plain light wall, the white baseboard and the dark wooden dresser front behind them. Keep the balloons resting on the floor along the dresser base, the balloons and candle on top of the dresser, the foil hearts and everything else unchanged. No ribbons. Keep the same composition, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-aniversario-con-globos/hero_ed.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-aniversario-con-globos/1_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Replace only the photo at the top of the fourth string (the couple embracing with blurred faces) with a photo of a couple seen from behind, walking on a beach at sunset, no faces visible and no blur effect; keep the same white border, size, angle and wooden clothespin, and change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-aniversario-con-globos/1_ed.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-de-bienvenida-con-globos/2_j.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: Remove the faint three-character logo mark centered on the bottom bezel of the black computer monitor, leaving a plain matte black bezel; change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-bienvenida-con-globos/2_c.png"
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/centros-de-mesa-para-bautizo/1_ed2.png",
+  "refs": [
+   "cand/centros-de-mesa-para-bautizo/1_ed.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the tiny engraved marks on the metal blade of the scissors near the pivot screw, so the steel blade is completely plain. Keep everything else identical. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain."
+ },
+ {
+  "out": "cand/decoracion-despedida-de-soltera-con-globos/1_ed2.png",
+  "refs": [
+   "cand/decoracion-despedida-de-soltera-con-globos/1_ed.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the tiny printed marks on the edge of the clear perforated plastic strip roll (upper left, next to the gold balloons) and on the white roll of glue dots, so both rolls are completely plain and unprinted. Keep everything else identical. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain."
+ }
+]

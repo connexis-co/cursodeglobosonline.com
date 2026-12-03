@@ -1,0 +1,21 @@
+[
+ {
+  "src": "cand/tematicas-para-fiestas-con-globos/hero_b.png",
+  "slug": "tematicas-para-fiestas-con-globos",
+  "id": "hero",
+  "aspect": "16:9",
+  "alt_propuesto": "Arco de globos en dos verdes, beige y dorado con hojas tropicales metálicas alrededor de una mesa de postres de temática safari"
+ },
+ {
+  "src": "cand/tematicas-para-fiestas-con-globos/1_a.png",
+  "slug": "tematicas-para-fiestas-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/tematicas-para-fiestas-con-globos/2_a.png",
+  "slug": "tematicas-para-fiestas-con-globos",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "src": "cand/decoracion-de-cumpleanos/hero_b.png",
+  "slug": "decoracion-de-cumpleanos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-cumpleanos/1_a.png",
+  "slug": "decoracion-de-cumpleanos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/decoracion-de-cumpleanos/2_a.png",
+  "slug": "decoracion-de-cumpleanos",
+  "id": "2",
+  "aspect": "3:2",
+  "alt_propuesto": "Punta de una guirnalda de globos verde azulado y blanco atada con hilo de nailon a un gancho adhesivo removible en la pared"
+ }
+]

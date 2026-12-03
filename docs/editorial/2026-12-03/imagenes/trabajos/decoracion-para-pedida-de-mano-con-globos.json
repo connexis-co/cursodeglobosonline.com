@@ -1,0 +1,40 @@
+[
+ {
+  "out": "cand/decoracion-para-pedida-de-mano-con-globos/hero_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, subtle sensor grain, warm-neutral white balance, at hip height, medium depth of field. The living room of a modern apartment at dusk, lit only by warm LED candles and one warm floor lamp in a corner; the window behind shows a deep blue evening sky without buildings in focus. In the background, a free-standing balloon heart about 1.5 m tall on a low base hidden by balloons: an organic garland of matte latex balloons in 5, 11 and 16 inch sizes in white, nude beige and burgundy covers the whole heart outline, the white tube frame barely visible between balloons, the center of the heart open. Above and behind the heart, ten white latex helium balloons, egg-shaped, each on a thin white ribbon pulled taut and perfectly straight down to weights hidden behind the heart, at slightly different heights. From the foreground to the heart, a path on the wooden floor: on each side, alternating, small clusters of three air-filled balloons resting on the floor (one white 11-inch and two burgundy 5-inch) and LED candles inside short plain clear glass tumblers; red rose petals scattered along the center of the path. Air balloons rest on the floor and never float; knots hidden. Composition: wide 16:9, the whole heart and the helium balloons inside the frame with margin above, the path leading in from the bottom edge. No people. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-para-pedida-de-mano-con-globos/hero_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, subtle sensor grain, warm-neutral white balance, at hip height, medium depth of field. The living room of a modern apartment at dusk, lit only by warm LED candles and one warm floor lamp in a corner; the window behind shows a deep blue evening sky without buildings in focus. In the background, a free-standing balloon heart about 1.5 m tall on a low base hidden by balloons: an organic garland of matte latex balloons in 5, 11 and 16 inch sizes in white, nude beige and burgundy covers the whole heart outline, the white tube frame barely visible between balloons, the center of the heart open. Above and behind the heart, ten white latex helium balloons, egg-shaped, each on a thin white ribbon pulled taut and perfectly straight down to weights hidden behind the heart, at slightly different heights. From the foreground to the heart, a path on the wooden floor: on each side, alternating, small clusters of three air-filled balloons resting on the floor (one white 11-inch and two burgundy 5-inch) and LED candles inside short plain clear glass tumblers; red rose petals scattered along the center of the path. Air balloons rest on the floor and never float; knots hidden. Composition: wide 16:9, the whole heart and the helium balloons inside the frame with margin above, the path leading in from the bottom edge. No people. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-para-pedida-de-mano-con-globos/1_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/4, subtle sensor grain, neutral white balance, slightly imperfect casual framing. Seen from a standing height looking down at about 45 degrees, daylight from a side window on the left. On a plain light grey rug in a tidy living room, a heart-shaped frame made of flexible white plastic tubing about 1.5 m tall lies flat on the floor. The left half of the heart is already covered with an organic garland of matte latex balloons in white, nude beige and burgundy, in mixed 5, 11 and 16 inch sizes; the right half is still the bare white tube. Next to it on the rug: a large clear plastic bag holding ready-made clusters of four inflated balloons in the same colors; a coiled roll of clear perforated balloon decorating strip; a small spool of clear nylon fishing line; a few loose white plastic cable ties; a plain brown cardboard balloon sizer with round holes. One adult's two forearms and hands, with short plain nails and no rings, sleeves of a plain grey sweater, enter from the right edge and are pulling the tail of a white cable tie tight around the bare tube where the garland ends; five fingers on each hand, clearly separated from the tube. No face visible. Composition: 3:2, the whole heart frame inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-para-pedida-de-mano-con-globos/1_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/4, subtle sensor grain, neutral white balance, slightly imperfect casual framing. Seen from a standing height looking down at about 45 degrees, daylight from a side window on the left. On a plain light grey rug in a tidy living room, a heart-shaped frame made of flexible white plastic tubing about 1.5 m tall lies flat on the floor. The left half of the heart is already covered with an organic garland of matte latex balloons in white, nude beige and burgundy, in mixed 5, 11 and 16 inch sizes; the right half is still the bare white tube. Next to it on the rug: a large clear plastic bag holding ready-made clusters of four inflated balloons in the same colors; a coiled roll of clear perforated balloon decorating strip; a small spool of clear nylon fishing line; a few loose white plastic cable ties; a plain brown cardboard balloon sizer with round holes. One adult's two forearms and hands, with short plain nails and no rings, sleeves of a plain grey sweater, enter from the right edge and are pulling the tail of a white cable tie tight around the bare tube where the garland ends; five fingers on each hand, clearly separated from the tube. No face visible. Composition: 3:2, the whole heart frame inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object, bag and box is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-para-pedida-de-mano-con-globos/hero_ed.png",
+  "refs": [
+   "cand/decoracion-para-pedida-de-mano-con-globos/hero_b.png"
+  ],
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the tiny logo mark on the bottom bezel of the black television on the far left, leaving the bezel plain black. Keep everything else identical: same framing, light, balloons, ribbons, candles and colors."
+ }
+]

@@ -1,0 +1,71 @@
+{
+  "slug": "inflador-de-globos",
+  "title": "Inflador de globos: manual, eléctrico o de doble boquilla, cuál conviene",
+  "seoTitle": "Inflador de globos: manual o eléctrico, cuál conviene",
+  "discoverTitle": "Inflador de globos manual, eléctrico, de pedal o con temporizador: cuál comprar según cuántos globos inflas",
+  "description": "Inflador de globos manual, eléctrico de una o dos boquillas, con temporizador o de batería: cuál conviene según tu volumen, voltaje y límites de uso.",
+  "primary": "inflador de globos",
+  "keywords": [
+    "inflador de globos",
+    "inflador de globos electrico",
+    "bomba para inflar globos",
+    "inflador de globos manual",
+    "maquina para inflar globos",
+    "inflador de bombas",
+    "inflador de globos profesional",
+    "inflador para globos 260"
+  ],
+  "pillar": "tipos-y-tamanos-de-globos",
+  "course": "curso-de-decoracion-con-globos",
+  "related": [
+    "como-inflar-globos",
+    "guirnalda-de-globos",
+    "como-inflar-globos-largos"
+  ],
+  "faqs": [
+    {
+      "q": "¿Qué inflador de globos es mejor, manual o eléctrico?",
+      "a": "Depende de cuántos globos inflas. Para una fiesta en casa o para aprender globoflexia, el manual de doble acción basta y te da control. Si haces arcos o guirnaldas, que piden cientos de globos, el eléctrico de dos boquillas te ahorra horas."
+    },
+    {
+      "q": "¿Se puede inflar un globo metálico con inflador eléctrico?",
+      "a": "Sí, con el reductor de boquilla para metálicos y a pulsos cortos, o con un modelo que tenga modo de baja presión. En modo continuo se pasa de aire en segundos y revienta por la costura."
+    },
+    {
+      "q": "¿Un inflador eléctrico sirve para globos de helio?",
+      "a": "No. El inflador mete aire, y un globo con aire no flota. Para que suban necesitas un tanque o un cilindro de helio con su regulador; el inflador sirve para todo lo que va colgado, pegado o en estructura."
+    },
+    {
+      "q": "¿Por qué se apaga solo mi inflador eléctrico?",
+      "a": "Casi siempre es la protección contra recalentamiento. Pasa cuando lo usas en continuo por mucho tiempo, cuando trabajas con reductores o cuando las rejillas quedaron tapadas. Desconéctalo, déjalo enfriar y revisa en la ficha cuánto tiempo seguido aguanta tu modelo."
+    },
+    {
+      "q": "¿Cómo infla globos un inflador con temporizador?",
+      "a": "Fijas los segundos que necesita un globo para llegar a su medida y el aparato corta el aire solo cada vez que lo activas. Infla uno de muestra, pásalo por el calibrador, ajusta el tiempo y repite. Si cambias de tamaño o de marca de globo, vuelve a calibrar."
+    }
+  ],
+  "publishAt": "2026-12-08T11:00:00Z",
+  "heroAlt": "Inflador eléctrico de dos boquillas con su pedal sobre una mesa de taller, junto a una caja de globos de látex terracota, crema y verde oliva inflados y un calibrador de cartón",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "scene": "Taller de decoración con luz natural de ventana a la derecha. Sobre una mesa de madera, un inflador eléctrico de globos compacto de plástico, de dos boquillas, con su pedal conectado por cable apoyado en el piso. Alrededor, una caja abierta llena de globos de látex inflados con aire, de 11 y 5 pulgadas, en terracota, crema y verde oliva, los de cada medida iguales entre sí; un calibrador de cartón con huecos redondos recostado contra la caja. Sin personas, sin marcas, etiquetas ni textos legibles en el aparato.",
+      "alt": "Inflador eléctrico de dos boquillas con su pedal sobre una mesa de taller, junto a una caja de globos de látex terracota, crema y verde oliva inflados y un calibrador de cartón"
+    },
+    {
+      "id": "1",
+      "aspect": "3:2",
+      "scene": "Comparativa sobre fondo de papel gris claro, vista cenital: a la izquierda un inflador manual de mano de émbolo, al centro un inflador manual de pie tipo fuelle, a la derecha un inflador eléctrico pequeño de una boquilla. Delante de cada uno, dos globos de látex redondos inflados en color mostaza, y delante del manual de mano además un globo largo 260 inflado en blanco. Luz suave y pareja de estudio, sin manos, sin textos ni logos.",
+      "alt": "Inflador manual de mano, inflador de pie y eléctrico de una boquilla en fila, con globos redondos y un globo largo inflados delante",
+      "caption": "De izquierda a derecha: manual de mano, de pie y eléctrico de una boquilla."
+    },
+    {
+      "id": "2",
+      "aspect": "4:3",
+      "scene": "Montaje de una guirnalda en una sala de eventos de día: en primer plano, desenfocado, el inflador eléctrico de dos boquillas en el piso con el cable recogido por detrás de una pata de mesa; al fondo, en foco, una decoradora de unos 30 años, de perfil y sin mirar a cámara, amarra un par de globos de látex verde salvia y blanco mientras la guirnalda ya armada cuelga de un bastidor detrás de ella. Luz de ventanales, sin textos ni logos.",
+      "alt": "Decoradora amarra globos verde salvia y blanco frente a una guirnalda a medio armar, con el inflador eléctrico en el piso",
+      "caption": "El cable va por detrás del montaje, nunca cruzando el paso."
+    }
+  ]
+}
