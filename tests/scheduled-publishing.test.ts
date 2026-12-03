@@ -102,3 +102,11 @@ test('las imágenes internas salen como bloque de imagen de EmDash con su refere
  assert.ok(!JSON.stringify(blocks).includes('IMG:1'));
  assert.throws(()=>imageMarkers('<!--IMG:2-->',{'1':block}),/Falta la imagen 2/);
 });
+
+test('las imágenes del cuerpo usan las variantes /cdn-cgi/image del sitio, no el servicio de Astro',()=>{
+ const body=readFileSync('src/themes/globos-classic/components/RichBody.astro','utf8');
+ assert.match(body,/type:\{image:RichImage\}/);
+ const image=readFileSync('src/themes/globos-classic/components/RichImage.astro','utf8');
+ assert.match(image,/import ResponsiveImage from '\.\/ResponsiveImage\.astro'/);
+ assert.match(image,/\/_emdash\/api\/media\/file\//);
+});

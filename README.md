@@ -26,6 +26,8 @@ npm run deploy:prod
 
 Anuncios (AdSense, solo en el blog): configuración única en `src/lib/ads/config.ts`. Detalle y operación en [`docs/ADSENSE.md`](docs/ADSENSE.md).
 
+Publicación programada del blog (Cron Trigger cada minuto, purga de caché y aviso a IndexNow): [`docs/PUBLICACION-PROGRAMADA.md`](docs/PUBLICACION-PROGRAMADA.md). Para ver lo programado: `node scripts/cms/programados.mjs --environment=production`.
+
 ## Contenido y módulos
 
 - 4 cursos y 28 artículos, relacionados con autores, temas, países, ciudades y categorías.
