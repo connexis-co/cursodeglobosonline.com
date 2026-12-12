@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-bodas-de-oro-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only rearrange the balloons on the wall: remove every single balloon that overlaps a frame, and instead place, in each gap between two frames and after the last frame, one tight cluster of three round 11-inch latex balloons (two satin gold and one white) stuck flat to the wall, knots hidden in the center of the cluster, not touching or covering any frame; six clusters in total. The six frames, their photos, the wall, the door and the dessert table stay exactly the same. Keep everything else identical: same framing, light, colors, grain and every other object. Absolutely no text, letters, numbers or logos anywhere.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-bodas-de-oro-con-globos/1_c.png"
+  ]
+ }
+]

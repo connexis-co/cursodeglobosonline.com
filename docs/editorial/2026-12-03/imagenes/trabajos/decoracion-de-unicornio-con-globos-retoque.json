@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-unicornio-con-globos/2_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only inside the clear bubble balloon, remove the faint ghostly pale shapes and the reflected window frames in its upper half, so the clear plastic shows only clean transparency with the wall behind and one or two soft window highlights; keep the small pastel balloons inside, the horn, the ears and the base exactly as they are. Keep everything else identical: same framing, light, colors, grain and every other object.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-unicornio-con-globos/2_b.png"
+  ]
+ }
+]

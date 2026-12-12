@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-dia-del-padre-con-globos/hero_j.png",
+  "slug": "decoracion-dia-del-padre-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-dia-del-padre-con-globos/1_b.png",
+  "slug": "decoracion-dia-del-padre-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ }
+]

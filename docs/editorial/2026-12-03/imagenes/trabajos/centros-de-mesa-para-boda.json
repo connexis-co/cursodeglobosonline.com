@@ -1,0 +1,44 @@
+[
+ {
+  "out": "cand/centros-de-mesa-para-boda/hero_a.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/4, standing at one corner of a long banquet table and looking diagonally along it, chest height, late afternoon: soft warm side light through tall windows on the left mixed with warm indoor lights, natural white balance, subtle sensor grain. A long rectangular wedding table with a plain white tablecloth, set with white plates, clear wine glasses and sand-colored linen napkins. Down the middle runs a low narrow runner, about 25 cm wide and no taller than the base of the glasses, made of small 5-inch matte latex balloons filled with air in white, nude beige and sage green, with a few larger 11-inch white balloons placed at intervals, all resting on the tablecloth and nestled together; sprigs of silver-dollar eucalyptus tucked between the balloons; plain clear glass votive holders with lit LED candles in the gaps. Everything in the runner stays lower than the wine glasses. Medium depth of field: the near part sharp, the far end softly blurred, chairs along both sides. No people. Composition: wide 16:9, diagonal leading line of the table, space above. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/centros-de-mesa-para-boda/hero_b.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/4, standing at one corner of a long banquet table and looking diagonally along it, chest height, late afternoon: soft warm side light through tall windows on the left mixed with warm indoor lights, natural white balance, subtle sensor grain. A long rectangular wedding table with a plain white tablecloth, set with white plates, clear wine glasses and sand-colored linen napkins. Down the middle runs a low narrow runner, about 25 cm wide and no taller than the base of the glasses, made of small 5-inch matte latex balloons filled with air in white, nude beige and sage green, with a few larger 11-inch white balloons placed at intervals, all resting on the tablecloth and nestled together; sprigs of silver-dollar eucalyptus tucked between the balloons; plain clear glass votive holders with lit LED candles in the gaps. Everything in the runner stays lower than the wine glasses. Medium depth of field: the near part sharp, the far end softly blurred, chairs along both sides. No people. Composition: wide 16:9, diagonal leading line of the table, space above. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/centros-de-mesa-para-boda/1_a.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/4, camera at the eye level of a seated guest about 2.5 meters from the table, soft even daylight from large windows, neutral white balance, subtle sensor grain. A round table 152 cm across with a plain white tablecloth, set for eight with white plates and clear glasses. In the center, a low clear glass bowl vase with white roses and eucalyptus, surrounded by three plain clear glass votive holders with lit LED candles. From the base of the vase a thin white satin ribbon rises perfectly straight and taut to a single pearl white 16-inch latex balloon filled with helium, round with a slight egg shape, floating about 1.5 meters above the table, well above eye level, so the view across the table is open. Light events room with soft-focus tables and chairs behind. No people. Composition: 3:2, the whole table, the full ribbon and the whole balloon inside the frame with some space above the balloon. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/centros-de-mesa-para-boda/1_b.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/4, camera at the eye level of a seated guest about 2.5 meters from the table, soft even daylight from large windows, neutral white balance, subtle sensor grain. A round table 152 cm across with a plain white tablecloth, set for eight with white plates and clear glasses. In the center, a low clear glass bowl vase with white roses and eucalyptus, surrounded by three plain clear glass votive holders with lit LED candles. From the base of the vase a thin white satin ribbon rises perfectly straight and taut to a single pearl white 16-inch latex balloon filled with helium, round with a slight egg shape, floating about 1.5 meters above the table, well above eye level, so the view across the table is open. Light events room with soft-focus tables and chairs behind. No people. Composition: 3:2, the whole table, the full ribbon and the whole balloon inside the frame with some space above the balloon. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/centros-de-mesa-para-boda/2_a.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, eye level, soft overcast afternoon light under the roof of a covered garden pavilion, neutral white balance, subtle sensor grain. Close detail of a wedding table with a plain white tablecloth: a slender gold metal pedestal stand about 70 cm tall with a small round plate on top holding one clear transparent 24-inch bubble balloon, perfectly smooth and round without wrinkles, inflated with air, with several small white and nude latex balloons inside it. The bubble's neck points down onto the plate and is hidden by a small wreath of eucalyptus around it. The bubble is clear and clean, showing only soft diffuse highlights from the overcast sky and the green garden behind, no reflections of rooms or people. At the foot of the stand on the tablecloth: LED candles in plain clear glass votives and low white flowers. Background: softly blurred green garden. No people. Composition: 4:3, the whole bubble, the stand and its base inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/centros-de-mesa-para-boda/2_b.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, eye level, soft overcast afternoon light under the roof of a covered garden pavilion, neutral white balance, subtle sensor grain. Close detail of a wedding table with a plain white tablecloth: a slender gold metal pedestal stand about 70 cm tall with a small round plate on top holding one clear transparent 24-inch bubble balloon, perfectly smooth and round without wrinkles, inflated with air, with several small white and nude latex balloons inside it. The bubble's neck points down onto the plate and is hidden by a small wreath of eucalyptus around it. The bubble is clear and clean, showing only soft diffuse highlights from the overcast sky and the green garden behind, no reflections of rooms or people. At the foot of the stand on the tablecloth: LED candles in plain clear glass votives and low white flowers. Background: softly blurred green garden. No people. Composition: 4:3, the whole bubble, the stand and its base inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

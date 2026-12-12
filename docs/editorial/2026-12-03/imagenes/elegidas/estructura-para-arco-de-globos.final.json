@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/estructura-para-arco-de-globos/hero_a.png",
+  "slug": "estructura-para-arco-de-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/estructura-para-arco-de-globos/1_j.png",
+  "slug": "estructura-para-arco-de-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/estructura-para-arco-de-globos/2_b.png",
+  "slug": "estructura-para-arco-de-globos",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

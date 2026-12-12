@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/mesa-de-dulces-con-globos/hero_ed.png",
+  "slug": "mesa-de-dulces-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/mesa-de-dulces-con-globos/1_b.png",
+  "slug": "mesa-de-dulces-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/mesa-de-dulces-con-globos/2_a.png",
+  "slug": "mesa-de-dulces-con-globos",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

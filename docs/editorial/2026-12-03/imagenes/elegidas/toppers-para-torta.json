@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/toppers-para-torta/hero_ed.png",
+  "slug": "toppers-para-torta",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/toppers-para-torta/1_ed.png",
+  "slug": "toppers-para-torta",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/toppers-para-torta/2_ed.png",
+  "slug": "toppers-para-torta",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

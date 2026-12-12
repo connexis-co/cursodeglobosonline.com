@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/inflador-de-globos/hero_ed.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/inflador-de-globos/hero_a.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the small printed symbols on the black rocker power switch on the side of the grey balloon inflator, leaving a plain black switch, and make the small white labels on the clear bags on the background shelves completely blank. Keep everything else identical: same framing, light, colors, grain and every other object. No text, letters, numbers, symbols or logos anywhere."
+ },
+ {
+  "out": "cand/inflador-de-globos/2_ed.png",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/inflador-de-globos/2_c.png"
+  ],
+  "prompt": "Edit this photograph with minimal, invisible retouching: only correct the white folding table at the right edge so it looks like a normal level folding table seen from a low angle: flat tabletop parallel to the floor and straight, vertical metal legs (no curved or bent legs); keep the inflator's black power cord tucked behind one of its legs. Keep everything else identical: same framing, light, colors, grain and every other object. No text, letters, numbers, symbols or logos anywhere."
+ }
+]

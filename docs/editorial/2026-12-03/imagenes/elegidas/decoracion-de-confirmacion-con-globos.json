@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-de-confirmacion-con-globos/hero_b.png",
+  "slug": "decoracion-de-confirmacion-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-confirmacion-con-globos/1_ed.png",
+  "slug": "decoracion-de-confirmacion-con-globos",
+  "id": "1",
+  "aspect": "4:3"
+ }
+]

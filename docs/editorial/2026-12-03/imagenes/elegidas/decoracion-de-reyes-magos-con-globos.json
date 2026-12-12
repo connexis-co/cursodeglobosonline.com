@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/decoracion-de-reyes-magos-con-globos/hero_b.png",
+  "slug": "decoracion-de-reyes-magos-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-reyes-magos-con-globos/1_ed.png",
+  "slug": "decoracion-de-reyes-magos-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/decoracion-de-reyes-magos-con-globos/2_a.png",
+  "slug": "decoracion-de-reyes-magos-con-globos",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "out": "cand/decoracion-de-carros-con-globos/1_f.png",
+  "prompt": "Real photograph, macro-style detail, handheld with a full-frame camera and a 50mm lens at f/2.8, slightly above roof height, soft overcast daylight, neutral white balance, subtle sensor grain, slightly imperfect casual framing. Close detail of a small patch of the flat painted roof of a clean medium grey car; only smooth painted sheet metal is visible, no glass, no edges of the car, no other parts. Left side of the frame, sharp: the foot of a plain matte black roof crossbar standing on its roof rail, with a folded grey microfiber cloth tucked under the foot; the end of a short organic garland of white and sage green matte latex balloons (9-inch and 5-inch) is strapped to the bar by one smooth black plastic zip tie, pulled tight, with its excess tail cut off flush at the buckle so no tail sticks out; the microfiber cloth sits between the zip tie, the balloons and the paint. Right side of the frame, about 30 cm away on the same flat painted roof: one clear plastic suction cup with a small plastic hook, pressed fully flat and sealed onto the clean paint (round contact ring visible, no air gap), holds the other end of the garland by a short loop of clear nylon line; the balloons rest low on the roof. Background: blurred green trees only, no other cars, no buildings, no signs. All balloons filled with air, round, matte, knots hidden, nothing floating, no balloon pierced. Composition: 3:2, the bar foot with microfiber and zip tie on the left and the suction cup with the garland on the right, both clearly readable. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, embossed markings, brand marks or printed patterns anywhere, including on the zip tie, the bar, the suction cup and the cloth; every object and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-carros-con-globos/1_g.png",
+  "prompt": "Real photograph, macro-style detail, handheld with a full-frame camera and a 50mm lens at f/2.8, slightly above roof height, soft overcast daylight, neutral white balance, subtle sensor grain, slightly imperfect casual framing. Close detail of a small patch of the flat painted roof of a clean medium grey car; only smooth painted sheet metal is visible, no glass, no edges of the car, no other parts. Left side of the frame, sharp: the foot of a plain matte black roof crossbar standing on its roof rail, with a folded grey microfiber cloth tucked under the foot; the end of a short organic garland of white and sage green matte latex balloons (9-inch and 5-inch) is strapped to the bar by one smooth black plastic zip tie, pulled tight, with its excess tail cut off flush at the buckle so no tail sticks out; the microfiber cloth sits between the zip tie, the balloons and the paint. Right side of the frame, about 30 cm away on the same flat painted roof: one clear plastic suction cup with a small plastic hook, pressed fully flat and sealed onto the clean paint (round contact ring visible, no air gap), holds the other end of the garland by a short loop of clear nylon line; the balloons rest low on the roof. Background: blurred green trees only, no other cars, no buildings, no signs. All balloons filled with air, round, matte, knots hidden, nothing floating, no balloon pierced. Composition: 3:2, the bar foot with microfiber and zip tie on the left and the suction cup with the garland on the right, both clearly readable. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, embossed markings, brand marks or printed patterns anywhere, including on the zip tie, the bar, the suction cup and the cloth; every object and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-carros-con-globos/hero_ed2.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching, only this fix: make the balloon garland on the hood shorter and lower so it sits entirely in the middle of the hood: remove the balloons at its right end that touch the base of the windshield, leaving at least a hand's width of bare white hood between the garland and the windshield, and remove the balloons at its left end that stick out past the front edge of the hood above the left headlight, so the whole garland stays inside the hood edges. Fill the revealed areas with the same clean white hood paint and windshield glass. Keep everything else identical: same car, framing, door-handle balloon clusters, blank plate, street, garden, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-carros-con-globos/hero_ed.png"
+  ]
+ }
+]

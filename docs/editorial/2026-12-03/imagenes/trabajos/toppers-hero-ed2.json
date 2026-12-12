@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/toppers-para-torta/hero_ed2.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/toppers-para-torta/hero_ed.png"
+  ],
+  "prompt": "Edit only the three-balloon cake topper; keep the cake, cake stand, tablecloth, window, background garland, light and all colors exactly as they are. The topper is still too wide: move the white balloon to the right and the gold balloon to the left, tilting their bamboo skewers slightly inward, so the outer edge of the white balloon sits clearly inside the left edge of the cake top and the outer edge of the gold balloon sits clearly inside the right edge, with a visible margin of frosting-width on each side; the whole cluster about three quarters of the cake's width, the gold balloon slightly overlapping in front of the white one and the sage green balloon centered behind and a little higher. Keep every balloon the same size and round shape, each knot on the tip of its own skewer, the skewers entering the frosting inside the cake top, and clean bare bamboo between the frosting and every knot. No text, no candles."
+ }
+]

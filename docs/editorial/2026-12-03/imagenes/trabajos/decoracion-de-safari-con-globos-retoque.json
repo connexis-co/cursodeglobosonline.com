@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-safari-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: replace the flat pancake-shaped grey disc lying on the table to the right of the grey elephant head with a normally inflated, slightly oval grey 11-inch latex balloon lying on the table with its small knot visible (the second ear, not yet attached). Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-safari-con-globos/1_b.png"
+  ]
+ }
+]

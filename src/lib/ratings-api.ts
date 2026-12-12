@@ -1,5 +1,3 @@
-import { getCourse } from './emdash-content';
-import { getEmDashEntry } from 'emdash';
 /**
  * API de calificaciones con estrellas (1-5) de cursos y artículos, estilo kk Star Ratings.
  *
@@ -13,6 +11,7 @@ import { getEmDashEntry } from 'emdash';
  * IP). La IP nunca se guarda en claro: HMAC-SHA256 con el secreto RATING_SALT.
  */
 import {
+  legacyCourse,
   emptyRatings,
   isRateablePost,
   ratingApiPath,
@@ -23,6 +22,8 @@ import {
 } from './ratings-config';
 
 export interface RatingsEnv {
+  DB?: D1Database;
+  GLOBOS_ENVIRONMENT?: string;
   RATINGS_DB?: D1Database;
   RATING_SALT?: string;
 }
@@ -152,11 +153,22 @@ export const ratingsPost = async ({ request, env, waitUntil, kind='courses' }: R
   }
   if (typeof voter !== 'string' || !UUID_V4.test(voter)) return json({ error: 'bad_voter' }, 400);
 
-  // Resolve the published CMS entry; drafts and nonexistent targets cannot receive votes.
-  const exists = kind==='blog'
-    ? (await getEmDashEntry('blog',course,{locale:'es'})).entry?.data.status === 'published'
-    : !!(await getCourse(course));
-  if(!exists)return json({error:kind==='blog'?'unknown_post':'unknown_course'},400);
+  // Validación en el CMS en vivo, también para publicaciones programadas recién estrenadas.
+  // Pages conserva el HMAC de las cuatro fichas antiguas. No admitir un segundo voto por EmDash.
+  if (kind === 'courses' && env.GLOBOS_ENVIRONMENT === 'production' && legacyCourse(course)) {
+    return json({error:'legacy_course'},400);
+  }
+  if (!env.DB) return json({error:'unavailable'},503);
+  const query = kind === 'blog'
+    ? "SELECT id FROM ec_blog WHERE id=?1 AND locale='es' AND status='published' AND deleted_at IS NULL LIMIT 1"
+    : "SELECT id FROM ec_courses WHERE slug=?1 AND locale='es' AND status='published' AND deleted_at IS NULL LIMIT 1";
+  try {
+    const exists = await env.DB.prepare(query).bind(course).first();
+    if (!exists) return json({error:kind==='blog'?'unknown_post':'unknown_course'},400);
+  } catch (err) {
+    console.error('ratings CMS',err);
+    return json({error:'unavailable'},503);
+  }
   const {table,column}=targets[kind];
 
   const ip = request.headers.get('CF-Connecting-IP') ?? '0.0.0.0';

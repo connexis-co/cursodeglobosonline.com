@@ -1,0 +1,44 @@
+[
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/hero_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, chest height, front-on, the room is almost dark and lit only by ultraviolet black light, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A party room almost in darkness. A plain black fabric backdrop hangs from wall to wall. In front of it, an organic balloon garland about 3 m long in a gentle arc, made of UV-reactive neon latex balloons in fuchsia, green, orange and yellow, in three mixed sizes (5, 11 and 16 inch), filled with air and attached to the fabric. Two black-light UV tube bars lie on the floor at the foot of the backdrop, glowing blue-violet and casting a violet glow on the floor. The neon balloons fluoresce intensely in their own colors, while everything else stays dark with a deep violet cast. Above the garland hangs one plain silver foil balloon shaped like a quad roller skate, with no letters or markings, reflecting the violet light. At the foot, a low black table with a few vinyl records in plain black sleeves, record labels plain solid colors. All balloons are filled with air and are attached to their structure; nothing floats loose. Latex balloons are round (not pear-shaped), matte with a soft sheen, knots turned to the back, no tape, strip or rod visible, no balloon pierced by anything, no balloons fused together. Realistic black-light photograph with high-ISO grain, no glow halos or bloom effects. Composition: wide 16:9, the whole garland, the skate balloon and the table inside the frame. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/hero_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, chest height, front-on, the room is almost dark and lit only by ultraviolet black light, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A party room almost in darkness. A plain black fabric backdrop hangs from wall to wall. In front of it, an organic balloon garland about 3 m long in a gentle arc, made of UV-reactive neon latex balloons in fuchsia, green, orange and yellow, in three mixed sizes (5, 11 and 16 inch), filled with air and attached to the fabric. Two black-light UV tube bars lie on the floor at the foot of the backdrop, glowing blue-violet and casting a violet glow on the floor. The neon balloons fluoresce intensely in their own colors, while everything else stays dark with a deep violet cast. Above the garland hangs one plain silver foil balloon shaped like a quad roller skate, with no letters or markings, reflecting the violet light. At the foot, a low black table with a few vinyl records in plain black sleeves, record labels plain solid colors. All balloons are filled with air and are attached to their structure; nothing floats loose. Latex balloons are round (not pear-shaped), matte with a soft sheen, knots turned to the back, no tape, strip or rod visible, no balloon pierced by anything, no balloons fused together. Realistic black-light photograph with high-ISO grain, no glow halos or bloom effects. Composition: wide 16:9, the whole garland, the skate balloon and the table inside the frame. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/1_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, slightly above table height, the room is dark, lit only by a small black-light UV lamp standing on the table, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A quick test on a table in a dark room: four 11-inch UV-reactive neon latex balloons (fuchsia, green, orange and yellow), filled with air, round, resting side by side on a plain black cloth, fluorescing brightly under a small plain black UV tube lamp standing on the table and glowing blue-violet. Beside them, four open clear plastic bags of uninflated balloons in the same four colors, completely unlabeled. Realistic black-light photograph with high-ISO grain. Composition: 3:2, the lamp, the four balloons and the bags all inside the frame. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/1_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, ISO 3200, slightly above table height, the room is dark, lit only by a small black-light UV lamp standing on the table, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A quick test on a table in a dark room: four 11-inch UV-reactive neon latex balloons (fuchsia, green, orange and yellow), filled with air, round, resting side by side on a plain black cloth, fluorescing brightly under a small plain black UV tube lamp standing on the table and glowing blue-violet. Beside them, four open clear plastic bags of uninflated balloons in the same four colors, completely unlabeled. Realistic black-light photograph with high-ISO grain. Composition: 3:2, the lamp, the four balloons and the bags all inside the frame. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/2_a.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 50mm lens at f/2.8, shallow depth of field, slightly above table height, normal warm indoor light, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A low table centerpiece on a plain black tablecloth: a tin can painted matte black holding a small arrangement of dried flowers, its base ringed by five 5-inch neon latex balloons (fuchsia, green and yellow), filled with air, glued to each other around the can. The can sits on a black vinyl record with a plain solid black center label. In the blurred background, part of a silver metallic fringe curtain catching the warm light. Composition: 3:2, the whole centerpiece and the record inside the frame. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/fiesta-de-los-80-con-globos/2_b.png",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 50mm lens at f/2.8, shallow depth of field, slightly above table height, normal warm indoor light, neutral white balance, subtle sensor grain, slightly imperfect casual framing. A low table centerpiece on a plain black tablecloth: a tin can painted matte black holding a small arrangement of dried flowers, its base ringed by five 5-inch neon latex balloons (fuchsia, green and yellow), filled with air, glued to each other around the can. The can sits on a black vinyl record with a plain solid black center label. In the blurred background, part of a silver metallic fringe curtain catching the warm light. Composition: 3:2, the whole centerpiece and the record inside the frame. No people, no hands. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers, price tags, brand marks or printed patterns anywhere; every object, wrapper, box and surface is completely plain. No HDR, no oversaturation, no plastic look, no golden haze.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

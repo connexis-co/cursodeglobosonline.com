@@ -1,0 +1,36 @@
+---
+/**
+ * Un bloque manual de AdSense con su alto reservado (CLS ≈ 0 aunque quede vacío).
+ * Patrón tomado de senasofiapluss (AdSlot + ad-manager): el <ins> se pinta SIN la clase
+ * `adsbygoogle`; ad-manager se la pone justo antes de push({element}), cuando el bloque se
+ * acerca a la pantalla. Espacio sin slot en src/lib/ads/config.ts = no se pinta nada.
+ */
+import { ADS_CLIENT, AD_RESERVE, adUnit, type AdSpace } from '@/lib/ads/config';
+
+interface Props {
+  space: AdSpace;
+  class?: string;
+}
+
+const { space, class: className } = Astro.props;
+const unit = adUnit(space);
+const reserve = AD_RESERVE[space];
+---
+
+{
+  unit && (
+    <aside
+      class:list={['anuncio not-prose', `anuncio--${space}`, className]}
+      aria-label="Publicidad"
+      data-adslot={space}
+      data-nosnippet
+      data-pagefind-ignore="all"
+      style={`--ad-h-m:${reserve.mobile}px;--ad-h-d:${reserve.desktop}px`}
+    >
+      <span class="anuncio__rotulo">Publicidad</span>
+      <div class="anuncio__caja">
+        <ins class="anuncio__ins" style="display:block" data-ad-client={ADS_CLIENT} data-ad-slot={unit.slot} {...unit.attrs} />
+      </div>
+    </aside>
+  )
+}

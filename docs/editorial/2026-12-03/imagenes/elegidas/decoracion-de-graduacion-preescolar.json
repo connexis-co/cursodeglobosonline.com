@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/decoracion-de-graduacion-preescolar/hero_ed.png",
+  "slug": "decoracion-de-graduacion-preescolar",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-graduacion-preescolar/1_ed2.png",
+  "slug": "decoracion-de-graduacion-preescolar",
+  "id": "1",
+  "aspect": "4:3"
+ },
+ {
+  "src": "cand/decoracion-de-graduacion-preescolar/2_ed.png",
+  "slug": "decoracion-de-graduacion-preescolar",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

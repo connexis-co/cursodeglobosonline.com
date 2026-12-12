@@ -1,0 +1,26 @@
+[
+ {
+  "src": "cand/globos-sempertex/hero_b.png",
+  "slug": "globos-sempertex",
+  "id": "hero",
+  "aspect": "16:9",
+  "crop": [
+   0,
+   8,
+   2700,
+   1527
+  ]
+ },
+ {
+  "src": "cand/globos-sempertex/1_ed.png",
+  "slug": "globos-sempertex",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/globos-sempertex/2_ed.png",
+  "slug": "globos-sempertex",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]
