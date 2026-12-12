@@ -1,4 +1,5 @@
 ---
+import { cityQuestions } from '@/lib/course-intent';
 import { sortCourses } from '@/lib/course-order';
 import { getCollection } from '@/lib/emdash-content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -26,7 +27,9 @@ const courses = sortCourses(await getCollection('courses'));
 // Reseñas reales de Hotmart (no existen reseñas por ciudad: no se inventan).
 const testimonials = (await getCollection('testimonials')).slice(0, 3);
 
+const localChoice = cityQuestions[country.code + '/' + city.slug];
 const faqs = [
+  ...(localChoice ? [localChoice] : []),
   ...(cityLocal?.faqs ?? []),
   {
     q: `¿Los cursos son presenciales en ${city.name}?`,
@@ -34,7 +37,7 @@ const faqs = [
   },
   {
     q: `¿Cómo pago desde ${country.name}?`,
-    a: `En Hotmart, con tarjetas y métodos locales de ${country.name}; el precio se muestra en ${country.currency} antes de confirmar. El acceso llega a tu correo al instante.`,
+    a: `En Hotmart, con tarjetas y métodos locales de ${country.name}; el precio se muestra en ${country.currency} antes de confirmar. Recibes el acceso por correo cuando se aprueba el pago.`,
   },
 ];
 

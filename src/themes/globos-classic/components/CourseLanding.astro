@@ -22,6 +22,7 @@ import { formatPrice, type Country, type City } from '@/lib/countries';
 import { getCategory } from '@/lib/emdash-content';
 import { getCityLocal } from '@/lib/emdash-content';
 import { buildHotmartUrl, buildHotmartProductUrl } from '@/lib/hotmart';
+import { courseIntent } from '@/lib/course-intent';
 import { coursePricing, usd } from '@/lib/pricing';
 import { postsForCourse, postUrl } from '@/lib/blog';
 import { getCourseRating } from '@/lib/ratings';
@@ -66,10 +67,18 @@ const checkout = (placement: string) =>
 // Ficha pública con reseñas, por el enlace de afiliado (la URL directa del marketplace no lleva `ref`).
 const reviewsUrl = buildHotmartProductUrl(d.hotmartUrl, country.code, course.id);
 
+const intent = courseIntent(country.code, course.id);
+const buyingFaqs = [
+  ...(hasPrice ? [{
+    q: `¿Cuánto cuesta el ${d.title.toLocaleLowerCase('es')} en ${placeName}?`,
+    a: `El precio de referencia es ${usd(d.priceUSD!)}${country.currency === 'USD' ? '' : ' (aproximadamente ' + formatPrice(d.priceUSD!, country) + ')'}. Es un pago único. Revisa el importe final y las opciones de pago en Hotmart antes de confirmar.`,
+  }] : []),
+  ...(intent.question ? [intent.question] : []),
+];
 const geoFaqs = [
   {
     q: `¿Puedo tomar el ${d.title} desde ${placeName}?`,
-    a: `Sí. El curso es 100% online: pagas en Hotmart con métodos disponibles en ${country.name}, recibes el acceso al correo de inmediato y estudias desde el celular o el computador.`,
+    a: `Sí. El curso es 100% online: pagas en Hotmart con métodos disponibles en ${country.name}, recibes el acceso por correo cuando se aprueba el pago y estudias desde el celular o el computador.`,
   },
   {
     q: `¿Qué validez tiene el certificado en ${country.name}?`,
@@ -80,7 +89,7 @@ const geoFaqs = [
     a: `Hotmart muestra el precio en ${country.currency} (o USD, según el método) antes de confirmar el pago, con el descuento ya aplicado si el curso lo tiene.`,
   },
 ];
-const allFaqs = [...d.faqs, ...geoFaqs, ...(cityLocal?.faqs ?? [])];
+const allFaqs = [...buyingFaqs, ...d.faqs, ...geoFaqs, ...(cityLocal?.faqs ?? [])];
 
 // Anti-canibalización: la página curso-ciudad declara canonical → curso-país, así que
 // el schema y el breadcrumb describen siempre la URL canónica.
@@ -133,8 +142,8 @@ const titleOptions = hasOffer
     ]
   : [`${d.title} Online en ${placeName} con Certificado`];
 titleOptions.push(`${d.title} Online en ${placeName}`, `${d.title} en ${placeName}`);
-const metaTitle = d.metaTitle ?? titleOptions.find((option) => option.length <= 60) ?? titleOptions.at(-1)!;
-const description = (d.metaDescription ?? d.shortDescription).replaceAll('{lugar}', placeName);
+const metaTitle = d.metaTitle ?? (city ? undefined : intent.title) ?? titleOptions.find((option) => option.length <= 60) ?? titleOptions.at(-1)!;
+const description = (!city && intent.description) || (d.metaDescription ?? d.shortDescription).replaceAll('{lugar}', placeName);
 const trackBase = {
   course_name: d.title,
   course_category: category.name,
@@ -499,6 +508,9 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
         title={`Temario del ${d.title}: ${d.modules.length} módulos`}
         lead="Los primeros módulos aparecen abiertos para que veas exactamente qué contiene el curso."
       />
+      {course.id === 'curso-de-decoracion-con-globos' && (
+        <p class="mt-4 text-ciruela-600">¿Ya tienes las medidas? <a class="font-bold underline underline-offset-4" href="/blog/arco-de-globos/#calculadora-arco">Calcula cuántos globos necesitas para tu arco</a>.</p>
+      )}
       <div class="mt-8 space-y-4">
         {
           d.modules.map((mod, i) => (
