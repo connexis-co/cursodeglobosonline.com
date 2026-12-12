@@ -1,4 +1,5 @@
 ---
+import { responsiveImage } from '@/lib/image-transforms';
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
 import { getEntry } from '@/lib/emdash-content';
 import RichBody from '@/themes/globos-classic/components/RichBody.astro';
@@ -32,13 +33,13 @@ interface Props {
 
 const post=await getEntry('blog',Astro.params.slug!);
 if(!post)return Astro.rewrite('/404');
-const all=await getPublishedPostCards();
 Astro.locals.cmsContent=post as unknown as App.Locals["cmsContent"];
 const d = post.data;
-const postRating = await getBlogRating(post.contentRef.id);
+const heroSizes = '(min-width: 1200px) 1120px, calc(100vw - 48px)';
+const [all, postRating, cluster, author] = await Promise.all([
+  getPublishedPostCards(), getBlogRating(post.contentRef.id), getBlogCluster(d.cluster), getAuthor(d.author),
+]);
 const headings = richHeadings(post.richBody);
-const cluster = await getBlogCluster(d.cluster);
-const author = await getAuthor(d.author);
 const url = `${SITE.url}/blog/${post.id}/`;
 const modified = lastModified(post);
 const minutes = readingMinutes(post);
@@ -87,6 +88,7 @@ const trackParams = JSON.stringify({
   whatsappContext={d.title}
   ogTitle={d.discoverTitle ?? d.title}
   ogType="article"
+  heroPreload={responsiveImage(d.hero.src, {siteUrl: SITE.url, sizes: heroSizes, maxWidth: d.hero.width})}
   ogImage={d.hero.src}
   ogImageWidth={d.hero.width}
   ogImageHeight={d.hero.height}
@@ -145,7 +147,7 @@ const trackParams = JSON.stringify({
     </header>
 
     <figure class="mt-8 overflow-hidden rounded-3xl bg-crema-200 shadow-tarjeta">
-      <ResponsiveImage sizes="(min-width: 1200px) 1120px, calc(100vw - 48px)" maxWidth={d.hero.width}
+      <ResponsiveImage sizes={heroSizes} maxWidth={d.hero.width}
         src={d.hero.src}
         width={d.hero.width}
         height={d.hero.height}

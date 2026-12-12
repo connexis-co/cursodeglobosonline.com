@@ -39,8 +39,11 @@ const { country, course, city } = Astro.props;
 Astro.locals.cmsContent=course as unknown as App.Locals["cmsContent"];
 const d = course.data;
 
-const category = await getCategory(d.category);
-const cityLocal = city ? await getCityLocal(city.slug) : undefined;
+const heroSizes = '(min-width: 448px) 448px, calc(100vw - 48px)';
+const [category, cityLocal, siteRating, courses, allTestimonials, guides] = await Promise.all([
+  getCategory(d.category), city ? getCityLocal(city.slug) : undefined, getCourseRating(course.id),
+  getCollection('courses'), getCollection('testimonials'), postsForCourse(course.id, 3),
+]);
 const placeName = city ? city.name : country.name;
 
 const { hasPrice, hasDiscount, discountPct } = coursePricing(d);
@@ -79,9 +82,6 @@ const geoFaqs = [
 ];
 const allFaqs = [...d.faqs, ...geoFaqs, ...(cityLocal?.faqs ?? [])];
 
-// Votos propios del sitio (D1): los mismos números en el widget y en el aggregateRating.
-const siteRating = await getCourseRating(course.id);
-
 // Anti-canibalización: la página curso-ciudad declara canonical → curso-país, así que
 // el schema y el breadcrumb describen siempre la URL canónica.
 const canonicalPath = `/${country.code}/${course.id}/`;
@@ -109,19 +109,16 @@ const schemas = [
   ]),
 ];
 
-const related = (await getCollection('courses'))
+const related = courses
   .filter((c) => c.id !== course.id)
   .sort((a, b) => (a.data.category === d.category ? -1 : 1) - (b.data.category === d.category ? -1 : 1))
   .slice(0, 3);
 
 // Reseñas reales de Hotmart: primero las de este curso, luego las de otros cursos.
-const allTestimonials = await getCollection('testimonials');
 const testimonials = [
   ...allTestimonials.filter((t) => t.data.courseSlug === course.id),
   ...allTestimonials.filter((t) => t.data.courseSlug !== course.id),
 ].slice(0, 3);
-
-const guides = await postsForCourse(course.id, 3);
 
 // Title ≤ 60 car.: «curso de X online» al inicio (la búsqueda principal de la ficha) + país +
 // un gancho verificable: el descuento real o, si no hay, el certificado.
@@ -163,6 +160,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
 
 <BaseLayout
   title={metaTitle}
+  heroPreload={d.cover && !d.video ? responsiveImage(d.cover, {siteUrl: SITE.url, sizes: heroSizes, maxWidth: 960}) : undefined}
   {description}
   {country}
   pathAfterCountry={`/${course.id}/`}
@@ -243,7 +241,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
           <div class="overflow-hidden rounded-2xl shadow-globo">
             {
               d.video ? (<video controls preload="metadata" poster={d.cover ? responsiveImage(d.cover,{siteUrl:SITE.url,sizes:'448px',maxWidth:960}).src : undefined} class="aspect-video w-full"><source src={d.video}/></video>) : d.cover ? (
-                <ResponsiveImage sizes="(min-width: 448px) 448px, calc(100vw - 48px)" maxWidth={960}
+                <ResponsiveImage sizes={heroSizes} maxWidth={960}
                   src={d.cover}
                   alt={coverAlt}
                   class="aspect-[16/10] w-full object-cover sm:aspect-[4/3]"
