@@ -1,6 +1,10 @@
 ---
 import {responsiveImage} from '@/lib/image-transforms';
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
+import Practice from '@/themes/globos-classic/components/blog/Practice.astro';
+import { practiceFor } from '@/lib/practica';
+import { publicPhoto } from '@/lib/seo-images';
+import { getPublishedPostCards } from '@/lib/blog';
 import RichBody from '@/themes/globos-classic/components/RichBody.astro';
 import { getCollection, type CollectionEntry } from '@/lib/emdash-content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -24,7 +28,7 @@ import { getCityLocal } from '@/lib/emdash-content';
 import { buildHotmartUrl, buildHotmartProductUrl } from '@/lib/hotmart';
 import { courseIntent } from '@/lib/course-intent';
 import { coursePricing, usd } from '@/lib/pricing';
-import { postsForCourse, postUrl } from '@/lib/blog';
+import { selectCoursePosts, postUrl } from '@/lib/blog';
 import { getCourseRating } from '@/lib/ratings';
 import { countryAlternates, breadcrumbSchema, courseSchema, faqSchema } from '@/lib/seo';
 import { SITE } from '@/lib/site';
@@ -41,10 +45,11 @@ Astro.locals.cmsContent=course as unknown as App.Locals["cmsContent"];
 const d = course.data;
 
 const heroSizes = '(min-width: 448px) 448px, calc(100vw - 48px)';
-const [category, cityLocal, siteRating, courses, allTestimonials, guides] = await Promise.all([
+const [category, cityLocal, siteRating, courses, allTestimonials, posts] = await Promise.all([
   getCategory(d.category), city ? getCityLocal(city.slug) : undefined, getCourseRating(course.id),
-  getCollection('courses'), getCollection('testimonials'), postsForCourse(course.id, 3),
+  getCollection('courses'), getCollection('testimonials'), getPublishedPostCards(),
 ]);
+const guides = selectCoursePosts(posts, course.id, 3);
 const placeName = city ? city.name : country.name;
 
 const { hasPrice, hasDiscount, discountPct } = coursePricing(d);
@@ -100,7 +105,7 @@ const schemas = [
     title: d.title,
     description: d.shortDescription,
     url: courseUrl,
-    images: d.cover ? [new URL(d.cover, SITE.url).href] : [],
+    images: d.cover ? [new URL(publicPhoto(d.cover), SITE.url).href] : [],
     level: d.level,
     category: category.name,
     learnings: d.learnings,
@@ -158,6 +163,7 @@ const trackParams = JSON.stringify(trackBase);
 const ctaTrack = (placement: 'hero' | 'aside_desktop' | 'certificate' | 'closing') =>
   JSON.stringify({ ...trackBase, placement });
 // Texto alternativo descriptivo: el del archivo en el CMS si existe; si no, qué se aprende.
+const practice = !city && practiceFor(course.id, new Set(posts.map(p => p.id)));
 const coverAlt = d.coverAlt ?? `${d.title}: ${d.learnings[0] ?? d.shortDescription}`;
 const ctaLabel = discountPct ? `Inscribirme con ${discountPct}% OFF` : 'Inscribirme ahora';
 
@@ -169,6 +175,8 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
 
 <BaseLayout
   title={metaTitle}
+  ogImage={d.cover ? publicPhoto(d.cover) : undefined}
+  ogImageAlt={coverAlt}
   heroPreload={d.cover && !d.video ? responsiveImage(d.cover, {siteUrl: SITE.url, sizes: heroSizes, maxWidth: 960}) : undefined}
   {description}
   {country}
@@ -546,6 +554,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
           ))
         }
       </div>
+      {practice && <Practice {practice} />}
     </section>
   </div>
 
