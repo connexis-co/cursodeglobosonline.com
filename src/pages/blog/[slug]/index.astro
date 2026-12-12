@@ -2,6 +2,7 @@
 import { responsiveImage } from '@/lib/image-transforms';
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
 import { getEntry } from '@/lib/emdash-content';
+import ArchCalculator from '@/themes/globos-classic/components/blog/ArchCalculator.astro';
 import RichBody from '@/themes/globos-classic/components/RichBody.astro';
 import { richHeadings } from '@/lib/rich-text';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -164,6 +165,7 @@ const trackParams = JSON.stringify({
           <Toc {headings} collapsible />
         </div>
 
+        {post.id === 'arco-de-globos' && <ArchCalculator />}
         <div class="articulo">
           <RichBody value={post.richBody} ads />
         </div>

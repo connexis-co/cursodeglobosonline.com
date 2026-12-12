@@ -44,7 +44,7 @@ const waAsesoria = buildWhatsAppUrl(
 const faqs = [
   {
     q: `¿Puedo tomar estos cursos desde ${country.name}?`,
-    a: `Sí. Los cursos son 100% online y tenemos estudiantes en ${country.name} y otros 7 países. Solo necesitas internet; el acceso llega a tu correo al instante.`,
+    a: `Sí. Desde ${country.name} puedes ver las clases en línea a tu ritmo. Recibes el acceso por correo cuando Hotmart aprueba el pago.`,
   },
   {
     q: `¿Cómo pago desde ${country.name}?`,
@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: '¿Cuál curso me conviene para empezar?',
-    a: 'Para montar arcos y guirnaldas en eventos, el curso de decoración con globos. Para animar fiestas con figuras, Globoflexia. Para arreglos de regalo, Bouquets. Y para acabados de más precio, Flores con Globos o Globos Burbuja.',
+    a: 'Para montar arcos y guirnaldas en eventos, el curso de decoración con globos. Para animar fiestas con figuras, Globoflexia. Para arreglos de regalo, Bouquets. Para centros de mesa, Flores con Globos. Para personalizar una burbuja transparente, Globos Burbuja.',
   },
   {
     q: '¿Hay garantía?',
@@ -156,22 +156,18 @@ const featuredLabel = featured ? `${featured.data.title}${featuredPct ? ` con ${
             Te asesoramos por WhatsApp, con el precio en {country.currency}, según lo que quieras hacer:
           </p>
           <ul class="mt-3 space-y-2 text-sm text-ciruela-700">
-            <li class="flex gap-2">
-              <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
-              <span>Arcos y guirnaldas: <strong class="font-extrabold">Decoración con globos</strong></span>
-            </li>
-            <li class="flex gap-2">
-              <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
-              <span>Animación de fiestas: <strong class="font-extrabold">Globoflexia</strong></span>
-            </li>
-            <li class="flex gap-2">
-              <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
-              <span>Arreglos y detalles: <strong class="font-extrabold">Bouquets</strong></span>
-            </li>
-            <li class="flex gap-2">
-              <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
-              <span>Eventos premium: <strong class="font-extrabold">Flores o Globos Burbuja</strong></span>
-            </li>
+            {[
+              [GENERAL_COURSE, 'Arcos y guirnaldas', country.code === 'ar' ? 'Curso de globología' : 'Curso de decoración con globos'],
+              ['curso-de-globoflexia', 'Figuras para fiestas', 'Curso de globoflexia'],
+              ['curso-de-bouquets-de-globos', 'Regalos', country.code === 'mx' ? 'Curso de arreglos con globos' : 'Curso de bouquets'],
+              ['curso-de-flores-con-globos', 'Centros de mesa', 'Curso de flores con globos'],
+              ['curso-de-globos-burbuja', 'Confeti y flecos', 'Curso de globos burbuja'],
+            ].filter(([slug]) => courses.some(course => course.id === slug)).map(([slug, project, label]) => (
+              <li class="flex gap-2">
+                <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
+                <span>{project} · <a class="font-extrabold underline underline-offset-4" href={`/${country.code}/${slug}/`}>{label}</a></span>
+              </li>
+            ))}
           </ul>
           <div class="mt-auto pt-5">
             <a
