@@ -25,13 +25,16 @@ import { coursePricing } from '@/lib/pricing';
 const country=COUNTRIES.find(c=>c.code===Astro.params.country);
 if(!country)return Astro.rewrite('/404');
 
-const courses = sortCourses(await getCollection('courses'));
+const [catalog, reviews, articles] = await Promise.all([
+  getCollection('courses'), getCollection('testimonials'), getPublishedPosts(),
+]);
+const courses = sortCourses(catalog);
 const featured = courses.find((c) => c.data.featured) ?? courses[0];
 const others = courses.filter((c) => c.id !== featured?.id);
 // Reseñas reales de Hotmart (las más recientes; ya no hay testimonios por país).
-const testimonials = (await getCollection('testimonials')).slice(0, 3);
+const testimonials = reviews.slice(0, 3);
 // Las 3 guías más recientes del blog (enlazado interno país → blog); solo si hay publicadas.
-const guias = (await getPublishedPosts()).slice(0, 3);
+const guias = articles.slice(0, 3);
 // Tarjeta de asesoría que llena la celda libre del grid de cursos (fila 2, col. 3 en lg).
 const waAsesoria = buildWhatsAppUrl(
   country.whatsapp,

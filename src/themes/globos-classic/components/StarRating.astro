@@ -175,10 +175,11 @@ const STAR = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9
 </style>
 
 <script>
-  import { trackEvent } from '@/lib/analytics';
+
   import {
     STAR_LABELS,
     ratingApiPath,
+    voteApiPath,
     ratingStorageKey,
     type RatingKind,
     formatAverage,
@@ -206,17 +207,19 @@ const STAR = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9
   let voter: string | undefined;
   /** UUID aleatorio por navegador: un voto por curso, que se puede cambiar. */
   function voterId(): string {
-    voter ??= storage?.getItem(VOTER_KEY) ?? undefined;
+    try { voter ??= storage?.getItem(VOTER_KEY) ?? undefined; } catch { /* sesión privada */ }
+    if (voter && !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(voter)) voter = undefined;
     if (!voter) {
       voter = crypto.randomUUID();
-      storage?.setItem(VOTER_KEY, voter);
+      try { storage?.setItem(VOTER_KEY, voter); } catch { /* conservar en memoria */ }
     }
     return voter;
   }
 
   function myVotes(): Record<string, number> {
     try {
-      return JSON.parse(storage?.getItem(VOTES_KEY) ?? '{}') as Record<string, number>;
+      const saved = JSON.parse(storage?.getItem(VOTES_KEY) ?? '{}');
+      return saved && typeof saved === 'object' ? saved : {};
     } catch {
       return {};
     }
@@ -314,7 +317,7 @@ const STAR = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9
     group.forEach((w) => w.setAttribute('aria-busy', 'true'));
     let message: string;
     try {
-      const res = await fetch(ratingApiPath(kind), {
+      const res = await fetch(voteApiPath(kind, contentId), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [kind === 'blog' ? 'post' : 'course']: contentId, rating: value, voter: voterId() }),
@@ -330,7 +333,8 @@ const STAR = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9
         votedNow.add(course);
         group.forEach((w) => paint(w, data, value));
         message = previous ? `Actualizamos tu voto a ${value} ★. ¡Gracias!` : `¡Gracias! Guardamos tu voto de ${value} ★.`;
-        trackEvent(kind === 'blog' ? 'rate_blog_post' : 'rate_course', { [kind === 'blog' ? 'post_id' : 'course_slug']: contentId, rating: value, previous_rating: previous ?? 0 });
+        // Una medición bloqueada nunca cambia el resultado confirmado del voto.
+        void import('@/lib/analytics').then(({trackEvent}) => trackEvent(kind === 'blog' ? 'rate_blog_post' : 'rate_course', { [kind === 'blog' ? 'post_id' : 'course_slug']: contentId, rating: value, previous_rating: previous ?? 0 })).catch(() => {});
       }
     } catch {
       message = 'No pudimos guardar tu voto. Intenta de nuevo en un momento.';

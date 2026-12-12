@@ -22,6 +22,8 @@ import { GTM_ID } from '@/lib/site';
 
 interface Props {
   title: string;
+  /** Misma selección de variantes que el img visible, para evitar descargar dos tamaños. */
+  heroPreload?: { src: string; srcset?: string; sizes?: string };
   description: string;
   country?: Country;
   /** Ruta después del código de país, para hreflang/switcher. */
@@ -78,6 +80,13 @@ const emdashPage:PublicPageContext={url:Astro.url.href,path:Astro.url.pathname,l
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <FontPreloads />
+    {Astro.props.heroPreload && (
+      <link rel="preload" as="image" fetchpriority="high"
+        href={Astro.props.heroPreload.src}
+        imagesrcset={Astro.props.heroPreload.srcset}
+        imagesizes={Astro.props.heroPreload.sizes} />
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -101,7 +110,6 @@ const emdashPage:PublicPageContext={url:Astro.url.href,path:Astro.url.pathname,l
       hreflang={country?.hreflang}
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <FontPreloads />
     <TrackingHead />
   </head>
   <body data-page-type={pageType} data-country={country?.code}>
@@ -128,7 +136,7 @@ const emdashPage:PublicPageContext={url:Astro.url.href,path:Astro.url.pathname,l
     </a>
     {/* Globos que acompañan el recorrido. Cuántos y dónde se decide en el panel (plugin
         globos-balloons); en los artículos, por defecto, no salen. */}
-    {pageType !== 'sitemap' && <BalloonFlock />}
+    {pageType !== 'sitemap' && pageType !== 'about' && <BalloonFlock />}
     {/* Campaña vigente (Black Friday, Navidad…): se configura en Promociones, en el panel. */}
     <PromoBar />
     <Header {country} {pathAfterCountry} transparent={transparentHeader} />
@@ -142,7 +150,8 @@ const emdashPage:PublicPageContext={url:Astro.url.href,path:Astro.url.pathname,l
     )}
     <Footer {country} />
     {ads && <AdsRuntime />}
-    <GeoToast {pathAfterCountry} currentCode={country?.code} />
+    {/* Nosotros no tiene precios ni versión regional. El selector del menú sigue disponible. */}
+    {pageType !== 'about' && <GeoToast {pathAfterCountry} currentCode={country?.code} />}
 
     <script>
       import { trackEvent } from '@/lib/analytics';
