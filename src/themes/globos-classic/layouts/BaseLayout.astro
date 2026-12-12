@@ -136,7 +136,7 @@ const emdashPage:PublicPageContext={url:Astro.url.href,path:Astro.url.pathname,l
     </a>
     {/* Globos que acompañan el recorrido. Cuántos y dónde se decide en el panel (plugin
         globos-balloons); en los artículos, por defecto, no salen. */}
-    {pageType !== 'sitemap' && <BalloonFlock />}
+    {pageType !== 'sitemap' && pageType !== 'about' && <BalloonFlock />}
     {/* Campaña vigente (Black Friday, Navidad…): se configura en Promociones, en el panel. */}
     <PromoBar />
     <Header {country} {pathAfterCountry} transparent={transparentHeader} />
@@ -150,7 +150,8 @@ const emdashPage:PublicPageContext={url:Astro.url.href,path:Astro.url.pathname,l
     )}
     <Footer {country} />
     {ads && <AdsRuntime />}
-    <GeoToast {pathAfterCountry} currentCode={country?.code} />
+    {/* Nosotros no tiene precios ni versión regional. El selector del menú sigue disponible. */}
+    {pageType !== 'about' && <GeoToast {pathAfterCountry} currentCode={country?.code} />}
 
     <script>
       import { trackEvent } from '@/lib/analytics';
