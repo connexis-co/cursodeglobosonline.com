@@ -3,6 +3,8 @@ import { CITIES_ENABLED } from './countries';
 import { getCountries, getCategories, listDocuments, getDocument, getAuthors } from './emdash-content';
 import { isSitemapEligible } from './sitemap-policy';
 
+import { publicPhoto } from './seo-images';
+import { practiceFor } from './practica';
 import { SITE } from './site';
 
 /**
@@ -17,7 +19,7 @@ export interface UrlEntry {
   /** Solo cuando la fecha es real (artículos): Google ignora lastmod poco fiables. */
   lastmod?: Date;
   /** Image sitemap (Google Imágenes / Discover). */
-  image?: { loc: string; title: string };
+  images?: string[];
 }
 
 const u = (path: string, priority: number, changefreq: 'weekly' | 'monthly' = 'weekly'): UrlEntry => ({
@@ -84,7 +86,10 @@ const COUNTRIES=await getCountries();const CATEGORIES=await getCategories();
   // hubs de ciudad y URLs viejas acaparaban "curso de globos burbuja/globoflexia").
   for (const course of courses) {
     const path=`/${country.code}/${course.id}/`;
-    if(isSitemapEligible((course.data as {seo?:unknown}).seo,path,SITE.url))urls.push(u(path, 1.0));
+    if(isSitemapEligible((course.data as {seo?:unknown}).seo,path,SITE.url)){
+      const cover = course.data.cover;
+      urls.push({ ...u(path, 1.0), images: cover ? [new URL(publicPhoto(cover), SITE.url).href] : [] });
+    }
   }
   return urls;
 }
@@ -94,12 +99,15 @@ export async function blogUrls(): Promise<UrlEntry[]> {
     (a, b) => (b.data.updatedAt ?? b.data.publishedAt).getTime() - (a.data.updatedAt ?? a.data.publishedAt).getTime(),
   );
   if (posts.length === 0) return [];
+  const live = new Set(posts.map(p => p.id));
   const entries = await Promise.all(
     posts.map(async (p) => {
       return {
         ...u(`/blog/${p.id}/`, p.data.isPillar ? 0.8 : 0.7, 'monthly'),
         lastmod: p.data.updatedAt ?? p.data.publishedAt,
-        image: { loc: new URL(p.data.hero.src,SITE.url).href, title: p.data.heroAlt },
+        images: [p.data.hero.src, practiceFor(p.id, live)?.photo?.src]
+          .filter((src): src is string => !!src)
+          .map(src => new URL(publicPhoto(src), SITE.url).href),
       } satisfies UrlEntry;
     }),
   );
@@ -113,9 +121,9 @@ export function renderUrlset(urls: UrlEntry[]): string {
   const body = urls
     .map((x) => {
       const lastmod = x.lastmod ? `<lastmod>${x.lastmod.toISOString().slice(0, 10)}</lastmod>` : '';
-      const image = x.image
-        ? `<image:image><image:loc>${xmlEsc(x.image.loc)}</image:loc><image:title>${xmlEsc(x.image.title)}</image:title></image:image>`
-        : '';
+      const image = [...new Set(x.images)].map(loc =>
+        `<image:image><image:loc>${xmlEsc(loc)}</image:loc></image:image>`
+      ).join('');
       return `<url><loc>${xmlEsc(x.loc)}</loc>${lastmod}<changefreq>${x.changefreq}</changefreq><priority>${x.priority.toFixed(1)}</priority>${image}</url>`;
     })
     .join('');
