@@ -208,16 +208,12 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
             <Icon name={category.icon} class="text-coral-600" />
             {category.name} · {d.level}
           </span>
-          <h1 class="mt-4 text-3xl font-semibold text-balance text-ciruela-900 sm:text-4xl lg:text-[2.75rem]">
+          <h1 class="mt-3 text-2xl font-semibold text-balance text-ciruela-900 sm:text-4xl lg:text-[2.75rem]">
             {d.title} online en {placeName}
           </h1>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-ciruela-500">{d.shortDescription}</p>
-
-          <StarRating contentId={course.id} contentTitle={d.title} rating={siteRating} class="mt-4" />
-
           <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-semibold text-ciruela-600">
             {
-              d.hotmartRating && (
+              d.hotmartRating && d.hotmartRating.count > 0 && (
                 <a
                   href={reviewsUrl}
                   target="_blank"
@@ -232,13 +228,14 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
                 </a>
               )
             }
-            {d.hotmartRating && <span class="text-coral-400" aria-hidden="true">·</span>}
+            {d.hotmartRating && d.hotmartRating.count > 0 && <span class="text-coral-400" aria-hidden="true">·</span>}
             <span>{d.lessonsCount} videos</span>
             <span class="text-coral-400" aria-hidden="true">·</span>
             <span>Certificado de finalización</span>
             <span class="text-coral-400" aria-hidden="true">·</span>
             <span>Acceso de por vida</span>
           </div>
+          <a class="mt-2 inline-flex min-h-9 items-center text-sm font-bold text-coral-700 underline underline-offset-4" href="#calificar">¿Ya tomaste el curso? Califica tu experiencia</a>
         </div>
 
         <!-- Móvil: 16/10 y sin giro para que la caja de compra suba en el primer viewport (P1-1). -->
@@ -274,6 +271,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
         </div>
 
         <div class="lg:col-start-1">
+          <p class="mb-4 max-w-xl text-base leading-relaxed text-ciruela-600">{d.shortDescription}</p>
           <div data-buy-box class="rounded-3xl border border-crema-200 bg-white p-5 shadow-tarjeta sm:p-6">
             {
               hasPrice ? (
@@ -281,13 +279,17 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
                   <div>
                     {hasDiscount && (
                       <span class="block text-xs text-ciruela-500">
-                        Antes <s>{usd(d.originalPriceUSD!)}</s>
+                        Antes <s>{country.currency === 'USD' ? usd(d.originalPriceUSD!) : `≈ ${formatPrice(d.originalPriceUSD!, country)}`}</s>
                       </span>
                     )}
-                    <span class="block font-display text-3xl font-bold text-coral-600">{usd(d.priceUSD!)}</span>
-                    <span class="block text-xs text-ciruela-500">
-                      ≈ {formatPrice(d.priceUSD!, country)} · Hotmart confirma el valor exacto en {country.currency}
+                    <span class="block font-display text-3xl font-bold text-ciruela-900">
+                      {country.currency === 'USD' ? usd(d.priceUSD!) : `≈ ${formatPrice(d.priceUSD!, country)}`}
                     </span>
+                    {country.currency !== 'USD' && (
+                      <span class="block text-sm text-ciruela-600">
+                        {usd(d.priceUSD!)} · Hotmart confirma el total en {country.currency}
+                      </span>
+                    )}
                   </div>
                   {hasDiscount && discountPct && (
                     <span class="rounded-full bg-coral-600 px-4 py-2 text-sm font-extrabold text-white">
@@ -585,7 +587,7 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
           <Icon name="check" class="mt-0.5 text-coral-600" />Digital, verificable y listo para compartir
         </li>
         <li class="flex items-start gap-2">
-          <Icon name="check" class="mt-0.5 text-coral-600" />Con tareas calificadas durante el curso
+          <Icon name="check" class="mt-0.5 text-coral-600" />Consulta los requisitos de finalización en Hotmart
         </li>
         <li class="flex items-start gap-2">
           <Icon name="check" class="mt-0.5 text-coral-600" />Emitido a través de Hotmart
@@ -666,11 +668,11 @@ const BULLET_TONES = ['text-coral-500', 'text-aqua-500', 'text-sol-500', 'text-l
               <p class="mt-5">
                 {hasDiscount && (
                   <span class="text-sm text-crema-100/70">
-                    Antes <s>{usd(d.originalPriceUSD!)}</s>
+                    Antes <s>{country.currency === 'USD' ? usd(d.originalPriceUSD!) : `≈ ${formatPrice(d.originalPriceUSD!, country)}`}</s>
                   </span>
                 )}
-                <span class="font-display mx-3 text-4xl font-bold text-sol-300 lg:first:ml-0">{usd(d.priceUSD!)}</span>
-                <span class="block text-xs text-crema-100/70">≈ {formatPrice(d.priceUSD!, country)}</span>
+                <span class="font-display mx-3 text-4xl font-bold text-sol-300 lg:first:ml-0">{country.currency === 'USD' ? usd(d.priceUSD!) : `≈ ${formatPrice(d.priceUSD!, country)}`}</span>
+                {country.currency !== 'USD' && <span class="block text-sm text-crema-100">{usd(d.priceUSD!)} · Hotmart confirma el total en {country.currency}</span>}
               </p>
             )
           }
