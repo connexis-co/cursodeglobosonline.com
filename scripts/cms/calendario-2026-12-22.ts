@@ -45,6 +45,6 @@ for(const [slug,to] of [...Object.keys(DRAFT).map(s=>[s,''] as const),...Object.
   await api(`${base}/schedule?locale=es`,json('POST',{_rev:current._rev,scheduledAt:when}));
  }else await api(`${base}/schedule?locale=es`,{method:'DELETE'});
  // Cada cambio vacía la caché pública: sin pausa, la base se satura rehaciendo páginas (pasó el 22-12).
- await new Promise(done=>setTimeout(done,6000));
+ await new Promise(done=>setTimeout(done,12_000));
 }
 if(publish&&Object.keys(before).length)await writeFile(`${dir}/calendario-antes-${Date.now()}.json`,JSON.stringify(before,null,1));
