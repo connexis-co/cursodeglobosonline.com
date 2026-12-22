@@ -19,6 +19,13 @@ export function coursePricing(d: CourseData): CoursePricing {
   return { hasPrice, hasDiscount, discountPct };
 }
 
+/**
+ * Desde cuántas valoraciones en Hotmart se enseña su cifra. Con menos no informa (una sola opinión
+ * da «5,0») y contradecía a los votos del sitio en la misma página. Es solo presentación: el
+ * `aggregateRating` sigue saliendo únicamente de los votos propios.
+ */
+export const MIN_HOTMART_RATINGS = 10;
+
 /** "US$25" · "US$49,99" (coma decimal, como lo muestra Hotmart en español). */
 export function usd(value: number): string {
   return Number.isInteger(value) ? `US$${value}` : `US$${value.toFixed(2).replace('.', ',')}`;

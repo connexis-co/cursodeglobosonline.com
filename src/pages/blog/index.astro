@@ -4,6 +4,7 @@ const BLOG_CLUSTERS = await getClusters();
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import PostCard from '@/components/blog/PostCard.astro';
+import CourseCta from '@/components/blog/CourseCta.astro';
 import AdSlot from '@/components/ads/AdSlot.astro';
 import { getPublishedPostCards, postUrl } from '@/lib/blog';
 import { breadcrumbSchema } from '@/lib/seo';
@@ -21,13 +22,15 @@ const clusters = BLOG_CLUSTERS.map((c) => ({
 
 // Bloque «listado» entre temas, cada ~6 tarjetas (tope 3). Nunca tras el último tema: ahí
 // empieza la llamada a los cursos.
+/** Tarjetas con foto por tema; el resto va como lista de títulos: 85 tarjetas eran 38 pantallas en celular. */
+const CARDS = 3;
 const LISTADO_EVERY = 6;
 const LISTADO_MAX = 3;
 const adAfter = new Set<number>();
 {
   let cards = 0;
   clusters.forEach((c, i) => {
-    cards += c.posts.length;
+    cards += Math.min(c.posts.length, CARDS) + (c.posts.length > CARDS ? 1 : 0);
     if (i < clusters.length - 1 && cards >= LISTADO_EVERY && adAfter.size < LISTADO_MAX) {
       adAfter.add(i);
       cards = 0;
@@ -68,13 +71,11 @@ const schemas = [
 >
   <div class="contenedor pt-10 pb-20 lg:pt-14">
     <header class="max-w-3xl">
-      <p class="text-xs font-extrabold tracking-[0.22em] text-coral-600 uppercase">Blog</p>
-      <h1 class="mt-3 text-4xl font-semibold text-ciruela-900 sm:text-5xl">
-        Decoración con globos, explicada por quienes la enseñan
+      <h1 class="text-4xl font-semibold text-ciruela-900 sm:text-5xl">
+        Blog de decoración con globos: guías paso a paso
       </h1>
       <p class="mt-4 text-lg leading-relaxed text-ciruela-500">
-        Guías paso a paso con medidas, cantidades y costos de referencia: desde tu primer arco hasta cotizar un
-        montaje completo.
+        Medidas, cantidades y costos de referencia, desde tu primer arco hasta cotizar un montaje completo.
       </p>
     </header>
 
@@ -106,6 +107,13 @@ const schemas = [
             ))}
           </nav>
 
+          <p class="mt-6 text-ciruela-600">
+            Para medir y calcular:{' '}
+            <a href="/herramientas/calibrador-de-globos/" class="font-bold text-coral-700 underline underline-offset-4">calibrador para imprimir</a>,{' '}
+            <a href="/herramientas/calculadora-de-helio/" class="font-bold text-coral-700 underline underline-offset-4">calculadora de helio</a> y{' '}
+            <a href="/blog/arco-de-globos/#calculadora-arco" class="font-bold text-coral-700 underline underline-offset-4">calculadora de arcos</a>.
+          </p>
+
           {clusters.map((c, i) => (
             <>
             <section id={c.slug} class="mt-16 scroll-mt-28" aria-labelledby={`t-${c.slug}`}>
@@ -118,12 +126,25 @@ const schemas = [
                 </div>
               </div>
               <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {c.posts.map((p) => (
+                {c.posts.slice(0, CARDS).map((p) => (
                   <PostCard post={p} />
                 ))}
               </div>
+              {c.posts.length > CARDS && (
+                <ul class="mt-6 grid gap-x-10 border-t border-crema-200 sm:grid-cols-2">
+                  {c.posts.slice(CARDS).map((p) => (
+                    <li class="border-b border-crema-200">
+                      <a href={postUrl(p)} class="block py-3 leading-snug font-semibold text-ciruela-800 underline-offset-4 hover:text-coral-700 hover:underline">
+                        {p.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
             {adAfter.has(i) && <AdSlot space="listado" class="mt-14" />}
+            {/* Tras el segundo tema y sin anuncio pegado: quien sigue bajando ya tiene interés. */}
+            {i === 1 && clusters.length > 3 && !adAfter.has(1) && <CourseCta curso="curso-de-decoracion-con-globos" />}
             </>
           ))}
 

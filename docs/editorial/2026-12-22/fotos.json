@@ -1,0 +1,167 @@
+[
+ {
+  "id": "tipos-hero",
+  "archivo": "tamanos-de-globos-de-latex-de-5-a-18-pulgadas.jpg",
+  "url": "https://cursodeglobosonline.com/blog/tipos-y-tamanos-de-globos/",
+  "hueco": "foto principal del artículo",
+  "tipo": "reemplazar",
+  "ancho": 1920,
+  "alto": 1080,
+  "modelo": "gemini-3.1-flash-image + gemini-3-pro-image + ajuste local PIL",
+  "alt": "Cinco globos de látex de menor a mayor, de 5 a 18 pulgadas, sobre una mesa de madera, junto a un calibrador de cartón con agujeros redondos"
+ },
+ {
+  "id": "inflar-hero",
+  "archivo": "inflar-globo-de-latex-con-bomba-manual.jpg",
+  "url": "https://cursodeglobosonline.com/blog/como-inflar-globos/",
+  "hueco": "foto principal del artículo",
+  "tipo": "reemplazar",
+  "ancho": 1920,
+  "alto": 1080,
+  "modelo": "gemini-3.1-flash-image",
+  "alt": "Manos inflan un globo de látex terracota con una bomba manual de plástico, sujetando el cuello del globo contra la boquilla"
+ },
+ {
+  "id": "burbuja-hero",
+  "archivo": "inflar-globo-burbuja-con-inflador-electrico.jpg",
+  "url": "https://cursodeglobosonline.com/blog/como-inflar-un-globo-burbuja/",
+  "hueco": "foto principal del artículo",
+  "tipo": "reemplazar",
+  "ancho": 1920,
+  "alto": 1080,
+  "modelo": "gemini-3-pro-image + gemini-3.1-flash-image",
+  "alt": "Manos sujetan el cuello de un globo burbuja transparente sobre la boquilla de un inflador eléctrico mientras se infla en una mesa"
+ },
+ {
+  "id": "curso-decoracion",
+  "archivo": "curso-de-decoracion-con-globos-arco-organico.jpg",
+  "url": "https://cursodeglobosonline.com/co/curso-de-decoracion-con-globos/",
+  "hueco": "portada del curso (portada, 8 países, ciudades, menú, fichas y Open Graph)",
+  "tipo": "reemplazar",
+  "ancho": 1600,
+  "alto": 1200,
+  "modelo": "gemini-3-pro-image + gemini-3.1-flash-image",
+  "alt": "Decoradora sujeta un racimo de globos crema a un aro metálico con media guirnalda orgánica terracota, crema y verde salvia ya montada"
+ },
+ {
+  "id": "curso-flores",
+  "archivo": "curso-de-flores-con-globos-largos.jpg",
+  "url": "https://cursodeglobosonline.com/co/curso-de-flores-con-globos/",
+  "hueco": "portada del curso (156 páginas y Open Graph de 8 fichas)",
+  "tipo": "reemplazar",
+  "ancho": 1600,
+  "alto": 1200,
+  "modelo": "gemini-3-pro-image + gemini-3.1-flash-image",
+  "alt": "Manos terminan una flor lila de seis pétalos hecha con un globo largo, junto a un jarrón con margaritas de globos blancas y rosadas"
+ },
+ {
+  "id": "og-general",
+  "archivo": "curso-de-globos-online-decoradora.jpg",
+  "url": "https://cursodeglobosonline.com/",
+  "hueco": "Open Graph general (portada, países, ciudades, blog: 59 páginas)",
+  "tipo": "reemplazar",
+  "ancho": 1200,
+  "alto": 630,
+  "modelo": "gemini-3.1-flash-image",
+  "alt": "Decoradora coloca un globo crema en una guirnalda orgánica terracota, crema y verde salvia sobre una pared clara"
+ },
+ {
+  "id": "calibrar-paso",
+  "archivo": "calibrar-globo-con-plantilla-de-carton.jpg",
+  "url": "https://cursodeglobosonline.com/blog/tipos-y-tamanos-de-globos/",
+  "hueco": "bajo «Cómo medir con un calibrador de globos» (y foto real en /blog/calibrador-de-globos/)",
+  "tipo": "añadir",
+  "ancho": 1600,
+  "alto": 1067,
+  "modelo": "gemini-3-pro-image + gemini-3.1-flash-image",
+  "alt": "Manos pasan un globo de látex verde salvia por el agujero de un calibrador de cartón; el globo roza el borde del círculo"
+ },
+ {
+  "id": "racimo-paso",
+  "archivo": "racimo-de-cuatro-globos-para-arco.jpg",
+  "url": "https://cursodeglobosonline.com/blog/arco-de-globos/",
+  "hueco": "bajo el paso 5 de «Cómo hacer un arco de globos paso a paso»",
+  "tipo": "añadir",
+  "ancho": 1600,
+  "alto": 1067,
+  "modelo": "gemini-3-pro-image",
+  "alt": "Manos sujetan dos pares de globos cruzados, terracota y crema, para girarlos por el centro y formar un racimo de cuatro"
+ },
+ {
+  "id": "arco-encaje",
+  "archivo": "encajar-racimos-de-globos-en-arco-de-pvc.jpg",
+  "url": "https://cursodeglobosonline.com/blog/arco-de-globos/",
+  "hueco": "bajo el paso 7 de «Cómo hacer un arco de globos paso a paso» (encajar girado 45 grados)",
+  "tipo": "añadir",
+  "ancho": 1600,
+  "alto": 1067,
+  "modelo": "gemini-3-pro-image",
+  "alt": "Manos bajan un racimo de cuatro globos por un tubo blanco hasta encajarlo sobre el anterior, con los globos en los huecos del de abajo"
+ },
+ {
+  "id": "nudo-paso",
+  "archivo": "nudo-de-dos-dedos-globo-de-latex.jpg",
+  "url": "https://cursodeglobosonline.com/blog/como-inflar-globos/",
+  "hueco": "bajo «Cómo amarrar un globo rápido»",
+  "tipo": "añadir",
+  "ancho": 1600,
+  "alto": 1067,
+  "modelo": "gemini-3-pro-image",
+  "alt": "Primer plano del nudo de dos dedos: el cuello del globo rodea el índice y el medio, y la otra mano lleva la punta hacia el aro"
+ },
+ {
+  "id": "burbuja-nudo",
+  "archivo": "amarrar-cuello-de-globo-burbuja-con-cinta.jpg",
+  "url": "https://cursodeglobosonline.com/blog/como-inflar-un-globo-burbuja/",
+  "hueco": "bajo «¿Cómo sellar un globo burbuja para que no se desinfle?»",
+  "tipo": "añadir",
+  "ancho": 1600,
+  "alto": 1067,
+  "modelo": "gemini-3-pro-image + ajuste local PIL",
+  "alt": "Manos ciñen una cinta blanca alrededor del cuello fruncido de un globo burbuja transparente ya inflado"
+ },
+ {
+  "id": "largos-cola",
+  "archivo": "cola-sin-inflar-globo-largo-260.jpg",
+  "url": "https://cursodeglobosonline.com/blog/como-inflar-globos-largos/",
+  "hueco": "bajo «Cuánta cola dejar según la figura»",
+  "tipo": "añadir",
+  "ancho": 1600,
+  "alto": 1067,
+  "modelo": "gemini-3.1-flash-image",
+  "alt": "Tres globos largos sobre una mesa con la punta sin inflar de tres largos distintos: corta, media y larga"
+ },
+ {
+  "id": "torsiones-paso",
+  "archivo": "torsion-de-bloqueo-globo-largo.jpg",
+  "url": "https://cursodeglobosonline.com/blog/globoflexia/",
+  "hueco": "bajo «Las torsiones básicas: burbuja, bloqueo y oreja»",
+  "tipo": "añadir",
+  "ancho": 1600,
+  "alto": 1067,
+  "modelo": "gemini-3-pro-image",
+  "alt": "Manos sujetan dos burbujas iguales de un globo largo azul, dobladas juntas y unidas en la base con una torsión de bloqueo"
+ },
+ {
+  "id": "helio-hero",
+  "archivo": "globos-con-helio-atados-a-pesa.jpg",
+  "url": "https://cursodeglobosonline.com/blog/cuanto-dura-un-globo-con-helio/",
+  "hueco": "foto principal del artículo",
+  "tipo": "reemplazar",
+  "ancho": 1920,
+  "alto": 1080,
+  "modelo": "gemini-3-pro-image + gemini-3.1-flash-image",
+  "alt": "Cinco globos de látex y uno metalizado flotan con helio, con las cintas tensas hasta una pesa sobre la mesa"
+ },
+ {
+  "id": "figuras-hero",
+  "archivo": "figuras-con-globos-largos-espada-perrito-flor.jpg",
+  "url": "https://cursodeglobosonline.com/blog/figuras-con-globos/",
+  "hueco": "foto principal del artículo",
+  "tipo": "reemplazar",
+  "ancho": 1920,
+  "alto": 1080,
+  "modelo": "gemini-3.1-flash-image",
+  "alt": "Espada azul, perrito naranja y flor rosada hechos con globos largos sobre una mesa de madera, con un inflador manual al lado"
+ }
+]

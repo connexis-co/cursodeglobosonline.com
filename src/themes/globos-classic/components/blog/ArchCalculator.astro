@@ -1,51 +1,176 @@
 ---
 import { archEstimate } from '@/lib/arch-estimate';
+import { COLORES_MAX, DENSIDADES, RECORRIDO_M } from '@/lib/herramientas/arco';
+import { num } from '@/lib/herramientas/numero';
 const example = archEstimate(3, 5, 15)!;
+const colores = Array.from({ length: COLORES_MAX }, (_, i) => i + 1);
 ---
 <section id="calculadora-arco" aria-labelledby="titulo-calculo" class="scroll-mt-24 mb-10 rounded-3xl border border-crema-200 bg-white p-5 shadow-tarjeta sm:p-8">
-  <h2 id="titulo-calculo" class="font-display text-2xl font-bold text-ciruela-900">¿Cuántos globos lleva tu arco?</h2>
-  <p class="mt-3 text-ciruela-600">Mide el recorrido completo con una cinta flexible, de un extremo al otro siguiendo la curva. El ancho de la puerta por sí solo no basta.</p>
-  <div hidden data-controls>
-    <div class="inputs">
-      <label>Recorrido (m)<input type="number" min="0.5" max="30" step="any" inputmode="decimal" value="3" required /></label>
-      <label>Racimos por metro<select name="densidad"><option value="5">5 · regular</option><option value="6">6 · compacto</option></select></label>
-      <label>Reserva<select name="reserva">{[0,10,15,20].map(n => <option value={n} selected={n===15}>{n} %</option>)}</select></label>
+  <h2 id="titulo-calculo" class="font-display text-2xl font-bold text-ciruela-900">¿Cuántos globos lleva tu arco o tu guirnalda?</h2>
+  <form novalidate autocomplete="off">
+    <fieldset>
+      <legend>¿Qué vas a armar?</legend>
+      <div class="opciones">
+        <label><input type="radio" name="tipo" value="arco" checked />Arco clásico</label>
+        <label><input type="radio" name="tipo" value="guirnalda" />Guirnalda orgánica</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>¿Qué medida tienes?</legend>
+      <div class="opciones">
+        <label><input type="radio" name="medida" value="recorrido" checked />El recorrido</label>
+        <label><input type="radio" name="medida" value="lados" />El ancho y el alto</label>
+      </div>
+    </fieldset>
+    <p class="ayuda" id="ayuda-arco" data-ayuda>Mide con una cinta flexible, de un extremo al otro siguiendo la curva. De {num(RECORRIDO_M.min)} a {RECORRIDO_M.max} metros.</p>
+    <div class="campos">
+      <div data-para="recorrido"><label for="arco-recorrido">Recorrido, en metros</label><input id="arco-recorrido" name="recorrido" type="text" inputmode="decimal" value="3" aria-describedby="ayuda-arco" /></div>
+      <div data-para="lados" hidden><label for="arco-ancho">Ancho, en metros</label><input id="arco-ancho" name="ancho" type="text" inputmode="decimal" value="2,5" aria-describedby="ayuda-arco" /></div>
+      <div data-para="lados" hidden><label for="arco-alto">Alto, en metros</label><input id="arco-alto" name="alto" type="text" inputmode="decimal" value="2" aria-describedby="ayuda-arco" /></div>
+      <div data-para="arco"><label for="arco-racimos">Racimos por metro</label><select id="arco-racimos" name="racimos"><option value="5">5, regular</option><option value="6">6, compacto</option></select></div>
+      <div data-para="guirnalda" hidden><label for="arco-densidad">Densidad</label><select id="arco-densidad" name="densidad">{Object.entries(DENSIDADES).map(([id, d]) => <option value={id} selected={id === 'estandar'}>{d.nombre}, {d.min} a {d.max} por metro</option>)}</select></div>
+      <div><label for="arco-colores">Colores</label><select id="arco-colores" name="colores">{colores.map((n) => <option value={n}>{n}</option>)}</select></div>
+      <div><label for="arco-reserva">Reserva</label><select id="arco-reserva" name="reserva">{[0, 10, 15, 20].map((n) => <option value={n} selected={n === 15}>{n} %</option>)}</select></div>
     </div>
+    <p class="error" id="error-arco" data-error></p>
+  </form>
+  <div class="resultado">
+    <strong data-titulo>{example.total} globos en total</strong>
+    <p data-detalle>{example.clusters} racimos de 4 globos ({example.base} unidades) y {example.spare} de repuesto.</p>
+    <p data-extra></p>
   </div>
-  <noscript>Ejemplo para 3 metros, 5 racimos por metro y un 15 % de reserva.</noscript>
-  <div role="status" aria-atomic="true" class="mt-5 rounded-2xl bg-crema-100 p-5">
-    <strong class="block font-display text-2xl text-ciruela-900">{example.total} globos en total</strong>
-    <span>{example.clusters} racimos de 4 globos ({example.base} unidades) y {example.spare} de repuesto.</span>
-  </div>
-  <p class="mt-4 text-sm text-ciruela-600">Estimación para un arco clásico con globos inflados a unos 25 cm. Redondeamos hacia arriba los racimos y los repuestos. Para un arco orgánico, cuenta aparte los globos pequeños de relleno.</p>
+  <p class="sr-only" role="status" data-anuncio></p>
+  <noscript><p class="ayuda">El resultado es un ejemplo de 3 metros con 5 racimos por metro. La calculadora necesita JavaScript; sin él, usa la tabla.</p></noscript>
+  <details>
+    <summary>Ver la tabla por metros</summary>
+    <table>
+      <caption>Globos con 15 % de reserva, un solo color</caption>
+      <thead><tr><th scope="col">Recorrido</th><th scope="col">5 racimos por metro</th><th scope="col">6 racimos por metro</th></tr></thead>
+      <tbody>{[2, 3, 4, 5, 6, 8].map((m) => <tr><th scope="row">{m} m</th><td>{archEstimate(m, 5, 15)!.total}</td><td>{archEstimate(m, 6, 15)!.total}</td></tr>)}</tbody>
+    </table>
+  </details>
+  <p class="ayuda">El arco clásico se cuenta con globos de 11 o 12 pulgadas inflados a unos 25 cm. La densidad de la guirnalda es la de la <a href="/blog/guirnalda-de-globos/">guía de la guirnalda orgánica</a>, tomada de HICO, distribuidor de Estados Unidos. Para que todos salgan iguales, <a href="/herramientas/calibrador-de-globos/">imprime el calibrador de 10 pulgadas</a>.</p>
 </section>
 <style>
-  .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.25rem),1fr)); gap:1rem; margin-top:1.35rem }
-  label { font-size:.9rem; font-weight:700 }
-  input,select { display:block; box-sizing:border-box; width:100%; margin-top:.35rem; padding:.65rem; font:inherit; font-weight:500; font-size:1rem; border:1px solid #b8afba; border-radius:.75rem; background:white }
-  :is(input,select):focus-visible { outline:3px solid #ad1442; outline-offset:2px }
+  form { margin-top:1.1rem }
+  fieldset { margin-top:.9rem }
+  legend,.campos label { color:var(--color-ciruela-900); font-size:.95rem; font-weight:700 }
+  .opciones { display:flex; flex-wrap:wrap; gap:0 1.5rem }
+  .opciones label { display:inline-flex; align-items:center; gap:.55rem; min-height:2.75rem; cursor:pointer; font-weight:600 }
+  .opciones input { width:1.25rem; height:1.25rem; accent-color:var(--color-coral-600) }
+  .ayuda { margin-top:.75rem; color:var(--color-ciruela-600); font-size:.9rem; line-height:1.55 }
+  .ayuda a { color:var(--color-coral-700); font-weight:700; text-decoration:underline; text-underline-offset:3px }
+  .campos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); align-items:end; gap:1rem; margin-top:1rem }
+  .campos :is(input,select) { display:block; box-sizing:border-box; width:100%; min-height:2.875rem; margin-top:.35rem; padding:.55rem .75rem; color:var(--color-ciruela-900); font-size:1rem; font-weight:500; border:1px solid var(--color-ciruela-300); border-radius:.75rem; background-color:white }
+  .campos [aria-invalid='true'] { border:2px solid var(--color-coral-700) }
+  :is(input,select,summary):focus-visible { outline:3px solid var(--color-coral-600); outline-offset:2px }
+  .error { min-height:1.5rem; margin-top:.4rem; color:var(--color-coral-700); font-size:.9rem; font-weight:700 }
+  .resultado { min-height:9rem; margin-top:.4rem; padding:1.25rem; border-radius:1rem; background:var(--color-crema-100); line-height:1.55 }
+  .resultado strong { display:block; color:var(--color-ciruela-900); font-family:var(--font-display); font-size:1.6rem; line-height:1.2 }
+  .resultado p { margin-top:.4rem }
+  summary { min-height:2.75rem; margin-top:.75rem; padding-block:.6rem; cursor:pointer; color:var(--color-coral-700); font-weight:700 }
+  table { width:100%; font-size:.95rem; font-variant-numeric:tabular-nums }
+  caption { padding-bottom:.4rem; text-align:left; color:var(--color-ciruela-600); font-size:.9rem }
+  :is(th,td) { padding:.5rem .6rem .5rem 0; text-align:left; border-bottom:1px solid var(--color-crema-200) }
 </style>
 <script>
   import { archEstimate } from '@/lib/arch-estimate';
-  function mountCalculator() {
-    const root = document.getElementById('calculadora-arco');
-    if (!root || root.dataset.ready) return;
-    const controls = root.querySelector<HTMLElement>('[data-controls]')!;
-    const length = root.querySelector('input')!;
-    const [density, reserve] = root.querySelectorAll('select');
-    function update() {
-      const result = archEstimate(length.valueAsNumber, Number(density.value), Number(reserve.value));
-      length.setAttribute('aria-invalid', String(!result));
-      controls.parentElement!.querySelector('strong')!.textContent = result ? `${result.total} globos en total` : 'Revisa el recorrido';
-      controls.parentElement!.querySelector('span')!.textContent = result
-        ? `${result.clusters} racimos de 4 globos (${result.base} unidades) y ${result.spare} de repuesto.`
-        : 'Escribe una medida de 0,5 a 30 metros.';
-    }
-    controls.hidden = false;
-    controls.addEventListener('input', update);
-    root.dataset.ready = 'true';
-    update();
+  import { ALTO_M, ANCHO_M, RECORRIDO_M, calcularGuirnalda, esDensidad, largoSemielipse } from '@/lib/herramientas/arco';
+  import { anunciador, avisoDeCalculo } from '@/lib/herramientas/evento';
+  import { leerNumero, num } from '@/lib/herramientas/numero';
+
+  const root = document.getElementById('calculadora-arco');
+  const form = root?.querySelector('form');
+  if (root && form) {
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const poner = (s: string, texto: string) => { q(s).textContent = texto; };
+    const anunciar = anunciador(q('[data-anuncio]'));
+    const calculado = avisoDeCalculo('arco');
+    const campos = [...form.querySelectorAll<HTMLInputElement>('input[type=text]')];
+    const rango = (r: { min: number; max: number }) => `de ${num(r.min)} a ${num(r.max)} metros`;
+    const RANGOS: Record<string, { min: number; max: number }> = { recorrido: RECORRIDO_M, ancho: ANCHO_M, alto: ALTO_M };
+    const fueraDeRango = (i: HTMLInputElement) => {
+      const v = leerNumero(i.value);
+      return !(v >= RANGOS[i.name]!.min && v <= RANGOS[i.name]!.max);
+    };
+
+    const actualizar = () => {
+      const datos = new FormData(form);
+      const leer = (n: string) => String(datos.get(n) ?? '');
+      const lados = leer('medida') === 'lados';
+      const guirnalda = leer('tipo') === 'guirnalda';
+      const visible: Record<string, boolean> = { recorrido: !lados, lados, arco: !guirnalda, guirnalda };
+      root.querySelectorAll<HTMLElement>('[data-para]').forEach((el) => { el.hidden = !visible[el.dataset.para!]; });
+      poner('[data-ayuda]', lados
+        ? 'Calculamos la curva como media elipse apoyada en el piso. Si tu arco sube recto por los lados y solo dobla arriba, el recorrido es mayor: mídelo con cinta.'
+        : `Mide con una cinta flexible, de un extremo al otro siguiendo la curva. ${rango(RECORRIDO_M).replace('de', 'De')}.`);
+
+      const malo = campos.find((i) => !i.closest<HTMLElement>('[data-para]')!.hidden && fueraDeRango(i));
+      const metros = lados ? largoSemielipse(leerNumero(leer('ancho')), leerNumero(leer('alto'))) : leerNumero(leer('recorrido'));
+      const colores = Number(leer('colores'));
+      const reserva = Number(leer('reserva'));
+      const curva = lados && metros ? `La curva mide unos ${num(metros, 2)} m. ` : '';
+      let titulo = 'Revisa la medida';
+      let detalle = malo || metros === null ? 'Falta una medida que podamos usar.' : `El recorrido tiene que ir ${rango(RECORRIDO_M)}.`;
+      let extra = '';
+      let valido = false;
+
+      if (!malo && metros !== null) {
+        if (guirnalda) {
+          const densidad = leer('densidad');
+          const g = esDensidad(densidad) ? calcularGuirnalda(metros, densidad, reserva, colores) : null;
+          if (g) {
+            valido = true;
+            titulo = `De ${num(g.min, 0)} a ${num(g.max, 0)} globos`;
+            detalle = `${curva}Incluye la reserva del ${reserva} %.${colores > 1 ? ` Para el máximo, compra ${num(g.cadaColor, 0)} de cada color.` : ''}`;
+            extra = `Como mezcla de tamaños, unos ${num(g.tamanos.once, 0)} de 11 pulgadas, ${num(g.tamanos.cinco, 0)} de 5 y ${num(g.tamanos.dieciseis, 0)} de 16.`;
+          }
+        } else {
+          const r = archEstimate(metros, Number(leer('racimos')), reserva, colores);
+          if (r) {
+            valido = true;
+            titulo = `${num(r.total, 0)} globos en total`;
+            detalle = `${curva}${num(r.clusters, 0)} racimos de 4 globos (${num(r.base, 0)} unidades) y ${num(r.spare, 0)} de repuesto.`;
+            if (colores > 1) extra = `Compra ${num(r.perColour, 0)} de cada color, si los ${colores} van por partes iguales.`;
+          }
+        }
+      }
+      poner('[data-titulo]', titulo);
+      poner('[data-detalle]', detalle);
+      poner('[data-extra]', extra);
+      return { valido, texto: `${titulo}. ${detalle} ${extra}` };
+    };
+
+    /** El error sale al terminar de escribir y se borra en cuanto la medida vale. */
+    const revisar = (mostrar: boolean) => {
+      let mensaje = '';
+      for (const i of campos) {
+        const caja = i.closest<HTMLElement>('[data-para]')!;
+        const mal = !caja.hidden && fueraDeRango(i);
+        if (mal && !mostrar && i.getAttribute('aria-invalid') !== 'true') continue;
+        i.setAttribute('aria-invalid', String(mal));
+        i.setAttribute('aria-describedby', mal ? 'ayuda-arco error-arco' : 'ayuda-arco');
+        if (mal && !mensaje) mensaje = `${caja.querySelector('label')!.textContent!.split(',')[0]}: escribe una medida ${rango(RANGOS[i.name]!)}.`;
+      }
+      poner('[data-error]', mensaje);
+      return mensaje;
+    };
+
+    form.addEventListener('input', () => {
+      const { valido, texto } = actualizar();
+      revisar(false);
+      if (!valido) return;
+      anunciar(texto);
+      calculado();
+    });
+    form.addEventListener('change', () => {
+      const mensaje = revisar(true);
+      if (mensaje) anunciar(mensaje);
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (revisar(true)) form.querySelector<HTMLElement>('[aria-invalid=true]')?.focus();
+    });
+    actualizar();
   }
-  mountCalculator();
-  document.addEventListener('astro:page-load', mountCalculator);
 </script>

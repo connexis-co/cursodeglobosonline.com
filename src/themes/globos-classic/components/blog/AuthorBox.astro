@@ -23,7 +23,7 @@ const initials = author.type === 'Organization' ? 'CG' : author.name.split(' ').
     )
   }
   <div>
-    <p class="text-xs font-extrabold tracking-[0.16em] text-ciruela-400 uppercase">Escrito por</p>
+    <p class="text-sm font-bold text-ciruela-600">Escrito por</p>
     <p class="mt-0.5 font-display text-lg font-semibold text-ciruela-900">
       <a href={`/blog/autor/${author.slug}/`} rel="author" class="hover:text-coral-600">{author.name}</a>
     </p>

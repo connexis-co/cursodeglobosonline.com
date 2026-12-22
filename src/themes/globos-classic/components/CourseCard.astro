@@ -4,7 +4,7 @@ import type { CollectionEntry } from '@/lib/emdash-content';
 import type { Country } from '@/lib/countries';
 import { formatPrice } from '@/lib/countries';
 import { getCategory } from '@/lib/emdash-content';
-import { coursePricing, usd } from '@/lib/pricing';
+import { MIN_HOTMART_RATINGS, coursePricing, usd } from '@/lib/pricing';
 import { getCourseRating } from '@/lib/ratings';
 import { MIN_VOTES_FOR_SCHEMA } from '@/lib/ratings-config';
 import Icon from './Icon.astro';
@@ -124,7 +124,13 @@ const imgClass = [
         <Icon name="birrete" size={15} class="text-coral-600" />
         Certificado
       </span>
-      {siteRating.count >= MIN_VOTES_FOR_SCHEMA && <Rating rating={siteRating.average} count={siteRating.count} />}
+      {d.hotmartRating && d.hotmartRating.count >= MIN_HOTMART_RATINGS ? (
+        <span class="inline-flex items-center gap-1.5">
+          <Rating rating={d.hotmartRating.value} /> {d.hotmartRating.count} en Hotmart
+        </span>
+      ) : siteRating.count >= MIN_VOTES_FOR_SCHEMA ? (
+        <Rating rating={siteRating.average} count={siteRating.count} />
+      ) : null}
     </div>
     <div
       class:list={[

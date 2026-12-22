@@ -21,7 +21,8 @@ export function publicCacheEligible(request:Request):boolean {
  return url.hostname==='cursodeglobosonline.com' && ['GET','HEAD'].includes(request.method)
   && !url.search && !hasPrivateCookies(request) && !request.headers.has('Authorization')
   && !request.headers.has('X-Globos-Preview-Token')
-  && !/^\/(?:_emdash|api|admin|landing|cdn-cgi)(?:\/|$)/.test(url.pathname);
+  // `_astro`: si un CSS falta los segundos que tarda un despliegue, ese 404 no puede quedarse en caché.
+  && !/^\/(?:_emdash|_astro|api|admin|landing|cdn-cgi)(?:\/|$)/.test(url.pathname);
 }
 
 export interface PublicCachePolicy {maxAge:number;swr:number}

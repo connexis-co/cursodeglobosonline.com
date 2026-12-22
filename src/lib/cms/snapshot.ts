@@ -1,5 +1,6 @@
 import {env,waitUntil} from 'cloudflare:workers';
 import {getRequestContext} from 'emdash/request-context';
+import {buildOrLast} from './fallback';
 
 /**
  * Published, relation-hydrated collections shared across requests.
@@ -98,9 +99,27 @@ function remember(collection:string,sig:string,encoded:string):Row[]|null {
  return stored.rows;
 }
 
+/** Última copia buena de cada colección, sin firma: solo se usa si la base no responde. */
+const LAST_PREFIX=`${KV_PREFIX}ultima:`;
+const LAST_TTL_S=7*24*3600;
+async function lastGoodRows(collection:string):Promise<Row[]|null> {
+ const cached=memory.get(collection)?.encoded;
+ const raw=cached??(runtime.CACHE?await withTimeout(runtime.CACHE.get(LAST_PREFIX+collection,{type:'text',cacheTtl:300}),KV_TIMEOUT_MS):null);
+ return raw?decode<Stored>(raw)?.rows??null:null;
+}
+const staleRequests=new WeakSet<object>();
+/** La página se armó con la última copia buena: no debe quedarse mucho en la caché compartida. */
+export function servedLastGood():boolean {const context=getRequestContext();return Boolean(context&&staleRequests.has(context));}
+
 /** Return `build()`'s rows, from memory or KV when the published content has not changed. */
 export async function snapshotRows(collection:string,build:()=>Promise<Row[]>):Promise<Row[]> {
  if(!snapshotEnabled(collection))return build();
+ return buildOrLast(()=>currentRows(collection,build),()=>lastGoodRows(collection),error=>{
+  console.error(`[snapshot] ${collection}: se sirve la última copia buena`,error);
+  const context=getRequestContext();if(context)staleRequests.add(context);
+ });
+}
+async function currentRows(collection:string,build:()=>Promise<Row[]>):Promise<Row[]> {
  const sig=await signature();if(!sig)return build();
  const cached=memory.get(collection);
  if(cached&&cached.signature===sig&&Date.now()-cached.builtAt<MAX_AGE_MS){const rows=decode<Stored>(cached.encoded)?.rows;if(rows)return rows;}
@@ -114,6 +133,6 @@ export async function snapshotRows(collection:string,build:()=>Promise<Row[]>):P
  // A publish during the build may have mixed versions; keep those rows for this request only.
  if(await computeSignature()!==sig)return built;
  const rows=remember(collection,sig,encoded);
- if(kv)waitUntil(kv.put(key,encoded,{expirationTtl:MAX_AGE_MS/1000}).catch(error=>console.error('[snapshot] KV write failed',error)));
+ if(kv)waitUntil(Promise.all([kv.put(key,encoded,{expirationTtl:MAX_AGE_MS/1000}),kv.put(LAST_PREFIX+collection,encoded,{expirationTtl:LAST_TTL_S})]).catch(error=>console.error('[snapshot] KV write failed',error)));
  return rows??built;
 }

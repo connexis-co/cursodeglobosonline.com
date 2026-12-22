@@ -1,0 +1,230 @@
+---
+import AvisoLatex from './AvisoLatex.astro';
+import { DIAMETRO_CM, MEDIDAS, aCm, contorno, hojaSvg, hojas } from '@/lib/herramientas/calibrador';
+import { num } from '@/lib/herramientas/numero';
+
+const INICIALES = [5, 10];
+const inicio = INICIALES.flatMap((p) => hojas(aCm(p) * 10, 'carta')!);
+---
+
+<form class="panel" id="calibrador" novalidate autocomplete="off">
+  <h2>Arma tu plantilla</h2>
+  <div class="dos mt-5">
+    <div>
+      <fieldset>
+        <legend>¿Qué medidas vas a calibrar?</legend>
+        <ul class="medidas">
+          {MEDIDAS.map((m) => (
+            <li>
+              <label>
+                <input type="checkbox" name="medida" value={m.pulgadas} checked={INICIALES.includes(m.pulgadas)} />
+                <span>
+                  <strong>{m.pulgadas} pulgadas</strong>
+                  <span class="datos">{num(aCm(m.pulgadas))} cm, contorno {num(contorno(aCm(m.pulgadas)))} cm</span>
+                  <span class="ayuda">{m.uso}. Globo de {m.globo}.</span>
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </fieldset>
+      <div class="mt-5 max-w-64">
+        <label class="campo" for="medida-libre">Otra medida, en cm</label>
+        <p class="ayuda" id="ayuda-libre">Opcional. Diámetro de {DIAMETRO_CM.min} a {DIAMETRO_CM.max} cm.</p>
+        <input class="mt-1.5" id="medida-libre" name="libre" type="text" inputmode="decimal" aria-describedby="ayuda-libre" />
+        <p class="error" id="error-libre" hidden>Escribe un diámetro entre {DIAMETRO_CM.min} y {DIAMETRO_CM.max} cm.</p>
+      </div>
+    </div>
+
+    <div class="resultado">
+      <fieldset>
+        <legend>Papel de tu impresora</legend>
+        <div class="mt-1 flex flex-wrap gap-x-6">
+          <label class="opcion"><input type="radio" name="papel" value="carta" checked />Carta</label>
+          <label class="opcion"><input type="radio" name="papel" value="a4" />A4</label>
+        </div>
+      </fieldset>
+      <p class="cifra mt-4" data-titulo>{inicio.length} hojas</p>
+      <p class="ayuda mt-1" data-detalle>5 pulgadas en 1 hoja y 10 pulgadas en 2 hojas.</p>
+      <button type="submit" class="boton">Imprimir la plantilla</button>
+      <p class="ayuda mt-3">En la ventana de impresión elige <strong>tamaño real o escala 100 %</strong> y quita «ajustar a la página». Ahí mismo puedes guardarla como PDF.</p>
+      <noscript><p class="error">Para imprimir la plantilla hace falta JavaScript. Con los radios de la tabla de abajo puedes trazarla con compás.</p></noscript>
+      <p class="ayuda mt-5" id="titulo-vista">Vista reducida de las hojas</p>
+      <div class="vista" data-vista set:html={inicio.map(hojaSvg).join('')} />
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-anuncio></p>
+  <p class="aviso mt-6"><strong>Antes de recortar, mide las dos reglas impresas.</strong> Cada hoja trae una de 5 cm y otra de 10. Si no coinciden con tu regla, la impresora cambió la escala y esa plantilla no sirve.</p>
+  <div class="mt-4"><AvisoLatex /></div>
+</form>
+
+<style>
+  .medidas {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--color-crema-200);
+  }
+  .medidas li {
+    border-bottom: 1px solid var(--color-crema-200);
+  }
+  .medidas label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+    cursor: pointer;
+    padding-block: 0.7rem;
+  }
+  .medidas input {
+    margin-top: 0.15rem;
+  }
+  .medidas label > span {
+    display: grid;
+    gap: 0.1rem 0.75rem;
+  }
+  .medidas strong {
+    color: var(--color-ciruela-900);
+  }
+  .medidas .datos {
+    font-variant-numeric: tabular-nums;
+  }
+  .medidas .ayuda {
+    grid-column: 1 / -1;
+  }
+  @media (width >= 30rem) {
+    .medidas label > span {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+  }
+  .boton {
+    margin-top: 1.1rem;
+    width: 100%;
+    min-height: 3rem;
+    cursor: pointer;
+    border-radius: 0.75rem;
+    background: var(--color-coral-600);
+    padding: 0.8rem 1.25rem;
+    color: white;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+  }
+  .boton:hover {
+    background: var(--color-coral-700);
+  }
+  .boton:disabled {
+    cursor: not-allowed;
+    background: var(--color-ciruela-500);
+  }
+  .vista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    min-height: 7.9rem;
+  }
+  .vista :global(svg) {
+    width: 5.5rem;
+    height: auto;
+    border: 1px solid var(--color-crema-300);
+    background: white;
+    stroke-width: 1;
+  }
+</style>
+
+<script>
+  import { MARGEN_MM, PAPELES, aCm, aPulgadas, hojaSvg, hojas, type Hoja, type Papel } from '@/lib/herramientas/calibrador';
+  import { leerNumero, num } from '@/lib/herramientas/numero';
+  import { anunciador, avisoDeCalculo } from '@/lib/herramientas/evento';
+  import { trackEvent } from '@/lib/analytics';
+
+  const form = document.getElementById('calibrador') as HTMLFormElement | null;
+  if (form) {
+    const q = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const libre = q<HTMLInputElement>('[name=libre]');
+    const error = q('#error-libre');
+    const boton = q<HTMLButtonElement>('button');
+    const calculado = avisoDeCalculo('calibrador');
+    const anunciar = anunciador(q('[data-anuncio]'));
+    let lista: Hoja[] = [];
+
+    // Papel habitual del país que ya conoce el sitio; sin dato se queda en carta.
+    try {
+      const pais = localStorage.getItem('cdgo-country') || sessionStorage.getItem('cdgo-geo');
+      if (['es', 'ar', 'pe', 'ec'].includes(pais ?? '')) q<HTMLInputElement>('[name=papel][value=a4]').checked = true;
+    } catch {
+      /* almacenamiento bloqueado */
+    }
+    const papel = () => q<HTMLInputElement>('[name=papel]:checked').value as Papel;
+
+    const marcarError = (mal: boolean) => {
+      error.hidden = !mal;
+      libre.setAttribute('aria-invalid', String(mal));
+      libre.setAttribute('aria-describedby', mal ? 'ayuda-libre error-libre' : 'ayuda-libre');
+    };
+
+    const actualizar = () => {
+      const diametros = [...form.querySelectorAll<HTMLInputElement>('[name=medida]:checked')].map((i) => aCm(Number(i.value)) * 10);
+      const extra = libre.value.trim() ? hojas(leerNumero(libre.value) * 10, papel()) : [];
+      if (extra) marcarError(false);
+      const grupos = [...diametros.map((d) => hojas(d, papel())!), ...(extra?.length ? [extra] : [])];
+      lista = grupos.flat();
+      const titulo = !extra ? 'Revisa la otra medida' : lista.length ? `${lista.length} ${lista.length === 1 ? 'hoja' : 'hojas'}` : 'Elige una medida';
+      const partes = grupos.map((g) => `${num(aPulgadas(g[0]!.diametro / 10))} pulgadas en ${g.length} ${g.length === 1 ? 'hoja' : 'hojas'}`);
+      const detalle = partes.length ? `${new Intl.ListFormat('es').format(partes)}.` : 'Marca al menos un tamaño de la lista.';
+      q('[data-titulo]').textContent = titulo;
+      q('[data-detalle]').textContent = detalle;
+      q('[data-vista]').innerHTML = lista.map(hojaSvg).join('');
+      boton.disabled = !extra || !lista.length;
+      return `${titulo}. ${detalle}`;
+    };
+
+    const limpiar = () => document.querySelectorAll('[data-hojas-calibrador]').forEach((el) => el.remove());
+
+    const imprimir = () => {
+      limpiar();
+      // Las hojas se cuelgan de <body> y son lo único que se ve al imprimir.
+      const estilo = document.createElement('style');
+      estilo.dataset.hojasCalibrador = '';
+      estilo.textContent = `@page{size:${PAPELES[papel()].pagina};margin:${MARGEN_MM}mm}
+        @media screen{div[data-hojas-calibrador]{display:none}}
+        @media print{
+          html,body{margin:0!important;padding:0!important;min-height:0!important;background:#fff!important}
+          body>:not([data-hojas-calibrador]){display:none!important}
+          [data-hojas-calibrador]>div{break-after:page;break-inside:avoid}
+          [data-hojas-calibrador]>div:last-child{break-after:auto}
+          [data-hojas-calibrador] svg{display:block;max-width:none}
+        }`;
+      const contenedor = document.createElement('div');
+      contenedor.dataset.hojasCalibrador = '';
+      contenedor.innerHTML = lista.map((h) => `<div>${hojaSvg(h)}</div>`).join('');
+      document.head.appendChild(estilo);
+      document.body.appendChild(contenedor);
+      trackEvent('use_tool', { tool: 'calibrador', action: 'imprimir', paper: papel(), sheets: lista.length });
+      window.print();
+    };
+    // Safari en iPhone avisa «afterprint» antes de generar las hojas: se quitan al volver a tocar la página.
+    addEventListener('afterprint', () => {
+      const quitar = () => {
+        removeEventListener('pointerdown', quitar, true);
+        removeEventListener('keydown', quitar, true);
+        limpiar();
+      };
+      addEventListener('pointerdown', quitar, true);
+      addEventListener('keydown', quitar, true);
+    });
+
+    form.addEventListener('input', () => {
+      anunciar(actualizar());
+      calculado();
+    });
+    libre.addEventListener('change', () => {
+      const mal = !!libre.value.trim() && !hojas(leerNumero(libre.value) * 10, papel());
+      marcarError(mal);
+      if (mal) anunciar(error.textContent ?? '');
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      actualizar();
+      if (!boton.disabled) imprimir();
+    });
+    actualizar();
+  }
+</script>

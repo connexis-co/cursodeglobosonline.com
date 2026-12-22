@@ -1,4 +1,5 @@
 ---
+import { getEntry } from '@/lib/emdash-content';
 import { getCountrySummary, getDocument } from '@/lib/emdash-content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import RichBody from '@/components/RichBody.astro';
@@ -26,11 +27,16 @@ const schemas = [
     primaryImageOfPage:{'@type':'ImageObject',url:SITE.url+cover,width:1100,height:825}, inLanguage:'es' },
   breadcrumbSchema([{name:'Inicio',url:SITE.url+'/'},{name:'Nosotros',url}]),
 ];
-const projects = [
-  {name:'Un perrito',skill:'Practica tus primeras torsiones con un globo largo.',path:'perrito-con-globo', image:'globoflexia',alt:'Perrito de globoflexia en color turquesa'},
-  {name:'Una flor de cinco pétalos',skill:'Aprende a dar el mismo tamaño a cada pétalo.',path:'flores-con-globos',image:'flores',alt:'Flor rosa de globos con centro amarillo y tallo verde'},
-  {name:'Un bouquet',skill:'Combina colores y alturas para hacer un regalo.',path:'bouquet-de-globos',image:'bouquets',alt:'Bouquet de globos rosados, blancos y dorados con una base'},
+const projectList = [
+  {name:'Un perrito',skill:'Practica tus primeras torsiones con un globo largo.',path:'perrito-con-globo'},
+  {name:'Una flor de cinco pétalos',skill:'Aprende a dar el mismo tamaño a cada pétalo.',path:'flores-con-globos'},
+  {name:'Un bouquet',skill:'Combina colores y alturas para hacer un regalo.',path:'bouquet-de-globos'},
 ];
+// La foto y su texto alternativo son los de la guía: así siempre muestran lo que se enseña.
+const projects = (await Promise.all(projectList.map(async (p) => {
+  const post = await getEntry('blog', p.path);
+  return post ? [{ ...p, src: post.data.hero.src, alt: post.data.heroAlt }] : [];
+}))).flat();
 const questions = [
   {q:'¿Qué puedo probar antes de comprar?',a:'Las guías del blog son gratuitas. Para elegir un curso, abre su ficha y revisa las lecciones, el nivel y los materiales que necesitas para practicar. Cada curso se compra por separado.'},
   {q:'¿Cómo recibo las clases?',a:'Hotmart procesa el pago. Cuando se aprueba la compra, recibes las instrucciones de acceso en el correo que usaste al pagar. Los videos están grabados para que puedas pausar y repetir cada paso.'},
@@ -81,7 +87,7 @@ const questions = [
       <p>Estas guías son gratuitas. Elige un proyecto y sigue las instrucciones sin registrarte.</p>
       <div class="gallery">
         {projects.map(p=><a href={`/blog/${p.path}/`}>
-          <div class="frame"><ResponsiveImage src={`/images/cursos/cover-${p.image}.jpg`} alt={p.alt} width={900} height={900} sizes="(min-width:1200px) 360px, (min-width: 720px) 30vw, calc(100vw - 48px)" maxWidth={960}/></div>
+          <div class="frame"><ResponsiveImage src={p.src} alt={p.alt} width={900} height={750} sizes="(min-width:1200px) 360px, (min-width: 720px) 30vw, calc(100vw - 48px)" maxWidth={960}/></div>
           <h3>{p.name}<Icon name="flecha" size={22}/></h3>
           <p>{p.skill}</p>
         </a>)}

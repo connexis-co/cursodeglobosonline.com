@@ -407,11 +407,13 @@
       if (!g.img.src.endsWith(file)) g.img.src = file;
       g.seg = (g.h * g.string * (curly ? 0.8 : 1)) / (ROPE_POINTS - 1);
       if (curly) g.path.style.strokeWidth = String(clamp(g.w / 70, 1.6, 3.2));
-      g.inHero = Math.min(g.w * g.show, wide ? g.w * 1.6 : g.w * 0.46);
+      // Portadas: el texto va centrado y queda sitio. En fichas, catálogo o contacto el título empieza
+      // a 20 px del borde: ahí asoman lo mismo que en el resto de la página.
+      const centered = /^(?:home|country_home)$/.test(document.body.dataset.pageType ?? '');
+      g.inHero = wide || centered ? Math.min(g.w * g.show, wide ? g.w * 1.6 : g.w * 0.46) : 20;
       // Sobre el contenido: lo que quepa en el margen de la página más un poco, nunca todo el globo.
-      // En el celular no hay margen (el texto empieza a 20 px del borde): asoma poco más que eso,
-      // para no quedar debajo de las primeras letras de cada renglón.
-      g.inPage = wide ? Math.min(gutter + g.peek, g.w * 0.72) : clamp(g.w * 0.36, 24, 36);
+      // En el celular no hay margen (el texto empieza a 20 px del borde): asoma justo eso.
+      g.inPage = wide ? Math.min(gutter + g.peek, g.w * 0.72) : 20;
       if (snap || !wasActive) {
         [g.x, g.y] = home(g, window.scrollY);
         g.vx = g.vy = 0;

@@ -13,7 +13,8 @@ interface Props {
   curso: string;
   /** Frase propia del artículo; si falta se usa la descripción del curso. */
   texto?: string;
-  variante?: 'normal' | 'compacta';
+  /** `compacta`: columna lateral. `tarjeta`: una fila dentro del texto del artículo. */
+  variante?: 'normal' | 'compacta' | 'tarjeta';
 }
 
 const { curso, texto, variante = 'normal' } = Astro.props;
@@ -31,22 +32,38 @@ const body =
 const pricing = d ? coursePricing(d) : undefined;
 const hasPrice = pricing?.hasPrice ?? false;
 const hasDiscount = pricing?.hasDiscount ?? false;
+/** Precio y garantía en una línea; sin precio verificado, solo lo que siempre es cierto. */
+const facts = hasPrice ? `${usd(d!.priceUSD!)}, pago único · 7 días de garantía` : 'Acceso de por vida · 7 días de garantía';
 const trackParams = JSON.stringify({ course_slug: curso, placement: variante });
 ---
 
 {
   variante === 'compacta' ? (
-    <aside class="not-prose my-8 flex flex-col gap-3 rounded-2xl border border-coral-100 bg-coral-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-[0.95rem] leading-snug text-ciruela-700">
-        <strong class="text-ciruela-900">{title}:</strong> {body}
-      </p>
+    /* Vive en la columna lateral (272 px): apilada siempre, `sm:` mira la ventana y no la columna. */
+    <aside class="not-prose my-8 flex flex-col gap-3 rounded-2xl border border-coral-100 bg-coral-50 p-5">
+      <p class="font-display text-lg leading-snug font-semibold text-ciruela-900">{title}</p>
+      <p class="text-sm leading-snug text-ciruela-700">{body}</p>
+      <p class="text-sm font-bold text-ciruela-900">{facts}</p>
       <a
         href={href}
         data-track="click_blog_cta"
         data-track-params={trackParams}
-        class="shrink-0 rounded-xl bg-coral-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-coral-700"
+        class="rounded-xl bg-coral-600 px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-coral-700"
       >
-        Ver el curso
+        {isCatalog ? 'Ver los cursos' : 'Ver el temario'}
+      </a>
+    </aside>
+  ) : variante === 'tarjeta' ? (
+    <aside class="not-prose tarjeta-curso" aria-label="Curso relacionado con esta guía">
+      <a href={href} data-track="click_blog_cta" data-track-params={trackParams} class="tarjeta-curso__enlace">
+        {d?.cover && (
+          <ResponsiveImage sizes="72px" maxWidth={320} src={d.cover} alt="" width="72" height="72" loading="lazy" decoding="async" class="tarjeta-curso__foto" />
+        )}
+        <span class="tarjeta-curso__texto">
+          <strong>{title}</strong>
+          <span>{d ? `${d.lessonsCount} videos · ${facts}` : 'Cinco cursos en video, a tu ritmo'}</span>
+        </span>
+        <span class="tarjeta-curso__boton">{isCatalog ? 'Ver los cursos' : 'Ver el temario'}</span>
       </a>
     </aside>
   ) : (
@@ -63,9 +80,6 @@ const trackParams = JSON.stringify({ course_slug: curso, placement: variante });
         />
       )}
       <div class="flex flex-1 flex-col gap-3 p-6">
-        <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-coral-600 uppercase">
-          {isCatalog ? 'Aprende con método' : 'Curso online con certificado'}
-        </p>
         <p class="font-display text-xl font-semibold text-ciruela-900">{title}</p>
         <p class="text-sm leading-relaxed text-ciruela-500">{body}</p>
         <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -75,7 +89,7 @@ const trackParams = JSON.stringify({ course_slug: curso, placement: variante });
             data-track-params={trackParams}
             class="rounded-xl bg-coral-600 px-5 py-3 text-sm font-bold text-white shadow-boton transition-colors hover:bg-coral-700"
           >
-            {isCatalog ? 'Ver los cursos' : hasPrice ? `Ver el curso · ${usd(d!.priceUSD!)}` : 'Ver temario y precio'}
+            {isCatalog ? 'Ver los cursos' : hasPrice ? `Ver el ${title.charAt(0).toLocaleLowerCase('es')}${title.slice(1)} · ${usd(d!.priceUSD!)}` : 'Ver temario y precio'}
           </a>
           <span class="text-xs text-ciruela-500">
             {hasDiscount && (
@@ -90,3 +104,60 @@ const trackParams = JSON.stringify({ course_slug: curso, placement: variante });
     </aside>
   )
 }
+
+<style>
+  /* La tarjeta cae dentro de `.articulo`: sus reglas propias evitan el subrayado de los enlaces del texto. */
+  .tarjeta-curso {
+    margin-block: 2.25rem;
+  }
+  .tarjeta-curso .tarjeta-curso__enlace {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem 1rem;
+    border: 1px solid var(--color-coral-100);
+    border-radius: 1rem;
+    background: var(--color-coral-50);
+    padding: 0.875rem;
+    color: var(--color-ciruela-700);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .tarjeta-curso .tarjeta-curso__enlace:hover {
+    border-color: var(--color-coral-300);
+  }
+  .tarjeta-curso :global(.tarjeta-curso__foto) {
+    width: 72px;
+    height: 72px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+  }
+  .tarjeta-curso__texto {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .tarjeta-curso__texto strong {
+    color: var(--color-ciruela-900);
+    font-size: 1rem;
+  }
+  .tarjeta-curso__boton {
+    grid-column: 1 / -1;
+    border-radius: 0.75rem;
+    background: var(--color-coral-600);
+    padding: 0.75rem 1.1rem;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  @media (width >= 40rem) {
+    .tarjeta-curso .tarjeta-curso__enlace {
+      grid-template-columns: 72px minmax(0, 1fr) auto;
+    }
+    .tarjeta-curso__boton {
+      grid-column: auto;
+    }
+  }
+</style>

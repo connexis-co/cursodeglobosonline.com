@@ -41,7 +41,13 @@ export default {...handler,async fetch(request,env,ctx){
     url.pathname = media;
     return finish(await handler.fetch(new Request(url.href, request) as typeof request, env, ctx));
   }
-  return finish(await handler.fetch(request,env,ctx));
+  const response=await handler.fetch(request,env,ctx);
+  // Fallo pasajero: 503 con Retry-After para que los buscadores vuelvan en vez de descartar la página.
+  if(response.status===500&&!privateResponse&&response.headers.get('Content-Type')?.includes('text/html')){
+   const headers=new Headers(response.headers);headers.set('Retry-After','120');headers.set('Cache-Control','no-store');headers.set('Cloudflare-CDN-Cache-Control','no-store');
+   return finish(new Response(response.body,{status:503,headers}));
+  }
+  return finish(response);
 },scheduled(controller,env,ctx){
   emdashScheduled(controller,env,ctx);
   ctx.waitUntil(notifyRecentPublications(env.DB,productionHost,controller.scheduledTime).catch(error=>console.error('[indexnow]',error)));

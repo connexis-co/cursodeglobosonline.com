@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/lib/site';
+import { breadcrumbSchema } from '@/lib/seo';
+
+const herramientas = [
+  {
+    href: '/herramientas/calibrador-de-globos/',
+    nombre: 'Calibrador de globos para imprimir',
+    texto: 'Plantillas de 5 a 14 pulgadas a tamaño real, en A4 o carta. Los círculos grandes salen en varias hojas con letras para unirlas. También pasa pulgadas a centímetros y calcula el contorno.',
+    dato: 'Un globo de 10 pulgadas mide 25,4 cm de diámetro y 79,8 de contorno.',
+  },
+  {
+    href: '/herramientas/calculadora-de-helio/',
+    nombre: 'Calculadora de helio',
+    texto: 'Suma el gas de globos de látex, metálicos y burbuja, y dice cuántos tanques desechables o qué parte de un cilindro vas a gastar. Muestra las horas de vuelo con cada gas.',
+    dato: 'Cien globos de 11 pulgadas gastan 50 pies³, cerca de 1,4 m³.',
+  },
+  {
+    href: '/blog/arco-de-globos/#calculadora-arco',
+    nombre: 'Calculadora de arcos y guirnaldas',
+    texto: 'Escribe el recorrido, o solo el ancho y el alto, y sale la cantidad de globos con repuesto y repartida por colores. Está dentro de la guía del arco, junto a los pasos para armarlo.',
+    dato: 'Un arco de 2,5 m de ancho por 2 de alto recorre 5,17 m y pide 120 globos con repuesto.',
+  },
+];
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Inicio', url: `${SITE.url}/` },
+    { name: 'Herramientas', url: `${SITE.url}/herramientas/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Herramientas para decorar con globos: calcula y mide"
+  description="Imprime un calibrador de globos a tamaño real, calcula el helio de tu fiesta y saca cuántos globos lleva un arco o una guirnalda. Gratis y sin registro."
+  {schemas}
+  pageType="tool"
+>
+  <div class="contenedor pt-6 pb-20 lg:pt-10">
+    <nav aria-label="Migas de pan" class="text-xs text-ciruela-500">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-coral-600">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Herramientas</li>
+      </ol>
+    </nav>
+    <header class="mt-5 max-w-3xl">
+      <h1 class="text-[2rem] leading-[1.1] font-semibold text-ciruela-900 sm:text-5xl">Herramientas para decorar con globos</h1>
+      <p class="mt-4 text-lg leading-relaxed text-ciruela-600">Tres cuentas que se repiten en cada montaje: a qué tamaño inflar, cuánto helio pedir y cuántos globos comprar. Son gratis y funcionan en el celular.</p>
+    </header>
+    <ul class="mt-10 max-w-4xl divide-y divide-crema-300 border-y border-crema-300">
+      {herramientas.map((h) => (
+        <li class="grid gap-x-10 gap-y-3 py-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div>
+            <h2 class="text-2xl font-semibold"><a href={h.href} class="text-coral-700 underline-offset-4 hover:underline">{h.nombre}</a></h2>
+            <p class="mt-3 leading-relaxed text-ciruela-700">{h.texto}</p>
+          </div>
+          <p class="self-start rounded-2xl bg-crema-100 p-4 text-sm leading-relaxed text-ciruela-700"><strong class="text-ciruela-900">Para tener a mano.</strong> {h.dato}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 max-w-3xl leading-relaxed text-ciruela-700">¿Te falta el precio? La fórmula para cotizar está explicada con un ejemplo en <a href="/blog/cuanto-cobrar-por-decoracion-con-globos/" class="font-bold text-coral-700 underline underline-offset-4">cuánto cobrar por una decoración con globos</a>.</p>
+  </div>
+</BaseLayout>

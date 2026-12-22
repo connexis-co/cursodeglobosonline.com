@@ -106,7 +106,7 @@ test('las imágenes internas salen como bloque de imagen de EmDash con su refere
 
 test('las imágenes del cuerpo usan las variantes /cdn-cgi/image del sitio, no el servicio de Astro',()=>{
  const body=readFileSync('src/themes/globos-classic/components/RichBody.astro','utf8');
- assert.match(body,/type:\{image:RichImage\}/);
+ assert.match(body,/type:\{image:RichImage\b/);
  const image=readFileSync('src/themes/globos-classic/components/RichImage.astro','utf8');
  assert.match(image,/import ResponsiveImage from '\.\/ResponsiveImage\.astro'/);
  assert.match(image,/\/_emdash\/api\/media\/file\//);

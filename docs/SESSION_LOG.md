@@ -4,6 +4,31 @@
 
 ---
 
+# Sesión 2026-12-22 — Auditoría general, del blog al curso, precios reales y caja de compra
+
+JP pidió analizar la interfaz y el SEO (también por países), aplicar mejoras sin ir tan rápido como para arriesgar una penalización, fotos ultrarrealistas con la API de Gemini, opciones de ingresos y, después, una caja de pago más vistosa elegida con jueces. Autorizó desplegar.
+
+- **Qué se encontró:** casi ningún clic a Hotmart salía del blog. El precio local estaba por debajo del real (México decía 460 y cobraba 610). La caída desde el 12-dic coincide con el fin de Guadalupe, la estacionalidad y las actualizaciones de Google del 2 al 18-dic; no hay prueba de que la causara un despliegue. Remedir del 5 al 18-ene.
+- **Blog → curso:** tarjeta del curso tras la segunda sección, recuadros con listas, índice más corto y enlaces a herramientas. Nunca pegado a un anuncio.
+- **Precios:** total medido en Hotmart en 8 países × 5 cursos (`MEASURED_TOTALS`), medios de pago comprobados y avisos de impuestos.
+- **Caja de compra:** cuatro opciones (sello, recibo, globo, franja) y tres jueces. Ganó el globo 2 a 1; del tercero se tomó «Precio normal» en vez de «Antes» y la adaptación a 320 px. Ver `docs/DESIGN_SYSTEM.md`.
+- **Herramientas nuevas:** `/herramientas/calibrador-de-globos/` (imprimible) y `/herramientas/calculadora-de-helio/`. Sin anuncios.
+- **CMS (`scripts/cms/release-2026-12-22-*.ts`):** correcciones de datos y seguridad en 30 entradas, 12 títulos nuevos con 13 de control (no volver a tocar esos títulos en 28 días), 14 fotos.
+- **Calendario (`calendario-2026-12-22.ts`):** dos artículos nuevos por semana en vez de ocho; 13 pasan a borrador, sin borrar nada.
+- **Medición:** contenedor GTM v14 con los eventos propios (`begin_checkout`, `view_course`, `use_tool`…). Volver atrás: publicar la v13.
+
+**Incidentes del día, resueltos:**
+
+1. Tras el primer despliegue algunas páginas salieron sin estilos: el HTML en caché pedía CSS que ya no existía. Ahora `npm run deploy:prod` corre antes `scripts/conservar-recursos.mjs`.
+2. Dos scripts del CMS a la vez saturaron la base y durante un rato la portada y las fichas dieron **404**. Causa de fondo, anterior a hoy: no había `src/pages/500.astro` y Astro mandaba el error a `/[country]/` con «500» como país. Ya existe y en producción responde 503 con `Retry-After`. **No lanzar dos scripts del CMS en paralelo contra producción.**
+3. Aun de uno en uno, cada cambio del CMS vacía toda la caché y el sitio tarda 6-10 s en rehacer páginas; alguna fallaba. Ahora, si la base no responde, `src/lib/cms/fallback.ts` sirve la última copia buena (KV, 7 días) con 30 s de caché. Conviene publicar lotes en horas de poco tráfico.
+
+Al compilar: no correr `astro check` y `npm run build` a la vez, chocan en `.astro/`.
+
+**Pilotos a revisar:** título de globoflexia en México (4 semanas); «Empezar en {país}» en México y Argentina contra Chile y España (8 semanas).
+
+---
+
 # Sesión 2026-12-03 (cuarta tanda) — Fase 2: 12 artículos más, 12 refuerzos, afiliados y guías madre
 
 Pedido de la sesión coordinadora (JP dormía): ritmo constante hasta febrero, refuerzo de los 12 artículos fuertes, enlazado por tema, criterios de Discover, afiliados del PR #32 sin duplicar y comprobación de punta a punta.

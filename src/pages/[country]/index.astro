@@ -1,4 +1,5 @@
 ---
+import { countryCheckout, COUNTRY_START, COUNTRY_START_CHECKED } from '@/lib/country-checkout';
 import { sortCourses } from '@/lib/course-order';
 import { getCountries } from '@/lib/emdash-content';
 const COUNTRIES = await getCountries();
@@ -41,6 +42,8 @@ const waAsesoria = buildWhatsAppUrl(
   `Hola 🎈 Escribo desde ${country.name} y no sé qué curso de globos elegir. ¿Me ayudan a escoger?`,
 );
 
+const payment = countryCheckout(country.code);
+const start = COUNTRY_START[country.code];
 const faqs = [
   {
     q: `¿Puedo tomar estos cursos desde ${country.name}?`,
@@ -48,7 +51,7 @@ const faqs = [
   },
   {
     q: `¿Cómo pago desde ${country.name}?`,
-    a: `El pago se procesa en Hotmart con tarjetas y métodos locales disponibles en ${country.name}, y el precio se muestra en ${country.currency} antes de confirmar.`,
+    a: `El pago se procesa en Hotmart con ${payment.methods}. El total se muestra en ${country.currency} antes de confirmar.${payment.taxWarning ? ` ${payment.taxWarning}` : ''}`,
   },
   {
     q: `¿Qué validez tiene el certificado en ${country.name}?`,
@@ -99,7 +102,7 @@ const featuredLabel = featured ? `${featured.data.title}${featuredPct ? ` con ${
       <p
         class="mx-auto inline-flex items-center gap-2 rounded-full border border-crema-50/20 bg-crema-50/10 px-4 py-1.5 text-xs font-bold tracking-wide backdrop-blur-sm"
       >
-        {country.flag} Estudiantes activos en {country.name} · precios en {country.currency}
+        {country.flag} Precios en {country.currency} · pago seguro en Hotmart
       </p>
       <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-semibold text-balance sm:text-5xl">
         Cursos de globos online en {country.name}
@@ -131,7 +134,7 @@ const featuredLabel = featured ? `${featured.data.title}${featuredPct ? ` con ${
     <SectionHeading
       eyebrow={`Cursos disponibles en ${country.name}`}
       title={`Los ${courses.length} cursos de globos disponibles en ${country.name}`}
-      lead={`Todos los cursos incluyen certificado, acceso permanente y checkout en ${country.currency} con métodos de pago de ${country.name}.`}
+      lead={`Todos los cursos incluyen certificado, acceso permanente y pago en ${country.currency} con ${payment.methods}.`}
     />
     <!-- Con 4 cursos: destacada (2 filas) + 3 tarjetas + asesoría = grid lleno en lg (3 col.)
          y en sm (2 col.). Todas las tarjetas llevan h-full para igualar alturas por fila. -->
@@ -150,7 +153,7 @@ const featuredLabel = featured ? `${featured.data.title}${featuredPct ? ` con ${
         <div
           class="flex h-full flex-col rounded-3xl border-2 border-dashed border-coral-200 bg-coral-50 p-6 transition-transform duration-300 ease-suave hover:rotate-0 sm:rotate-[-0.6deg]"
         >
-          <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-coral-700 uppercase">Asesoría gratis</p>
+          <p class="text-sm font-bold text-coral-700">Asesoría gratis</p>
           <h3 class="mt-2 font-display text-xl font-semibold text-ciruela-900">¿No sabes cuál elegir?</h3>
           <p class="mt-2 text-sm leading-relaxed text-ciruela-600">
             Te asesoramos por WhatsApp, con el precio en {country.currency}, según lo que quieras hacer:
@@ -190,6 +193,45 @@ const featuredLabel = featured ? `${featured.data.title}${featuredPct ? ` con ${
       </div>
     </div>
   </section>
+
+  {
+    start && (
+      <section class="contenedor pb-16 lg:pb-20" aria-labelledby="empezar-pais">
+        <div class="grid gap-8 rounded-2xl border border-crema-200 bg-white p-6 sm:p-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h2 id="empezar-pais" class="text-2xl font-semibold text-balance text-ciruela-900 sm:text-3xl">{start.heading}</h2>
+            <p class="mt-3 leading-relaxed text-ciruela-600">{start.intro}</p>
+            <h3 class="mt-6 text-lg font-semibold text-ciruela-900">Material de práctica</h3>
+            <ul class="mt-2 space-y-2 text-ciruela-600">
+              {start.materials.map((m) => (
+                <li>
+                  {m.text}{' '}
+                  <a href={m.url} rel="nofollow noopener" target="_blank" class="text-sm font-bold text-coral-700 underline underline-offset-4">
+                    {m.source}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-3 text-sm text-ciruela-500">{start.tip} Precios consultados el {COUNTRY_START_CHECKED}.</p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-ciruela-900">Fechas para preparar con tiempo</h3>
+            <dl class="mt-3 divide-y divide-crema-200">
+              {start.dates.map(([when, what]) => (
+                <div class="py-3">
+                  <dt class="font-bold text-ciruela-900">{when}</dt>
+                  <dd class="mt-0.5 text-ciruela-600">{what}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href="/blog/cuanto-cobrar-por-decoracion-con-globos/" class="mt-4 inline-block font-bold text-coral-700 underline underline-offset-4">
+              Calcula cuánto cobrar por tu trabajo
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="bg-crema-100 py-16">
     <div class="contenedor">
