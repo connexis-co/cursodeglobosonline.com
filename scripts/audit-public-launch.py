@@ -1,5 +1,5 @@
 """Read-only checks of sitemap URLs, metadata and CMS images after migration."""
-import os,json,pathlib,collections,concurrent.futures,datetime,urllib.parse,xml.etree.ElementTree as ET
+import os,re,json,pathlib,collections,concurrent.futures,datetime,urllib.parse,xml.etree.ElementTree as ET
 import requests
 from bs4 import BeautifulSoup
 PUBLIC='https://cursodeglobosonline.com'
@@ -27,7 +27,7 @@ def crawl(url):
         for schema in schemas:
             try:json.loads(schema.string or schema.text)
             except ValueError:errors+=1
-        return {'url':url,'status':r.status_code,'redirects':len(r.history),'canonical':canon,'title':s.title.get_text(' ',strip=True) if s.title else '', 'h1':len(s.find_all('h1')),'descriptions':len(s.find_all('meta',attrs={'name':'description'})), 'metaNoindex':any('noindex' in m.get('content','') for m in s.find_all('meta',attrs={'name':'robots'})), 'xRobots':r.headers.get('x-robots-tag'),'schemaErrors':errors, 'devReferences':'dev.cursodeglobosonline.com' in r.text,'seconds':round(r.elapsed.total_seconds(),3),'cmsImages':sorted(set(urllib.parse.urljoin(PUBLIC,img['src']) for img in s.find_all('img',src=True) if '/_emdash/api/media/file/' in img['src']))}
+        return {'url':url,'status':r.status_code,'redirects':len(r.history),'canonical':canon,'title':s.title.get_text(' ',strip=True) if s.title else '', 'h1':len(s.find_all('h1')),'descriptions':len(s.find_all('meta',attrs={'name':'description'})), 'metaNoindex':any('noindex' in m.get('content','') for m in s.find_all('meta',attrs={'name':'robots'})), 'xRobots':r.headers.get('x-robots-tag'),'schemaErrors':errors, 'devReferences':bool(re.search(r'\bdev\.cursodeglobosonline\.com\b',r.text)),'seconds':round(r.elapsed.total_seconds(),3),'cmsImages':sorted(set(urllib.parse.urljoin(PUBLIC,img['src']) for img in s.find_all('img',src=True) if '/_emdash/api/media/file/' in img['src']))}
     except Exception as e:return {'url':url,'error':str(type(e).__name__)}
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:pages=list(pool.map(crawl,sorted(urls)))
 images=sorted(set(url for page in pages for url in page.get('cmsImages',[])))

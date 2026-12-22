@@ -67,15 +67,23 @@ export function postLine(p: Post): string {
   return `- [${p.data.title}](${SITE.url}/blog/${p.id}/): ${p.data.description}`;
 }
 
+/** Quita etiquetas hasta que no quede ninguna: borrar una puede juntar los restos de otra. */
+export function stripTags(text: string): string {
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]+>/g, '');
+  } while (text !== previous);
+  return text;
+}
+
 /** Texto plano del MDX sin componentes JSX ni imports, apto para llms-full.txt. */
 export function mdxToPlain(body: string): string {
-  return body
+  const plain = body
     .replace(/^import .*$/gm, '')
     .replace(/<CourseCta[^>]*\/>/g, '')
     .replace(/<Callout[^>]*titulo="([^"]*)"[^>]*>/g, '\n> **$1:** ')
     .replace(/<Callout[^>]*>/g, '\n> ')
-    .replace(/<\/Callout>/g, '\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+    .replace(/<\/Callout>/g, '\n');
+  return stripTags(plain).replace(/\n{3,}/g, '\n\n').trim();
 }

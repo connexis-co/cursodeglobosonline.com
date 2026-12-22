@@ -54,7 +54,7 @@ collection('testimonials','Testimonios documentados',[field('name','Autor','stri
 collection('pages','Páginas',[field('title','Título','string',required),field('path','Ruta pública','string',required),field('description','Descripción SEO','text'),field('eyebrow','Etiqueta'),field('heading','Encabezado'),field('highlight','Texto destacado'),field('lead','Introducción','text'),field('updatedLabel','Etiqueta de actualización'),field('ctaLabel','Texto de botón'),field('ctaUrl','Enlace de botón'),field('catalogTitle','Título del catálogo'),field('catalogLead','Introducción al catálogo','text'),repeat('method','Método',[field('icon','Icono'),field('title','Título'),field('text','Descripción','text')]),faqs(),body,template]);
 collection('videos','Videoteca',[field('title','Título','string',required),field('description','Descripción','text'),field('video','Video','file'),field('poster','Portada','image'),field('transcript','Transcripción','text'),field('course','Curso relacionado'),field('duration','Duración ISO 8601'),body],'/videos/{slug}/');
 collection('graphics','Gráficos y recursos',[field('title','Título','string',required),field('description','Descripción','text'),field('image','Imagen','image'),field('alt','Texto alternativo'),field('credit','Crédito'),field('license','Licencia'),body],'/recursos/{slug}/');
-collection('promotions','Promociones',[field('title','Campaña','string',required),field('headline','Mensaje del banner','string',required),field('startsAt','Inicio (con zona horaria)','datetime',required),field('endsAt','Fin (exclusivo)','datetime',required),field('priority','Prioridad','integer'),field('urlKey','Activar solo con ?promo='),texts('countries','Países (códigos)'),texts('courses','Cursos incluidos (slugs)'),texts('excludedCourses','Cursos excluidos'),field('coupon','Cupón Hotmart'),field('discountPct','Descuento verificado %','integer'),field('checkoutUrl','Checkout verificado','url'),field('buttonLabel','Texto del botón'),field('theme','Estilo','select',{validation:{options:['brand','dark','festive']}})]);
+collection('promotions','Promociones',[field('title','Campaña','string',required),field('label','Nombre visible (ej. Black Friday)','string'),field('headline','Mensaje del banner','string',required),field('startsAt','Inicio (con zona horaria)','datetime',required),field('endsAt','Fin (exclusivo)','datetime',required),field('priority','Prioridad','integer'),field('urlKey','Activar solo con ?promo='),texts('countries','Países (códigos)'),texts('courses','Cursos incluidos (slugs)'),texts('excludedCourses','Cursos excluidos'),field('coupon','Cupón Hotmart'),field('discountPct','Descuento verificado %','integer'),field('checkoutUrl','Checkout verificado','url'),field('buttonLabel','Texto del botón'),field('theme','Estilo','select',{validation:{options:['brand','dark','festive']}})]);
 const content:NonNullable<SeedFile['content']>={};
 function add(c:string,slug:string,data:Data,path?:string,status:'published'|'draft'='published'){
  const raw=path?sources[path]:JSON.stringify(data);
@@ -87,7 +87,8 @@ for(const [c,path,name] of [['categories','src/lib/categories.ts','CATEGORIES'],
 for(const [slug,a] of Object.entries(exported('src/lib/authors.ts','AUTHORS') as Record<string,Data>))add('authors',slug,{...a,sameAs:(a.sameAs as string[]??[]).map(text=>({text}))},'src/lib/authors.ts');
 for(const data of JSON.parse(sources['src/content/testimonials.json']!) as Data[])add('testimonials',String(data.id),data,'src/content/testimonials.json');
 // Migrate static editorial pages to structured rich text, preserving the source for audit.
-function textOf(html:string){return html.replace(/\{SITE\.name\}/g,'Curso de Globos Online').replace(/\{SITE\.url\}/g,'https://cursodeglobosonline.com').replace(/\{SITE\.email\}/g,'contacto@cursodeglobosonline.com').replace(/\{SITE\.stats\.students\}/g,'+100').replace(/\{SITE\.stats\.ventures\}/g,'+80').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();}
+function stripTags(html:string){let previous:string;do{previous=html;html=html.replace(/<[^>]*>/g,'');}while(html!==previous);return html;}
+function textOf(html:string){return stripTags(html.replace(/\{SITE\.name\}/g,'Curso de Globos Online').replace(/\{SITE\.url\}/g,'https://cursodeglobosonline.com').replace(/\{SITE\.email\}/g,'contacto@cursodeglobosonline.com').replace(/\{SITE\.stats\.students\}/g,'+100').replace(/\{SITE\.stats\.ventures\}/g,'+80')).replace(/\s+/g,' ').trim();}
 for(const [slug,path] of [['nosotros','src/pages/nosotros/index.astro'],['privacidad','src/pages/legal/privacidad/index.astro'],['terminos','src/pages/legal/terminos/index.astro']] as const){
  const raw=sources[path]!;const fragment=slug==='nosotros'?raw.split('class="mt-8 space-y-5')[1]!.split('</div>')[0]!:raw.split('class="mt-8 space-y-6')[1]!.split('</div>')[0]!;
  const paragraphs=[...fragment.matchAll(/<(h2|p)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m=>(m[1]==='h2'?'## ':'')+textOf(m[2]!)).join('\n\n');
@@ -111,6 +112,17 @@ for(const [collection,entries] of Object.entries(content))for(const entry of ent
 await mkdir('docs/migration',{recursive:true});await writeFile('docs/migration/media-sources.json',JSON.stringify(mediaReferences,null,2)+'\n');
 for(const [index,c] of collections.entries()){c.group=['courses','promotions','testimonials'].includes(c.slug)?'Cursos y ventas':['countries','cities'].includes(c.slug)?'Mercados':'Contenido editorial';c.sortOrder=index;c.admin={quickCreate:!['countries','cities','categories','clusters','authors'].includes(c.slug)};if(['blog','courses'].includes(c.slug))c.dateField='original_published_at';}
 upgradeEditorialSeed(seed);
+// Textos corregidos después de la migración (certificado, años): el archivo heredado no se toca.
+const corrections=JSON.parse(await readFile('scripts/migration-source/correcciones.json','utf8')) as {antes:string;ahora:string}[];
+const pending=new Set(corrections.map(c=>c.antes));
+function correct(value:unknown):unknown{
+ if(typeof value==='string'){const found=corrections.find(c=>c.antes===value);if(!found)return value;pending.delete(value);return found.ahora;}
+ if(Array.isArray(value))return value.map(correct);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,correct(v)]));
+ return value;
+}
+for(const entries of Object.values(content))for(const e of entries)e.data=correct(e.data) as Data;
+if(pending.size)throw Error(`Correcciones sin aplicar: ${[...pending].join(' | ')}`);
 const result=validateSeed(seed);if(!result.valid)throw Error(result.errors.join('\n'));
 await writeFile('emdash.seed.json',JSON.stringify(seed,null,2)+'\n');
 await mkdir('docs/migration',{recursive:true});await writeFile('docs/migration/inventory.json',JSON.stringify({sourceCommit:'f846950',counts:Object.fromEntries(Object.entries(content).map(([k,v])=>[k,v.length])),media:mediaManifest},null,2)+'\n');
