@@ -1,0 +1,36 @@
+---
+/**
+ * Fallo pasajero del servidor o de la base. No consulta el CMS a propósito: es lo que suele fallar.
+ *
+ * Tiene que existir: sin ella Astro busca «/500», que encaja en `/[country]/`, y la portada y las
+ * fichas respondían 404 durante un fallo de D1 (22-12-2026). Un 404 le pide a Google que retire la
+ * página; el Worker de producción convierte este 500 en 503 con Retry-After, que le pide volver.
+ */
+export const prerender = false;
+Astro.response.status = 500;
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Volvemos en un momento — Curso de Globos Online</title>
+    <style is:inline>
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 2rem; box-sizing: border-box; background: #fbfaf6; color: #1b1630; font: 1.0625rem/1.6 system-ui, sans-serif; }
+      main { max-width: 32rem; }
+      h1 { margin: 0; font-size: 1.875rem; line-height: 1.2; }
+      p { margin: 0.75rem 0 1.5rem; }
+      a { display: inline-block; padding: 0.875rem 1.5rem; border-radius: 0.75rem; background: #c4234a; color: #fff; font-weight: 700; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>La página no cargó bien</h1>
+      <p>Es un fallo nuestro y suele durar unos segundos. Vuelve a intentarlo.</p>
+      <a href="">Reintentar</a>
+    </main>
+  </body>
+</html>

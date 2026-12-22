@@ -36,7 +36,7 @@ const textOf = (v: unknown): string => {
   if (Array.isArray(v)) return v.map(textOf).join(' ');
   if (v && typeof v === 'object') {
     const r = v as Record<string, unknown>;
-    return typeof r.text === 'string' ? r.text : textOf(r.children ?? []);
+    return typeof r.text === 'string' ? r.text : textOf(r.children ?? r.blocks ?? []);
   }
   return '';
 };
@@ -125,5 +125,60 @@ export function splitBlocks<T>(blocks: T[], cuts: number[]): T[][] {
     start = c;
   }
   out.push(blocks.slice(start));
+  return out;
+}
+
+/**
+ * Dónde va la tarjeta del curso dentro del artículo: cerca del final de la segunda sección, que es
+ * donde el lector ya obtuvo su respuesta. Nunca junto a un anuncio: Google pide separar los botones
+ * de los anuncios, y a dos párrafos de distancia quedan más de 100 px también en el celular.
+ */
+export function planCourseCard(blocks: PtBlock[], adCuts: number[], minDistance = 2): number | null {
+  const h2 = blocks.flatMap((b, i) => (isH2(b) ? [i] : []));
+  if (h2.length < 3) return null; // texto corto: basta con la caja del final
+  const target = h2[2]!;
+  const away = (i: number) =>
+    adCuts.every((cut) => {
+      const [from, to] = cut < i ? [cut, i] : [i, cut];
+      return cut !== i && blocks.slice(from, to).reduce((n, b) => n + weight(b), 0) >= minDistance;
+    });
+  const options = blocks
+    .map((_, i) => i)
+    .filter((i) => i > h2[1]! && i <= (h2[4] ?? blocks.length - 1) && canSplitBefore(blocks, i) && away(i));
+  if (!options.length) return null;
+  return options.sort((a, b) => Math.abs(a - target) - Math.abs(b - target) || a - b)[0]!;
+}
+
+/**
+ * Los recuadros («En resumen») llegaron del Markdown como citas con sus viñetas escritas: «- Un
+ * arco…». Cada racha de citas que trae viñetas pasa a ser un bloque `recuadro`, que se pinta como
+ * una caja con lista de verdad. Las citas sin viñetas quedan como estaban.
+ */
+export function boxQuotes(blocks: PtBlock[]): PtBlock[] {
+  const isQuote = (b: PtBlock | undefined) => isBlock(b) && b?.style === 'blockquote';
+  const lead = (b: PtBlock) => (Array.isArray(b.children) ? String((b.children[0] as { text?: unknown })?.text ?? '') : '');
+  const DASH = /^\s*[-–]\s+/;
+  const out: PtBlock[] = [];
+  for (let i = 0; i < blocks.length; ) {
+    let end = i;
+    while (isQuote(blocks[end])) end++;
+    const run = blocks.slice(i, end);
+    if (!run.some((b) => DASH.test(lead(b)))) {
+      out.push(...(run.length ? run : [blocks[i]!]));
+      i = Math.max(end, i + 1);
+      continue;
+    }
+    const inner = run
+      .filter((b) => textOf(b.children).trim())
+      .map((b) => {
+        if (!DASH.test(lead(b))) return { ...b, style: 'normal' };
+        const children = (b.children as Record<string, unknown>[]).map((c, k) =>
+          k === 0 ? { ...c, text: String(c.text).replace(DASH, '') } : c,
+        );
+        return { ...b, style: 'normal', listItem: 'bullet', level: 1, children };
+      });
+    out.push({ _type: 'recuadro', _key: String(run[0]!._key ?? `recuadro-${i}`), blocks: inner }); // sin `children`: con ellos el motor lo pinta como texto suelto
+    i = end;
+  }
   return out;
 }

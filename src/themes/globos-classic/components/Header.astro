@@ -1,10 +1,9 @@
 ---
+import { usd } from '@/lib/pricing';
 import { sortCourses } from '@/lib/course-order';
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
 import {navigation} from "@/lib/cms/navigation";
 import MenuLinks from "./MenuLinks.astro";
-import { getCategories } from '@/lib/emdash-content';
-const CATEGORIES = await getCategories();
 import { getCountrySummaries as getCountries } from '@/lib/emdash-content';
 const COUNTRIES = await getCountries();
 import { getCollection } from '@/lib/emdash-content';
@@ -29,7 +28,6 @@ const current = country ?? COUNTRIES.find((c) => c.code === DEFAULT_COUNTRY)!;
 const waUrl = buildWhatsAppUrl(current.whatsapp, 'Hola 🎈 Quiero información sobre los cursos de decoración con globos.');
 
 const courses = sortCourses(await getCollection('courses'));
-const activeCategories = CATEGORIES.filter((cat) => courses.some((c) => c.data.category === cat.slug));
 ---
 
 <header
@@ -69,24 +67,9 @@ const activeCategories = CATEGORIES.filter((cat) => courses.some((c) => c.data.c
               <!-- Columna izquierda: categorías + asesoría -->
               <aside class="flex flex-col justify-between border-r border-crema-200 bg-crema-50 p-5">
                 <div>
-                  <p class="mb-3 text-[0.65rem] font-extrabold tracking-[0.18em] text-ciruela-500 uppercase">
-                    Categorías
-                  </p>
-                  <ul class="space-y-1">
-                    {
-                      activeCategories.map((cat) => (
-                        <li>
-                          <a
-                            href={`${base}/cursos/${cat.slug}/`}
-                            class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-ciruela-700 transition-colors hover:bg-coral-50 hover:text-coral-600"
-                          >
-                            <Icon name={cat.icon} size={18} class="text-coral-600" />
-                            {cat.name}
-                          </a>
-                        </li>
-                      ))
-                    }
-                  </ul>
+                  <p class="font-display text-lg leading-snug font-semibold text-ciruela-900">Compara los {courses.length} cursos</p>
+                  <p class="mt-1.5 text-sm text-ciruela-600">Qué enseña cada uno, cuántos videos trae y cuánto cuesta.</p>
+                  <a href={`${base}/cursos/`} class="mt-3 inline-block text-sm font-bold text-coral-700 underline underline-offset-4">Ver precios y comparativa</a>
                 </div>
                 <a
                   href={waUrl}
@@ -105,7 +88,7 @@ const activeCategories = CATEGORIES.filter((cat) => courses.some((c) => c.data.c
 
               <!-- Columna derecha: los cursos -->
               <div class="p-5">
-                <p class="mb-3 text-[0.65rem] font-extrabold tracking-[0.18em] text-ciruela-400 uppercase">
+                <p class="mb-3 text-sm font-bold text-ciruela-700">
                   Nuestros cursos
                 </p>
                 <div class="grid grid-cols-2 gap-2">
@@ -137,7 +120,7 @@ const activeCategories = CATEGORIES.filter((cat) => courses.some((c) => c.data.c
                             )}
                           </span>
                           <span class="block text-xs text-ciruela-400">
-                            {c.data.lessonsCount} videos · Certificado
+                            {c.data.lessonsCount} videos{c.data.priceUSD !== undefined ? ` · ${usd(c.data.priceUSD)}` : ''}
                           </span>
                         </span>
                       </a>
@@ -312,7 +295,7 @@ const activeCategories = CATEGORIES.filter((cat) => courses.some((c) => c.data.c
                     </span>
                   )}
                 </span>
-                <span class="block text-xs text-ciruela-400">{c.data.lessonsCount} videos · Certificado</span>
+                <span class="block text-xs text-ciruela-400">{c.data.lessonsCount} videos{c.data.priceUSD !== undefined ? ` · ${usd(c.data.priceUSD)}` : ''}</span>
               </span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="shrink-0 text-ciruela-300" aria-hidden="true">
                 <path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

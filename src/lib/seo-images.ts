@@ -50,6 +50,21 @@ const pairs: [string, string][] = [
   ["/_emdash/api/media/file/7480907WVMWNYXDZBQ6HB9CMAM.jpg", "/fotos/decoracion-navidena-con-globos.jpg"],
   ["/_emdash/api/media/file/7RS6CBNT5DET2MRCJ0YD7S6VTK.jpg", "/fotos/cuanto-cobrar-por-decoracion-con-globos.jpg"],
   ["/_emdash/api/media/file/7Z79T3DKH8XASXAVER7SV4M986.jpg", "/fotos/tipos-y-tamanos-de-globos.jpg"],
+  // 22-12-2026: fotos nuevas. Las anteriores conservan su nombre para no romper lo que Google ya indexó.
+  ["/_emdash/api/media/file/01MAFARHD041JTFNK67M15KQXX.jpg", "/fotos/tamanos-de-globos-de-latex-de-5-a-18-pulgadas.jpg"],
+  ["/_emdash/api/media/file/01MAFARKV98TDWZ7YFPGD5ZTP1.jpg", "/fotos/inflar-globo-de-latex-con-bomba-manual.jpg"],
+  ["/_emdash/api/media/file/01MAFARPFNFR430BSXM56SQ555.jpg", "/fotos/inflar-globo-burbuja-con-inflador-electrico.jpg"],
+  ["/_emdash/api/media/file/01MAFARS9GRNCRAHVH2AKNAQ2Z.jpg", "/fotos/curso-de-decoracion-con-globos-arco-organico.jpg"],
+  ["/_emdash/api/media/file/01MAFARVGQWA463PF7R8CFJJVF.jpg", "/fotos/curso-de-flores-con-globos-largos.jpg"],
+  ["/_emdash/api/media/file/01MAFARXJDYKBGXVKAV9NPBB4N.jpg", "/fotos/calibrar-globo-con-plantilla-de-carton.jpg"],
+  ["/_emdash/api/media/file/01MAFAS04XXR5H1PNSS7HTTFZ6.jpg", "/fotos/racimo-de-cuatro-globos-para-arco.jpg"],
+  ["/_emdash/api/media/file/01MAFAS25G1F56129PK4V5C89G.jpg", "/fotos/encajar-racimos-de-globos-en-arco-de-pvc.jpg"],
+  ["/_emdash/api/media/file/01MAFAS46V3VX64D0YF13M5ZNZ.jpg", "/fotos/nudo-de-dos-dedos-globo-de-latex.jpg"],
+  ["/_emdash/api/media/file/01MAFAS6J8PRER5Z22F3ZCX9MF.jpg", "/fotos/amarrar-cuello-de-globo-burbuja-con-cinta.jpg"],
+  ["/_emdash/api/media/file/01MAFAS8QXAADVYZTR1QNFQEEQ.jpg", "/fotos/cola-sin-inflar-globo-largo-260.jpg"],
+  ["/_emdash/api/media/file/01MAFASAVNHETJ118BZ18DXTZ0.jpg", "/fotos/torsion-de-bloqueo-globo-largo.jpg"],
+  ["/_emdash/api/media/file/01MAFASD3PAWJN5RE71BZDYYFG.jpg", "/fotos/globos-con-helio-atados-a-pesa.jpg"],
+  ["/_emdash/api/media/file/01MAFASFE5MBGN5XGPMEK89KWV.jpg", "/fotos/figuras-con-globos-largos-espada-perrito-flor.jpg"],
 ];
 const names = new Map(pairs);
 const media = new Map(pairs.map(([file, alias]) => [alias, file]));

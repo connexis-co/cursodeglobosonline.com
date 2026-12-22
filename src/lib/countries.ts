@@ -12,7 +12,7 @@ export interface Country {
   hreflang: string;
   currency: string;
   currencySymbol: string;
-  /** Tasa estática aproximada USD→moneda local. Fase 2: tasa dinámica desde el backend. */
+  /** Total que cobra Hotmart en moneda local por cada USD del precio (ver `localPrice`). */
   usdRate: number;
   /** Redondeo "bonito" del precio local (ej. 1000 → $139.000 COP). */
   priceRound: number;
@@ -30,8 +30,8 @@ export const COUNTRIES: Country[] = [
     hreflang: 'es-CO',
     currency: 'COP',
     currencySymbol: '$',
-    usdRate: 3380,
-    priceRound: 1000,
+    usdRate: 3633.66,
+    priceRound: 1,
     whatsapp: '573114574788',
     phoneDisplay: '+57 311 457 4788',
     cities: [
@@ -50,8 +50,8 @@ export const COUNTRIES: Country[] = [
     hreflang: 'es-MX',
     currency: 'MXN',
     currencySymbol: '$',
-    usdRate: 18.3,
-    priceRound: 10,
+    usdRate: 24.408,
+    priceRound: 1,
     whatsapp: '573114574788',
     phoneDisplay: '+57 311 457 4788',
     cities: [
@@ -69,7 +69,7 @@ export const COUNTRIES: Country[] = [
     hreflang: 'es-PE',
     currency: 'PEN',
     currencySymbol: 'S/',
-    usdRate: 3.6,
+    usdRate: 3.676,
     priceRound: 1,
     whatsapp: '573114574788',
     phoneDisplay: '+57 311 457 4788',
@@ -104,8 +104,8 @@ export const COUNTRIES: Country[] = [
     hreflang: 'es-CL',
     currency: 'CLP',
     currencySymbol: '$',
-    usdRate: 1020,
-    priceRound: 1000,
+    usdRate: 1260.7,
+    priceRound: 1,
     whatsapp: '573114574788',
     phoneDisplay: '+57 311 457 4788',
     cities: [
@@ -121,8 +121,8 @@ export const COUNTRIES: Country[] = [
     hreflang: 'es-AR',
     currency: 'ARS',
     currencySymbol: '$',
-    usdRate: 1615,
-    priceRound: 1000,
+    usdRate: 1926.99,
+    priceRound: 1,
     whatsapp: '573114574788',
     phoneDisplay: '+57 311 457 4788',
     cities: [
@@ -139,7 +139,7 @@ export const COUNTRIES: Country[] = [
     hreflang: 'es-ES',
     currency: 'EUR',
     currencySymbol: '€',
-    usdRate: 0.93,
+    usdRate: 1.206,
     priceRound: 1,
     whatsapp: '573114574788',
     phoneDisplay: '+57 311 457 4788',
@@ -195,17 +195,52 @@ export function getCity(country: Country, citySlug: string): City {
 
 /**
  * Convierte un precio base USD a moneda local con redondeo comercial.
- * `usdRate` = tasa de mercado × ~1,065 (tipo de cambio + spread que aplica el checkout
- * de Hotmart; medido el 2026-09-22 en CO: US$25 → 84.479 COP). Es APROXIMADO: el valor
- * exacto lo confirma Hotmart según el país y el medio de pago. Revisar cada trimestre.
+ * `usdRate` = lo que cobra el checkout de Hotmart por cada dólar, con el impuesto que ya incluye
+ * (IVA en México, Chile y España). Medido en los cinco cursos y ocho países el 22-12-2026: dentro
+ * de cada país la tasa es la misma para todos. La vigente está en el CMS (países); esta es el
+ * respaldo. `node scripts/medir-precios-hotmart.mjs` la vuelve a medir y avisa si se desvía un 3 %.
  */
 export function localPrice(priceUSD: number, country: Country): number {
+  if (country.currency === 'USD') return priceUSD;
+  const measured = MEASURED_TOTALS[country.code];
+  // Lo medido manda mientras la tasa del CMS no se haya movido más de un 1,5 % desde entonces.
+  const rate = measured && measured[25]! / 25;
+  if (rate && Math.abs(country.usdRate / rate - 1) <= 0.015) return measured[priceUSD] ?? Math.round(priceUSD * rate * 100) / 100;
   const raw = priceUSD * country.usdRate;
   return Math.round(raw / country.priceRound) * country.priceRound;
 }
 
+/**
+ * Total que enseñó la página de pago de Hotmart por cada precio en dólares, con el cupón aplicado,
+ * el 22-12-2026. Hotmart redondea a su manera: con la tasa sola faltan o sobran unos pesos.
+ */
+const MEASURED_TOTALS: Record<string, Record<number, number>> = {
+  co: { 25: 90839, 30: 109011, 40: 145353 },
+  mx: { 25: 610.16, 30: 731.96, 40: 976.72 },
+  pe: { 25: 92, 30: 110, 40: 147 },
+  cl: { 25: 31517, 30: 37821, 40: 50429 },
+  ar: { 25: 48173.5, 30: 57810, 40: 77083.5 },
+  es: { 25: 30.25, 30: 36.3, 40: 47.8 },
+};
+
+export interface LocalMoney {
+  /** «$90.839», «S/92», «30,25 €», «US$25». */
+  amount: string;
+  /** «COP». Vacío cuando el símbolo ya lo dice (euros y dólares). */
+  currency: string;
+}
+
+/** Importe con el formato de cada país; los céntimos solo salen donde la gente paga con ellos. */
+export function formatLocal(value: number, country: Country): LocalMoney {
+  const cents = value < 10_000 && !Number.isInteger(value);
+  const digits = { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 };
+  const number = new Intl.NumberFormat(country.currency === 'USD' ? 'es-CO' : country.hreflang, digits).format(value);
+  if (country.currency === 'USD') return { amount: `US$${number}`, currency: '' };
+  if (country.currency === 'EUR') return { amount: `${number}\u00a0€`, currency: '' };
+  return { amount: `${country.currencySymbol}${number}`, currency: country.currency };
+}
+
 export function formatPrice(priceUSD: number, country: Country): string {
-  const value = localPrice(priceUSD, country);
-  const formatted = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(value);
-  return `${country.currencySymbol}${formatted} ${country.currency}`;
+  const { amount, currency } = formatLocal(localPrice(priceUSD, country), country);
+  return currency ? `${amount} ${currency}` : amount;
 }

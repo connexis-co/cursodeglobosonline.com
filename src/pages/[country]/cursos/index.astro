@@ -1,4 +1,5 @@
 ---
+import { countryCheckout } from '@/lib/country-checkout';
 import { sortCourses } from '@/lib/course-order';
 import { getCountrySummaries as getCountries } from '@/lib/emdash-content';
 const COUNTRIES = await getCountries();
@@ -30,13 +31,14 @@ const lastCheck = courses.map((c) => c.data.priceCheckedAt).filter(Boolean).sort
 const priceDate = lastCheck
   ? new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(lastCheck)
   : undefined;
+const payment = countryCheckout(country.code);
 let title = `Precios de los Cursos de Globos en ${country.name}: Comparativa`;
 if (title.length > 60) title = `Precios de los Cursos de Globos en ${country.name}`;
 ---
 
 <BaseLayout
   title={title}
-  description={`Compara los ${courses.length} cursos de globos en ${country.name}: qué enseña cada uno, cuántos videos trae, nivel y precio en USD y en ${country.currency}. Todos con certificado.`}
+  description={`Compara los ${courses.length} cursos de globos en ${country.name}: qué enseña cada uno, cuántos videos trae, nivel y precio en ${country.currency === 'USD' ? 'dólares' : `USD y en ${country.currency}`}. Todos con certificado.`}
   {country}
   pathAfterCountry="/cursos/"
   alternates={await countryAlternates('/cursos/')}
@@ -108,9 +110,18 @@ if (title.length > 60) title = `Precios de los Cursos de Globos en ${country.nam
       </table>
     </div>
     <p class="mt-3 text-xs text-ciruela-500">
-      Precios en dólares verificados en el checkout de Hotmart{priceDate ? ` el ${priceDate}` : ''}. El valor en {country.currency} es
-      aproximado; Hotmart muestra el exacto antes de pagar. Pago único, con 7 días de garantía.
+      Precios en dólares verificados en el checkout de Hotmart{priceDate ? ` el ${priceDate}` : ''}. El valor en {country.currency}
+      es lo que cobra Hotmart{payment.taxIncluded ? `, con ${payment.taxIncluded}` : ''}, redondeado; el cambio del día puede moverlo un poco. Se paga una sola vez
+      con {payment.methods}. {payment.taxWarning}
     </p>
+
+    <h2 class="mt-14 text-2xl font-semibold text-ciruela-900 sm:text-3xl">¿Qué curso de globos elegir?</h2>
+    <ul class="mt-5 max-w-3xl space-y-3 leading-relaxed text-ciruela-600 [&_a]:font-bold [&_a]:text-coral-700 [&_a]:underline [&_a]:underline-offset-4">
+      <li><strong class="text-ciruela-900">Si empiezas de cero y quieres decorar eventos:</strong> el <a href={`/${country.code}/curso-de-decoracion-con-globos/`}>curso de decoración con globos</a> enseña arcos, guirnaldas y a calcular materiales y precios.</li>
+      <li><strong class="text-ciruela-900">Si quieres animar fiestas infantiles:</strong> <a href={`/${country.code}/curso-de-globoflexia/`}>curso de globoflexia</a>, que son las figuras con globos largos.</li>
+      <li><strong class="text-ciruela-900">Si vendes regalos y detalles:</strong> <a href={`/${country.code}/curso-de-bouquets-de-globos/`}>curso de bouquets de globos</a>, con el bono de desayuno sorpresa.</li>
+      <li><strong class="text-ciruela-900">Si ya decoras y quieres cobrar más por montaje:</strong> <a href={`/${country.code}/curso-de-flores-con-globos/`}>curso de flores con globos</a> o <a href={`/${country.code}/curso-de-globos-burbuja/`}>curso de globos burbuja</a>.</li>
+    </ul>
 
     <h2 class="mt-14 text-2xl font-semibold text-ciruela-900 sm:text-3xl">Temario y detalles de cada curso</h2>
     <div id="catalogo" class="mt-8 grid gap-6 sm:grid-cols-2">
@@ -126,14 +137,6 @@ if (title.length > 60) title = `Precios de los Cursos de Globos en ${country.nam
       <Icon name="globo" class="text-coral-600" />
       No encontramos cursos con ese nombre. Escríbenos por WhatsApp y te ayudamos a elegir.
     </p>
-
-    <h2 class="mt-14 text-2xl font-semibold text-ciruela-900 sm:text-3xl">¿Qué curso de globos elegir?</h2>
-    <ul class="mt-5 max-w-3xl space-y-3 text-sm leading-relaxed text-ciruela-600">
-      <li><strong class="text-ciruela-900">Si empiezas de cero y quieres decorar eventos:</strong> el curso de decoración con globos enseña arcos, guirnaldas y a calcular materiales y precios.</li>
-      <li><strong class="text-ciruela-900">Si quieres animar fiestas infantiles:</strong> globoflexia, que son las figuras con globos largos.</li>
-      <li><strong class="text-ciruela-900">Si vendes regalos y detalles:</strong> bouquets de globos, con el bono de desayuno sorpresa.</li>
-      <li><strong class="text-ciruela-900">Si ya decoras y quieres cobrar más por montaje:</strong> flores con globos o globos burbuja.</li>
-    </ul>
   </div>
 
   <script>

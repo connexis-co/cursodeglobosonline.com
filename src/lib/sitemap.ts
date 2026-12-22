@@ -41,6 +41,7 @@ export async function pagesUrls(): Promise<UrlEntry[]> {
     }
   }
   urls.push(u('/sitemap/', 0.3, 'monthly'));
+  for (const path of ['', 'calibrador-de-globos/', 'calculadora-de-helio/']) urls.push(u(`/herramientas/${path}`, 0.8, 'monthly'));
   for(const [collection,prefix] of [['videos','videos'],['graphics','recursos']] as const){
     const entries=await listDocuments(collection);
     if(entries.length)urls.push(u(`/${prefix}/`,0.6));

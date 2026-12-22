@@ -80,6 +80,13 @@ cuadrados iguales.
 **Móvil del curso:** el orden es título → imagen → cuadro de precio. La barra fija de compra
 (`StickyCta`) cubre el CTA mientras el cuadro de precio no está en pantalla.
 
+**Caja de compra (`PriceBlock.astro`, 22-12-2026):** precio normal tachado, total en la moneda del
+país, ahorro y botón. El descuento va en un globo del sitio que sobresale de la esquina; es adorno,
+el texto lo repite. Se dice «Precio normal» y no «Antes» porque el 50 % es fijo. El total local sale
+de `MEASURED_TOTALS` (`src/lib/countries.ts`) y lleva la fecha en que se vio en Hotmart: al volver a
+medir con `scripts/medir-precios-hotmart.mjs`, actualizar esa tabla y `price_checked_at` de los
+cursos. En la ficha, WhatsApp va dentro de la caja y de la barra; flotando tapaba el botón.
+
 ## 4. Movimiento
 
 | Token / clase | Valor | Uso |

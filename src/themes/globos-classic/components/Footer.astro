@@ -1,4 +1,5 @@
 ---
+import { GENERAL_COURSE } from '@/lib/course-order';
 import {navigation} from "@/lib/cms/navigation";
 import MenuLinks from "./MenuLinks.astro";
 import { getCategories } from '@/lib/emdash-content';
@@ -25,7 +26,8 @@ const base = `/${country?.code ?? DEFAULT_COUNTRY}`;
 const courses = await getCollection('courses');
 const topicLinks = CATEGORIES.map((cat) =>
   courses.some((c) => c.data.category === cat.slug)
-    ? { href: `${base}/cursos/${cat.slug}/`, label: cat.name, icon: cat.icon }
+    ? // La categoría es `noindex`: el enlace de todo el sitio va a la ficha del curso general.
+      { href: `${base}/${GENERAL_COURSE}/`, label: 'Curso de decoración con globos', icon: cat.icon }
     : {
         href: cat.slug === 'eventos' ? '/blog/#ideas-por-ocasion' : '/blog/#negocio',
         label: cat.name,
@@ -65,7 +67,7 @@ const socialIcons: Record<string, string> = {
         {SITE.tagline} Cursos 100% online con certificado, para aprender a tu ritmo y montar tu negocio de
         decoración.
       </p>
-      <p class="mt-5 text-xs font-bold tracking-[0.18em] text-crema-100/50 uppercase">Ecosistema Sably</p>
+      <p class="mt-5 text-sm font-bold text-crema-100/70">Ecosistema Sably</p>
       <a
         href={SITE.parent.url}
         rel="noopener"
@@ -95,8 +97,8 @@ const socialIcons: Record<string, string> = {
       </div>
     </div>
 
-    <nav aria-label="Categorías">
-      <p class="mb-4 text-xs font-bold tracking-[0.18em] text-crema-100/50 uppercase">Categorías</p>
+    <nav aria-label="Cursos y guías">
+      <p class="mb-4 text-sm font-bold text-crema-100/70">Cursos y guías</p>
       <ul class="space-y-1 text-sm">
         {
           topicLinks.map((link) => (
@@ -117,11 +119,13 @@ const socialIcons: Record<string, string> = {
             <Icon name="flecha" size={15} class="transition-transform duration-300 ease-fiesta group-hover/todos:translate-x-1" />
           </a>
         </li>
+        <li><a href="/herramientas/calibrador-de-globos/" class={linkCls}>Calibrador para imprimir</a></li>
+        <li><a href="/herramientas/calculadora-de-helio/" class={linkCls}>Calculadora de helio</a></li>
       </ul>
     </nav>
 
     <nav aria-label="Países">
-      <p class="mb-4 text-xs font-bold tracking-[0.18em] text-crema-100/50 uppercase">Países</p>
+      <p class="mb-4 text-sm font-bold text-crema-100/70">Países</p>
       <ul class="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
         {
           COUNTRIES.map((c) => (
@@ -136,7 +140,7 @@ const socialIcons: Record<string, string> = {
     </nav>
 
     <nav aria-label="Institucional">
-      <p class="mb-4 text-xs font-bold tracking-[0.18em] text-crema-100/50 uppercase">Institucional</p>
+      <p class="mb-4 text-sm font-bold text-crema-100/70">Institucional</p>
       <div class="space-y-1 text-sm"><MenuLinks items={footerMenu} linkClass={linkCls} mobile /></div>
     </nav>
   </div>

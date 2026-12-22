@@ -26,10 +26,13 @@ import type { IconName } from '@/lib/icons';
 import { countryAlternates, faqSchema } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import { GENERAL_COURSE } from '@/lib/course-order';
-import { coursePricing } from '@/lib/pricing';
+import { coursePricing, usd } from '@/lib/pricing';
 
 const courses = sortCourses(courseEntries);
 const featured = courses.find((c) => c.data.featured) ?? courses[0];
+// «Desde»: el precio publicado más bajo del catálogo.
+const prices = courses.map((c) => c.data.priceUSD).filter((v): v is number => v !== undefined);
+const fromPrice = prices.length ? Math.min(...prices) : undefined;
 const others = courses.filter((c) => c.id !== featured?.id);
 // Curso general: destino del texto ancla «curso de decoración con globos» desde la portada.
 const general = courses.find((c) => c.id === GENERAL_COURSE);
@@ -94,7 +97,7 @@ const faqs=(copy.faqs??[]) as {q:string;a:string}[];
         </a>
       </div>
       <p class="mt-7 text-sm text-crema-100/70">
-        {courses.length} cursos · {SITE.stats.students} estudiantes certificados · garantía de 7 días
+        {fromPrice !== undefined && <>Desde {usd(fromPrice)}, pago único · </>}Acceso de por vida · 7 días de garantía
       </p>
     </div>
   </section>

@@ -309,6 +309,35 @@
     font-size: 1.2rem;
     color: var(--color-ciruela-800);
   }
+  .articulo .recuadro {
+    margin-block: 1.8em;
+    border: 1px solid var(--color-crema-200);
+    border-radius: 1.25rem;
+    background: var(--color-crema-100);
+    padding: 1.25rem 1.35rem;
+  }
+  .articulo .recuadro > :first-child {
+    margin-top: 0;
+  }
+  .articulo .recuadro > :last-child {
+    margin-bottom: 0;
+  }
+  /* Tablas anchas: la sombra del borde aparece solo mientras quede tabla por ver a ese lado. */
+  .articulo .emdash-table-wrapper {
+    overflow-x: auto;
+    background:
+      linear-gradient(to right, var(--color-crema-50) 30%, transparent) 0 0 / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--color-crema-50) 30%, transparent) 100% 0 / 2.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(40 20 45 / 0.22), transparent) 0 0 / 0.9rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(40 20 45 / 0.22), transparent) 100% 0 / 0.9rem 100% no-repeat scroll;
+  }
+  .articulo .emdash-table-wrapper:focus-visible {
+    outline: 3px solid var(--color-coral-400);
+    outline-offset: 2px;
+  }
+  .articulo .emdash-table-wrapper table {
+    display: table;
+  }
   .articulo table {
     display: block;
     width: 100%;

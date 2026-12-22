@@ -5,6 +5,8 @@ import { getEntry } from '@/lib/emdash-content';
 import ArchCalculator from '@/themes/globos-classic/components/blog/ArchCalculator.astro';
 import Practice from '@/themes/globos-classic/components/blog/Practice.astro';
 import { practiceFor } from '@/lib/practica';
+import { GENERAL_COURSE } from '@/lib/course-order';
+import { toolForPost } from '@/lib/herramientas/relacion';
 import { publicPhoto } from '@/lib/seo-images';
 import RichBody from '@/themes/globos-classic/components/RichBody.astro';
 import { richHeadings } from '@/lib/rich-text';
@@ -43,6 +45,9 @@ const heroSizes = '(min-width: 1200px) 1120px, calc(100vw - 48px)';
 const [all, postRating, cluster, author] = await Promise.all([
   getPublishedPostCards(), getBlogRating(post.contentRef.id), getBlogCluster(d.cluster), getAuthor(d.author),
 ]);
+// «Catálogo» no tiene foto ni precio: dentro del texto y al lado se ofrece el curso general.
+const offer = d.moneyPage === 'catalogo' ? GENERAL_COURSE : d.moneyPage;
+const tool = toolForPost(post.id);
 const practice = practiceFor(post.id, new Set(all.map(p => p.id)));
 const headings = richHeadings(post.richBody);
 const url = `${SITE.url}/blog/${post.id}/`;
@@ -124,7 +129,7 @@ const trackParams = JSON.stringify({
     </nav>
 
     <header class="mt-5 max-w-3xl">
-      <p class="text-xs font-extrabold tracking-[0.2em] text-coral-600 uppercase">
+      <p class="text-sm font-bold text-coral-700">
         {d.isPillar ? `Guía completa · ${cluster.name}` : cluster.name}
       </p>
       <h1 class="mt-3 text-[2.1rem] leading-[1.08] font-semibold text-ciruela-900 sm:text-5xl">{d.title}</h1>
@@ -170,8 +175,14 @@ const trackParams = JSON.stringify({
         </div>
 
         {post.id === 'arco-de-globos' && <ArchCalculator />}
+        {tool && (
+          <p class="mb-8 rounded-2xl border border-crema-200 bg-white px-5 py-4 text-ciruela-700">
+            <strong class="text-ciruela-900">{tool.lead}</strong>{' '}
+            <a href={tool.href} class="font-bold text-coral-700 underline underline-offset-4">{tool.label}</a>
+          </p>
+        )}
         <div class="articulo">
-          <RichBody value={post.richBody} ads />
+          <RichBody value={post.richBody} ads course={offer} />
         </div>
 
         {practice && <Practice {practice} />}
@@ -233,7 +244,7 @@ const trackParams = JSON.stringify({
       <aside class="hidden lg:block" aria-label="Navegación del artículo">
         <div class="sticky top-28 space-y-8">
           <Toc {headings} />
-          <CourseCta curso={d.moneyPage} variante="compacta" texto={d.moneyAnchor} />
+          <CourseCta curso={offer} variante="compacta" texto={d.moneyAnchor} />
         </div>
       </aside>
     </div>

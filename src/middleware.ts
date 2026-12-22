@@ -1,7 +1,7 @@
 import {defineMiddleware} from 'astro:middleware';
 import {publicCacheEligible,publicCachePolicy,publicMutationRequiresPurge,mediaMutationRequiresPurge,
  publicMediaRequest,PUBLIC_CONTENT_TAGS,MEDIA_TAG,MEDIA_POLICY,STUCK_SCHEDULE_MS} from './lib/public-cache';
-import {nextScheduledPublication} from './lib/cms/snapshot';
+import {nextScheduledPublication,servedLastGood} from './lib/cms/snapshot';
 import {readAll,rowData} from './lib/emdash-content';
 import {withRequestUrl} from './lib/promotions';
 
@@ -25,7 +25,9 @@ export const onRequest=defineMiddleware((context,next)=>withRequestUrl(context.u
    &&SHAREABLE_TYPE.test(response.headers.get('Content-Type')??'')
    &&!response.headers.has('Set-Cookie')&&!context.locals.user){
   const [promotions,next]=await Promise.all([readAll('promotions'),nextScheduledPublication(STUCK_SCHEDULE_MS)]);
-  const policy=publicCachePolicy(promotions.map(rowData),response.status,Date.now(),next);
+  // Con la base caída se sirve la última copia buena: 30 s de caché alivian la base sin fijar algo viejo.
+  const normal=publicCachePolicy(promotions.map(rowData),response.status,Date.now(),next);
+  const policy=servedLastGood()?{maxAge:Math.min(30,normal.maxAge),swr:0}:normal;
   if(policy.maxAge>0){
    context.cache.set({...policy,tags:PUBLIC_CONTENT_TAGS});response.headers.set('Cache-Control','no-cache');
    // Astro's route cache does not decorate the error page it renders for unmatched URLs.

@@ -5,21 +5,27 @@ import {plainText} from '@/lib/emdash-content';
 import RichHeading from './RichHeading.astro';
 import RichImage from './RichImage.astro';
 import AdSlot from './ads/AdSlot.astro';
+import CourseCta from './blog/CourseCta.astro';
+import Recuadro from './blog/Recuadro.astro';
 import {adUnit,IN_ARTICLE_RULES} from '@/lib/ads/config';
-import {planInArticle,splitBlocks,type PtBlock} from '@/lib/ads/placement';
+import {boxQuotes,planCourseCard,planInArticle,splitBlocks,type PtBlock} from '@/lib/ads/placement';
 interface Props {value:PortableTextProps['value'];
  /** Artículos del blog: intercala articulo-arriba y articulo-medio (src/lib/ads). */
- ads?:boolean}
+ ads?:boolean;
+ /** Curso que se ofrece dentro del texto, tras la segunda sección. */
+ course?:string}
 const slugger=new GithubSlugger();
-const values=Array.isArray(Astro.props.value)?Astro.props.value:[Astro.props.value];
+const values=boxQuotes((Array.isArray(Astro.props.value)?Astro.props.value:[Astro.props.value]) as PtBlock[]);
 const value=values.map(b=>b._type==='block'&&/^h[1-6]$/.test(String(b.style))?{...b,anchor:slugger.slug(plainText(b.children))}:b);
-const components={block:{h1:RichHeading,h2:RichHeading,h3:RichHeading,h4:RichHeading,h5:RichHeading,h6:RichHeading},type:{image:RichImage}};
+const components={block:{h1:RichHeading,h2:RichHeading,h3:RichHeading,h4:RichHeading,h5:RichHeading,h6:RichHeading},type:{image:RichImage,recuadro:Recuadro}};
 // Los anclajes de los títulos se calculan sobre el cuerpo entero antes de cortarlo en tramos.
 const plan=Astro.props.ads?planInArticle(value as PtBlock[],IN_ARTICLE_RULES):null;
 const top=plan&&adUnit('articulo-arriba')?plan.top:null;
 const mids=plan&&adUnit('articulo-medio')?plan.mids:[];
 const cuts=[...(top===null?[]:[top]),...mids];
-const segments=splitBlocks(value,cuts);
-const spaceAt=(k:number)=>k===1&&top!==null?'articulo-arriba' as const:'articulo-medio' as const;
+const card=Astro.props.course?planCourseCard(value as PtBlock[],cuts):null;
+const starts=[...cuts,...(card===null?[]:[card])].sort((a,b)=>a-b);
+const segments=splitBlocks(value,starts);
+const spaceAt=(k:number)=>starts[k-1]===top?'articulo-arriba' as const:'articulo-medio' as const;
 ---
-{segments.map((segment,k)=><>{k>0&&<AdSlot space={spaceAt(k)} />}<PortableText value={segment as PortableTextProps['value']} {components} tablePlaceholder="Tabla de referencia" /></>)}
+{segments.map((segment,k)=><>{k>0&&(starts[k-1]===card?<CourseCta curso={Astro.props.course!} variante="tarjeta" />:<AdSlot space={spaceAt(k)} />)}<PortableText value={segment as PortableTextProps['value']} {components} tablePlaceholder="Tabla de referencia" /></>)}

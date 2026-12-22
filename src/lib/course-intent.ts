@@ -27,6 +27,11 @@ const markets: Record<string, Copy> = {
     description: 'Aprende a hacer arreglos con globos para regalo en México. Arma tu primer bouquet, calcula el presupuesto y prueba una versión con desayuno sorpresa.',
     question: { q: '¿Cómo cotizo dos versiones del mismo arreglo con globos?', a: 'Prepara una cotización base con los globos, el soporte y tu tiempo de armado. Para la versión con desayuno sorpresa, añade por separado la comida, el empaque y la entrega. Así tu cliente podrá comparar las dos opciones.' },
   },
+  // Prueba desde el 22-12-2026: esta ficha pasó del puesto 10 al 32 tras los títulos con «50% OFF».
+  // Solo aquí se vuelve al enfoque anterior; se compara a las cuatro semanas con las demás fichas.
+  'mx/curso-de-globoflexia': {
+    title: 'Curso de Globoflexia Online en México con Certificado',
+  },
   'mx/curso-de-globos-burbuja': {
     description: 'Curso de globos burbuja en México. Aprende a preparar una burbuja con confeti, colocar el contrapeso y crear efectos de mármol y degradado en 18 videos.',
   },

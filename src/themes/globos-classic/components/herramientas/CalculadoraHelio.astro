@@ -1,0 +1,251 @@
+---
+import AvisoLatex from './AvisoLatex.astro';
+import { EJEMPLO, ENVASES, FUENTES, GLOBOS, MAX_CANTIDAD, RESERVAS, calcularHelio, fraseEnvases } from '@/lib/herramientas/helio';
+import { num } from '@/lib/herramientas/numero';
+
+const jumbo = ENVASES.find((e) => e.id === 'jumbo')!;
+const ejemplo = calcularHelio(EJEMPLO, 10, jumbo)!;
+const frase = fraseEnvases(ejemplo, jumbo);
+const grupos = [
+  { grande: false, globos: GLOBOS.filter((g) => !g.grande) },
+  { grande: true, globos: GLOBOS.filter((g) => g.grande) },
+];
+---
+
+<form class="panel" id="helio" novalidate autocomplete="off">
+  <h2>¿Qué globos vas a inflar con helio?</h2>
+  <p class="ayuda mt-2" id="ayuda-cantidad">Escribe cuántos de cada tamaño, hasta {num(MAX_CANTIDAD, 0)}. Deja en blanco los que no uses.</p>
+  <div class="dos mt-5">
+    <div>
+      {grupos.map(({ grande, globos }) => {
+        const filas = globos.map((g) => (
+          <div class="fila">
+            <label for={`n-${g.id}`}><strong>{g.nombre}</strong><span class="ayuda">{g.medida}</span></label>
+            <input id={`n-${g.id}`} name={g.id} data-globo type="number" min="0" max={MAX_CANTIDAD} step="1" inputmode="numeric" value={EJEMPLO[g.id] ?? ''} placeholder="0" aria-describedby="ayuda-cantidad" />
+          </div>
+        ));
+        return grande ? <details class="mt-2"><summary>Globos grandes: 16, 18, 24 y 36 pulgadas</summary>{filas}</details> : filas;
+      })}
+      <p class="error" id="error-cantidad" hidden>Usa números enteros de 0 a {num(MAX_CANTIDAD, 0)}.</p>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="campo" for="envase">Tanque o cilindro</label>
+          <select class="mt-1.5" id="envase" name="envase">
+            <optgroup label="Tanque desechable">
+              {ENVASES.filter((e) => e.tipo === 'desechable').map((e) => <option value={e.id} selected={e.id === 'jumbo'}>{e.nombre}</option>)}
+            </optgroup>
+            <optgroup label="Cilindro recargable">
+              {ENVASES.filter((e) => e.tipo === 'cilindro').map((e) => <option value={e.id}>{e.nombre}</option>)}
+              <option value="otro">Otro cilindro</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label class="campo" for="reserva-helio">Reserva de gas</label>
+          <select class="mt-1.5" id="reserva-helio" name="reserva">
+            {RESERVAS.map((r) => <option value={r} selected={r === 10}>{r} %</option>)}
+          </select>
+        </div>
+        <div data-otro hidden>
+          <label class="campo" for="capacidad">Capacidad del cilindro, en m³</label>
+          <input class="mt-1.5" id="capacidad" name="capacidad" type="text" inputmode="decimal" value="4" />
+          <p class="error" id="error-capacidad" hidden>Escribe una capacidad de 0,05 a 20 m³.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="resultado">
+      <p class="cifra" data-titulo>{frase.titulo}</p>
+      <p class="mt-1" data-detalle>{frase.detalle}</p>
+      <dl class="gas">
+        <div><dt>Globos</dt><dd data-globos>{ejemplo.globos}</dd></div>
+        <div><dt>Helio con reserva</dt><dd><span data-pies>{num(ejemplo.pies3)}</span> pies³</dd></div>
+        <div><dt>En metros cúbicos</dt><dd><span data-m3>{num(ejemplo.m3, 2)}</span> m³</dd></div>
+      </dl>
+      <h3>Cuánto flotan</h3>
+      <table>
+        <caption class="sr-only">Tiempo de flotación de los globos de tu pedido según el gas</caption>
+        <thead><tr><th scope="col">Globo</th><th scope="col">Cilindro</th><th scope="col">Desechable</th></tr></thead>
+        <tbody data-vuelo>
+          {GLOBOS.filter((g) => EJEMPLO[g.id]).map((g) => <tr><th scope="row">{g.nombre}</th><td>{g.cilindro}</td><td>{g.desechable}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="ayuda mt-3">El desechable trae helio mezclado con aire, por eso dura menos. Son tiempos de fabricante, bajo techo. El calor y la altura sobre el nivel del mar los cambian.</p>
+      <noscript><p class="error">La cuenta de arriba es un ejemplo. Sin JavaScript, usa las tablas de más abajo.</p></noscript>
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-anuncio></p>
+  <p class="aviso mt-6">
+    <strong>No inhales helio</strong>, ni del globo ni del tanque. Desplaza el oxígeno y puedes perder el conocimiento sin
+    aviso; hay muertes por esto. Infla en un sitio ventilado, con el cilindro de pie y sujeto.{' '}
+    <a class="underline underline-offset-2" href={FUENTES.eiga.url} rel="noopener">{FUENTES.eiga.nombre}</a>.
+  </p>
+  <div class="mt-4"><AvisoLatex /></div>
+</form>
+
+<style>
+  .fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--color-crema-200);
+    padding-block: 0.55rem;
+  }
+  .fila label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6rem;
+  }
+  .fila strong {
+    color: var(--color-ciruela-900);
+  }
+  summary {
+    min-height: 2.75rem;
+    cursor: pointer;
+    padding-block: 0.6rem;
+    color: var(--color-coral-700);
+    font-weight: 700;
+  }
+  .gas {
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-crema-300);
+  }
+  .gas > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--color-crema-300);
+    padding-block: 0.5rem;
+  }
+  .gas dd {
+    color: var(--color-ciruela-900);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    margin-top: 1.4rem;
+    color: var(--color-ciruela-900);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  table {
+    margin-top: 0.4rem;
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  /* Las filas se rehacen en el navegador: sin alcance para que hereden el estilo. */
+  table :global(:is(th, td)) {
+    border-bottom: 1px solid var(--color-crema-300);
+    padding: 0.45rem 0.5rem 0.45rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  table :global(th) {
+    color: var(--color-ciruela-900);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  import { ENVASES, GLOBOS, MAX_CANTIDAD, calcularHelio, fraseEnvases, otroCilindro } from '@/lib/herramientas/helio';
+  import { leerNumero, num } from '@/lib/herramientas/numero';
+  import { anunciador, avisoDeCalculo } from '@/lib/herramientas/evento';
+
+  const form = document.getElementById('helio') as HTMLFormElement | null;
+  if (form) {
+    const q = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const poner = (s: string, texto: string) => {
+      q(s).textContent = texto;
+    };
+    const cantidades = [...form.querySelectorAll<HTMLInputElement>('[data-globo]')];
+    const [envase, reserva] = form.querySelectorAll('select');
+    const capacidad = q<HTMLInputElement>('[name=capacidad]');
+    const errorCantidad = q('#error-cantidad');
+    const errorCapacidad = q('#error-capacidad');
+    const calculado = avisoDeCalculo('helio');
+    const anunciar = anunciador(q('[data-anuncio]'));
+
+    const cantidadMala = (i: HTMLInputElement) =>
+      i.validity.badInput || (i.value !== '' && !(Number.isInteger(i.valueAsNumber) && i.valueAsNumber >= 0 && i.valueAsNumber <= MAX_CANTIDAD));
+    const elegido = () => (envase.value === 'otro' ? otroCilindro(leerNumero(capacidad.value)) : ENVASES.find((e) => e.id === envase.value)!);
+
+    const marcar = (i: HTMLInputElement, mal: boolean, error: HTMLElement, ayuda = '') => {
+      i.setAttribute('aria-invalid', String(mal));
+      const ids = [ayuda, mal ? error.id : ''].filter(Boolean).join(' ');
+      if (ids) i.setAttribute('aria-describedby', ids);
+      else i.removeAttribute('aria-describedby');
+    };
+    /** Los errores aparecen al salir del campo y se borran en cuanto el valor es válido. */
+    const revisar = (mostrar: boolean) => {
+      for (const i of cantidades) {
+        const mal = cantidadMala(i);
+        if (!mal || mostrar) marcar(i, mal, errorCantidad, 'ayuda-cantidad');
+      }
+      errorCantidad.hidden = !cantidades.some((i) => i.getAttribute('aria-invalid') === 'true');
+      const sinCapacidad = envase.value === 'otro' && !elegido();
+      if (!sinCapacidad || mostrar) {
+        marcar(capacidad, sinCapacidad, errorCapacidad);
+        errorCapacidad.hidden = !sinCapacidad;
+      }
+    };
+
+    const actualizar = () => {
+      q('[data-otro]').hidden = envase.value !== 'otro';
+      const e = elegido();
+      const malas = cantidades.some(cantidadMala);
+      const pedido = Object.fromEntries(cantidades.filter((i) => i.value !== '').map((i) => [i.name, i.valueAsNumber]));
+      const r = e && !malas ? calcularHelio(pedido, Number(reserva.value), e) : null;
+      if (!r || !e) {
+        poner('[data-titulo]', malas || !e ? 'Revisa los números' : 'Escribe cuántos globos');
+        poner('[data-detalle]', malas || !e ? 'Hay una casilla con un valor que no podemos usar.' : 'Con un tamaño basta para hacer la cuenta.');
+        poner('[data-globos]', '0');
+        poner('[data-pies]', '0');
+        poner('[data-m3]', '0');
+        q('[data-vuelo]').replaceChildren();
+        return;
+      }
+      const frase = fraseEnvases(r, e);
+      poner('[data-titulo]', frase.titulo);
+      poner('[data-detalle]', frase.detalle);
+      poner('[data-globos]', num(r.globos, 0));
+      poner('[data-pies]', num(r.pies3));
+      poner('[data-m3]', num(r.m3, 2));
+      q('[data-vuelo]').replaceChildren(
+        ...GLOBOS.filter((g) => pedido[g.id]).map((g) => {
+          const fila = document.createElement('tr');
+          const nombre = document.createElement('th');
+          nombre.scope = 'row';
+          nombre.textContent = g.nombre;
+          fila.appendChild(nombre);
+          for (const texto of [g.cilindro, g.desechable]) fila.insertCell().textContent = texto;
+          return fila;
+        }),
+      );
+      return `${frase.titulo}. ${frase.detalle} ${num(r.pies3)} pies cúbicos, ${num(r.m3, 2)} metros cúbicos.`;
+    };
+
+    form.addEventListener('input', () => {
+      const texto = actualizar();
+      revisar(false);
+      if (!texto) return;
+      anunciar(texto);
+      calculado();
+    });
+    form.addEventListener('change', () => {
+      revisar(true);
+      const error = [errorCantidad, errorCapacidad].find((e) => !e.hidden);
+      if (error) anunciar(error.textContent ?? '');
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      revisar(true);
+      form.querySelector<HTMLElement>('[aria-invalid=true]')?.focus();
+    });
+    // El navegador puede restaurar lo escrito al volver atrás.
+    actualizar();
+  }
+</script>

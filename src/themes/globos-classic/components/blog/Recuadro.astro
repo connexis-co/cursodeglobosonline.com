@@ -1,0 +1,10 @@
+---
+/** Recuadro «En resumen»: título, texto y viñetas de verdad. Lo arma `boxQuotes` (lib/ads/placement). */
+import { PortableText, type PortableTextProps } from 'emdash/ui';
+interface Props {
+  node: { blocks: PortableTextProps['value'] };
+}
+const { node } = Astro.props;
+---
+
+<aside class="recuadro"><PortableText value={node.blocks} /></aside>

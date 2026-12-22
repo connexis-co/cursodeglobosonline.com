@@ -29,7 +29,7 @@ const items = headings.filter((h) => h.depth === 2);
       </details>
     ) : (
       <nav aria-label="Contenido del artículo" class="toc">
-        <p class="mb-3 text-[0.7rem] font-extrabold tracking-[0.18em] text-ciruela-400 uppercase">En esta guía</p>
+        <p class="mb-3 text-sm font-bold text-ciruela-600">En esta guía</p>
         <ol class="space-y-2 border-l-2 border-crema-200 text-sm">
           {items.map((h) => (
             <li>

@@ -55,3 +55,25 @@ test('páginas de venta, contacto y legales no cargan anuncios',()=>{
   'src/themes/globos-classic/components/AdsLanding.astro','src/themes/globos-classic/components/CityLanding.astro'];
  for(const f of noAds){const s=readFileSync(f,'utf8');assert.doesNotMatch(s,/AdSlot|\bads\b\s*(?:=|\n)/,f);}
 });
+
+test('tarjeta del curso: tras la segunda sección y a dos párrafos o más de cualquier anuncio',async()=>{
+ const {planCourseCard}=await import('../src/lib/ads/placement.ts');
+ const blocks:PtBlock[]=[p(),p()];
+ for(let s=0;s<6;s++)blocks.push(h(),p(),p(),p(),p());
+ const plan=planInArticle(blocks,IN_ARTICLE_RULES),cuts=[...(plan.top===null?[]:[plan.top]),...plan.mids];
+ const card=planCourseCard(blocks,cuts);
+ assert.ok(card!==null);assert.ok(canSplitBefore(blocks,card));assert.ok(!cuts.includes(card));
+ for(const cut of cuts){const from=Math.min(cut,card),to=Math.max(cut,card);assert.ok(blocks.slice(from,to).filter(x=>x.style==='normal').length>=2,'lejos del anuncio');}
+ assert.ok(card>blocks.map((b,i)=>b.style==='h2'?i:-1).filter(i=>i>=0)[1]!,'después del segundo H2');
+ assert.equal(planCourseCard([p(),h(),p(),h(),p()],[]),null); // texto corto
+ assert.equal(planCourseCard(blocks,blocks.map((_,i)=>i)),null); // sin hueco limpio, sin tarjeta
+});
+
+test('recuadros: las viñetas escritas pasan a lista y las citas normales no cambian',async()=>{
+ const {boxQuotes}=await import('../src/lib/ads/placement.ts');
+ const q=(text:string):PtBlock=>({_type:'block',_key:text.slice(0,3),style:'blockquote',children:[{_type:'span',text}]});
+ const out=boxQuotes([p(),q('En resumen'),q(''),q('- Uno'),q('- Dos'),p(),q('Una cita')]);
+ assert.deepEqual(out.map(b=>b._type+(b.style??'')),['blocknormal','recuadro','blocknormal','blockblockquote']);
+ const inner=out[1]!.blocks as PtBlock[];
+ assert.deepEqual(inner.map(b=>[b.listItem??'',(b.children as {text:string}[])[0]!.text]),[['','En resumen'],['bullet','Uno'],['bullet','Dos']]);
+});
