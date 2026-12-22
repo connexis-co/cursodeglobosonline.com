@@ -1,3 +1,4 @@
+import { publicPhoto } from './seo-images';
 const PUBLIC_ORIGIN = 'https://cursodeglobosonline.com';
 export const IMAGE_WIDTHS = [96, 160, 320, 480, 640, 960, 1280, 1600] as const;
 
@@ -23,5 +24,6 @@ export function responsiveImage(src: string, {siteUrl, sizes, maxWidth = 1600}: 
   const widths = IMAGE_WIDTHS.filter(width => width <= limit);
   const url = (width: number) => `/cdn-cgi/image/width=${width},quality=80,format=auto,fit=scale-down,onerror=redirect${source.pathname}`;
   const fallback = widths.find(width => width >= 960) ?? widths.at(-1)!;
-  return {src: url(fallback), srcset: widths.map(width => `${url(width)} ${width}w`).join(', '), sizes};
+  const alias = publicPhoto(source.pathname);
+  return {src: alias === source.pathname ? url(fallback) : alias, srcset: widths.map(width => `${url(width)} ${width}w`).join(', '), sizes};
 }

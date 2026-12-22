@@ -1,3 +1,4 @@
+import {originalPhoto} from './lib/seo-images';
 import handler,{createScheduledHandler,PluginBridge} from '@emdash-cms/cloudflare/worker';
 import {productionGate,productionHost,isPrivateCmsRequest,type ProductionAccessEnv} from './lib/production-access';
 import {protectResponse} from './lib/staging-access';
@@ -35,6 +36,11 @@ export default {...handler,async fetch(request,env,ctx){
   const redirect=resolvePublicRedirect(request,rules);if(redirect)return finish(redirect);
   if(url.pathname==='/robots.txt')return finish(new Response(`User-agent: *\nAllow: /\nAllow: /_emdash/api/media/file/\nDisallow: /_emdash/\nDisallow: /api/\nDisallow: /landing/\nSitemap: https://${productionHost}/sitemap-index.xml\n`,{headers:{'Content-Type':'text/plain; charset=utf-8'}}));
   if(!handler.fetch)return finish(new Response('Application unavailable',{status:503}));
+  const media = originalPhoto(url.pathname);
+  if (media && (request.method === 'GET' || request.method === 'HEAD')) {
+    url.pathname = media;
+    return finish(await handler.fetch(new Request(url.href, request) as typeof request, env, ctx));
+  }
   return finish(await handler.fetch(request,env,ctx));
 },scheduled(controller,env,ctx){
   emdashScheduled(controller,env,ctx);

@@ -51,7 +51,10 @@ export function relatedPosts(post: Post, all: Post[], limit = 3): Post[] {
 
 /** Artículos que empujan a un curso (para el bloque "Guías gratis" de la money page). */
 export async function postsForCourse(courseSlug: string, limit = 3): Promise<Post[]> {
-  const all = await getPublishedPostCards();
+  return selectCoursePosts(await getPublishedPostCards(), courseSlug, limit);
+}
+
+export function selectCoursePosts(all: Post[], courseSlug: string, limit: number) {
   const direct = all.filter((p) => p.data.moneyPage === courseSlug);
   return [...direct.filter((p) => p.data.isPillar), ...direct.filter((p) => !p.data.isPillar)].slice(0, limit);
 }
