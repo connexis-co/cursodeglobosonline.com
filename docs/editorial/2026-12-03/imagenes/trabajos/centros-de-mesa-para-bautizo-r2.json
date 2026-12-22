@@ -1,0 +1,19 @@
+[
+ {
+  "out": "cand/centros-de-mesa-para-bautizo/1_ed.png",
+  "refs": [
+   "cand/centros-de-mesa-para-bautizo/1_a.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only replace the white bottle-like object at the bottom center (between the scissors and the seashell) with a plain white hand balloon pump of the same size lying in the same place: a smooth white cylinder with a short black-tipped tapered nozzle at the left end and a T-shaped plunger handle sticking out of the right end, no markings. Keep everything else identical: same balloons, cardboard, mirror, jar, tea light, ribbon, glue dots, scissors, shell, wood table, light and framing. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain."
+ },
+ {
+  "out": "cand/centros-de-mesa-para-bautizo/2_c.png",
+  "aspecto": "4:3",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 28mm lens at f/4 from about 4 meters away, camera at standing eye level, warm indoor light of a bright events room with soft daylight from windows, neutral-warm white balance, subtle sensor grain. One round table with a plain white tablecloth in the lower part of the frame, set with white plates and water glasses, empty light wooden chairs around it. In its center stands a tall clear glass cylinder vase about 25 cm high, half filled with white sand; resting on the mouth of the vase is a neat cluster of exactly four small 5-inch white matte latex balloons. From inside the vase, three thin white satin ribbons pass up between those four balloons and run perfectly straight and taut upward, slightly fanned out, each to its own pearl blush-pink 11-inch latex balloon filled with helium, egg-shaped, floating at three clearly different heights about 1.2, 1.5 and 1.8 meters above the table, well above the heads of seated guests. Exactly three pink balloons, each with one ribbon. A small plain wooden cross about 10 cm tall stands at the foot of the vase. Softly blurred background: light walls, windows and other tables without balloons. No people. Composition: 4:3, the whole table, the vase, the full length of all three ribbons and all three balloons completely inside the frame, with clear space of wall and ceiling above the highest balloon; nothing touches the top edge. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look."
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "out": "cand/decoracion-de-cumpleanos/hero_a.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, natural daylight from a window on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. Living room of a tidy middle-class home in Latin America: smooth cream-colored wall, light wood floor. On the wall, a finished organic balloon garland about 2 meters long hangs in a gentle diagonal, rising from left to right: matte latex balloons filled with air in teal (petrol blue) and white, 11-inch balloons at three slightly different sizes, a few large 16-inch balloons, small 5-inch balloons filling the gaps, and a few chrome gold balloons whose reflections show only the window light and the cream wall. The garland is attached to the wall, nothing floats; knots face the wall; no strip or line visible. Below it, a rectangular table with a plain white tablecloth holding a simple round cake with smooth white frosting on a white cake stand and a stack of white plates. No candles, no number balloons, no people. Composition: wide 16:9, the whole garland and the whole table inside the frame, with wall above and floor below. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-cumpleanos/hero_b.png",
+  "prompt": "Real documentary photograph taken handheld with a full-frame camera and a 35mm lens at f/5.6, chest height, natural daylight from a window on the left, neutral white balance, subtle sensor grain, slightly imperfect casual framing. Living room of a tidy middle-class home in Latin America: smooth cream-colored wall, light wood floor. On the wall, a finished organic balloon garland about 2 meters long hangs in a gentle diagonal, rising from left to right: matte latex balloons filled with air in teal (petrol blue) and white, 11-inch balloons at three slightly different sizes, a few large 16-inch balloons, small 5-inch balloons filling the gaps, and a few chrome gold balloons whose reflections show only the window light and the cream wall. The garland is attached to the wall, nothing floats; knots face the wall; no strip or line visible. Below it, a rectangular table with a plain white tablecloth holding a simple round cake with smooth white frosting on a white cake stand and a stack of white plates. No candles, no number balloons, no people. Composition: wide 16:9, the whole garland and the whole table inside the frame, with wall above and floor below. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-cumpleanos/1_a.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft natural window light from the left, neutral white balance, subtle sensor grain. A worktable covered with a plain white cloth, with materials for a 2-meter balloon garland in separate neat groups: a pile of deflated 11-inch latex balloons in teal and white; a smaller pile of deflated 5-inch balloons in teal and white; six deflated large 16-inch white balloons; a roll of clear perforated plastic balloon decorating strip; a small spool of clear nylon fishing line; two plain white adhesive wall hooks; a small clear sheet of glue dots; a plain grey double-action hand balloon pump with no markings; a plain brown cardboard balloon sizer with three round holes of different sizes cut in it and nothing written on it. Any bags are clear and unlabeled. No hands, no people. Composition: 3:2, every object fully inside the frame with a margin of white cloth around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-cumpleanos/1_b.png",
+  "prompt": "Real photograph shot from directly above (flat lay) with a full-frame camera and a 35mm lens at f/8, soft natural window light from the left, neutral white balance, subtle sensor grain. A worktable covered with a plain white cloth, with materials for a 2-meter balloon garland in separate neat groups: a pile of deflated 11-inch latex balloons in teal and white; a smaller pile of deflated 5-inch balloons in teal and white; six deflated large 16-inch white balloons; a roll of clear perforated plastic balloon decorating strip; a small spool of clear nylon fishing line; two plain white adhesive wall hooks; a small clear sheet of glue dots; a plain grey double-action hand balloon pump with no markings; a plain brown cardboard balloon sizer with three round holes of different sizes cut in it and nothing written on it. Any bags are clear and unlabeled. No hands, no people. Composition: 3:2, every object fully inside the frame with a margin of white cloth around it. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-cumpleanos/2_a.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, about 1.2 meters from the wall, soft natural daylight, neutral white balance, subtle sensor grain. Medium close detail of the right end of an organic balloon garland already hanging on a light cream wall: matte latex balloons filled with air in teal and white, 11-inch balloons at three different sizes, one large 16-inch white balloon, and pairs of small 5-inch balloons filling the gaps between the large ones. At the end, the last 30 cm of the clear perforated plastic strip sticks out bare beyond the balloons; a short piece of clear nylon fishing line is tied through the hole at the tip of the strip and up to a small plain white adhesive hook stuck on the wall, the line straight and taut. The balloons rest against the wall, knots toward the wall, nothing floats, no balloon pierced by the strip. No people. Composition: 3:2, the hook, the line, the bare strip end and part of the garland clearly inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-de-cumpleanos/2_b.png",
+  "prompt": "Real photograph taken handheld with a full-frame camera and a 50mm lens at f/4, about 1.2 meters from the wall, soft natural daylight, neutral white balance, subtle sensor grain. Medium close detail of the right end of an organic balloon garland already hanging on a light cream wall: matte latex balloons filled with air in teal and white, 11-inch balloons at three different sizes, one large 16-inch white balloon, and pairs of small 5-inch balloons filling the gaps between the large ones. At the end, the last 30 cm of the clear perforated plastic strip sticks out bare beyond the balloons; a short piece of clear nylon fishing line is tied through the hole at the tip of the strip and up to a small plain white adhesive hook stuck on the wall, the line straight and taut. The balloons rest against the wall, knots toward the wall, nothing floats, no balloon pierced by the strip. No people. Composition: 3:2, the hook, the line, the bare strip end and part of the garland clearly inside the frame. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No HDR, no oversaturation, no plastic look, no golden haze, no render look.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

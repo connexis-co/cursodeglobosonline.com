@@ -1,0 +1,76 @@
+---
+import PaginaHerramienta from '@/components/herramientas/PaginaHerramienta.astro';
+import CalculadoraHelio from '@/components/herramientas/CalculadoraHelio.astro';
+import { ENVASES, FACTOR_DESECHABLE, FUENTES, FUENTES_CONSULTADAS, GLOBOS, LITROS_POR_PIE3, globosPorEnvase } from '@/lib/herramientas/helio';
+import { num } from '@/lib/herramientas/numero';
+
+const columnas = ['l9', 'l11', 'l16', 'l18', 'm18'].map((id) => GLOBOS.find((g) => g.id === id)!);
+const marca = { qualatex: 'Qualatex', sempertex: 'Sempertex' } as Record<string, string>;
+const faqs = [
+  { q: '¿Cuánto helio necesito para 100 globos?', a: 'Para 100 globos de látex de 11 o 12 pulgadas son 50 pies³. Con un 10 % de reserva quedan en 55, es decir, 1,56 m³. Te alcanza un cilindro de 2 m³. Con tanques desechables jumbo serían 5.' },
+  { q: '¿Por qué los globos del tanque desechable duran menos?', a: 'Porque ese tanque trae helio mezclado con aire. El globo sale con menos fuerza para subir y la pierde antes. Balloon Time calcula de 5 a 7 horas para el látex; con helio de cilindro, Qualatex da de 18 a 24 horas al de 11 pulgadas.' },
+  { q: '¿Puedo inflar los globos la noche anterior?', a: 'Con látex de 11 pulgadas y helio de cilindro llegas justo, y con tanque desechable no llegas. Balloon Time aconseja inflar una o dos horas antes de la fiesta. Los metálicos sí aguantan de un día para otro.' },
+  { q: '¿Sirve el helio para globos de 5 pulgadas?', a: 'No. Son tan pequeños que el gas no alcanza a levantar el látex, y por eso Qualatex no publica para ellos ni sustentación ni horas de vuelo. Ínflalos con aire y úsalos de relleno.' },
+];
+const guias = [
+  { href: '/blog/tanque-de-helio-para-globos/', texto: 'Tanque de helio para globos: tamaños, válvulas y seguridad' },
+  { href: '/blog/cuanto-dura-un-globo-con-helio/', texto: 'Cuánto dura un globo con helio y cómo alargarlo' },
+  { href: '/blog/bouquet-de-globos/', texto: 'Cómo armar un bouquet de globos' },
+  { href: '/blog/como-inflar-un-globo-burbuja/', texto: 'Cómo inflar un globo burbuja' },
+  { href: '/blog/tipos-y-tamanos-de-globos/', texto: 'Tipos y tamaños de globos: cuáles flotan y cuáles no' },
+];
+---
+
+<PaginaHerramienta
+  path="/herramientas/calculadora-de-helio/"
+  nombre="Calculadora de helio para globos"
+  title="Calculadora de helio para globos: gas, tanques y horas"
+  description="Escribe cuántos globos vas a inflar y calcula el helio en pies³ y m³, los tanques o cilindros que necesitas y cuántas horas flotan, con sus fuentes."
+  h1="Calculadora de helio para globos"
+  lead="Pon cuántos globos llevas de cada tamaño y elige el tanque. Verás cuánto gas gastan, cuántos envases pedir y cuántas horas aguantan en el aire."
+  {faqs}
+  {guias}
+>
+  <CalculadoraHelio slot="herramienta" />
+
+  <h2>Cómo hacer la cuenta</h2>
+  <p>Multiplica cada tamaño por los pies³ de la tabla, suma todo y agrega la reserva. El ejemplo que ves al abrir la página son 25 globos de látex de 11 pulgadas (12,5 pies³), 4 metálicos de 18 (2 pies³) y una burbuja de 22 (casi 1 pie³). Dan 15,5 y, con el 10 % de reserva, 17 pies³.</p>
+  <p>Deja al menos un 10 %. Siempre hay algún globo que revienta, otro que se pasa de gas y un poco que se va por la boquilla. Si es tu primera vez con helio, pide un 20 %.</p>
+
+  <h2 id="tabla-gas">Cuánto helio lleva cada globo y cuánto flota</h2>
+  <div class="emdash-table-wrapper" tabindex="0" role="region" aria-labelledby="tabla-gas">
+    <table>
+      <thead><tr><th scope="col">Globo</th><th scope="col">Helio</th><th scope="col">En litros</th><th scope="col">Con cilindro</th><th scope="col">Con desechable</th><th scope="col">Dato de</th></tr></thead>
+      <tbody>
+        {GLOBOS.map((g) => <tr><th scope="row">{g.nombre}</th><td>{num(g.pies3, 2)}&nbsp;pies³</td><td>{num(g.pies3 * LITROS_POR_PIE3)}</td><td>{g.cilindro}</td><td>{g.desechable}</td><td>{marca[g.fuente]}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>Las horas con cilindro salen de la misma tabla que los pies³. Las del desechable son de Balloon Time, que solo da una cifra para el látex estándar y otra para los metálicos; por eso los globos grandes dicen «sin dato».</p>
+
+  <h2 id="tabla-tanques">Cuántos globos salen de cada tanque</h2>
+  <p>Contando un solo tamaño por tanque y sin reserva.</p>
+  <div class="emdash-table-wrapper" tabindex="0" role="region" aria-labelledby="tabla-tanques">
+    <table>
+      <thead><tr><th scope="col">Envase</th><th scope="col">Trae</th>{columnas.map((g) => <th scope="col">{g.nombre}</th>)}</tr></thead>
+      <tbody>
+        {ENVASES.map((e) => <tr><th scope="row">{e.tipo === 'desechable' ? `Desechable ${e.corto.toLowerCase()}` : e.nombre}</th><td>{num(e.pies3)}&nbsp;pies³</td>{columnas.map((g) => <td>{num(globosPorEnvase(e, g), 0)}</td>)}</tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>De dónde salen los números</h2>
+  <p>Consultamos todas estas fuentes el {FUENTES_CONSULTADAS}.</p>
+  <ul>
+    <li><strong>Pies³ y horas con cilindro:</strong> <a href={FUENTES.qualatex.url} rel="noopener">{FUENTES.qualatex.nombre}</a>. El látex de 10 pulgadas es de la <a href={FUENTES.sempertex.url} rel="noopener">{FUENTES.sempertex.nombre}</a>.</li>
+    <li><strong>Burbuja de 22:</strong> cuenta nuestra. Qualatex dice que 242 pies³ inflan unas 250, o sea 0,97 por globo. Si lleva otro globo o confeti adentro, cambia.</li>
+    <li><strong>Horas con desechable:</strong> <a href={FUENTES.balloonTimeUso.url} rel="noopener">{FUENTES.balloonTimeUso.nombre}</a>.</li>
+    <li><strong>Capacidad de los desechables:</strong> <a href={FUENTES.balloonTimeMini.url} rel="noopener">{FUENTES.balloonTimeMini.nombre}</a> y <a href={FUENTES.balloonTimeFicha.url} rel="noopener">{FUENTES.balloonTimeFicha.nombre}</a>.</li>
+    <li><strong>Cilindros de 0,9 y 2 m³:</strong> <a href={FUENTES.airLiquide.url} rel="noopener">{FUENTES.airLiquide.nombre}</a>. Los de 6 y 7 m³: <a href={FUENTES.linde.url} rel="noopener">{FUENTES.linde.nombre}</a>.</li>
+    <li><strong>Factor de {num(FACTOR_DESECHABLE, 2)} en los desechables:</strong> estimación nuestra, no un dato de fabricante. Multiplicamos por él la capacidad del tanque porque así la cuenta coincide con los 50 globos de 9 pulgadas o 25 de 12 que Balloon Time anuncia para el jumbo.</li>
+  </ul>
+  <p>Las marcas no siempre coinciden. Para el látex de 24 pulgadas, Qualatex da 5 pies³ y Sempertex 3,9; usamos el mayor para que no te falte gas. El de 36 gasta 8 pies³ inflado a 76 cm, pero si lo llevas a 91 cm Qualatex le calcula 15. Y en látex de 11 pulgadas, los colores perlados y metalizados flotan menos que los lisos: de 16 a 18 horas, según la misma tabla.</p>
+
+  <h2>Antes de pedir el gas</h2>
+  <p>Pregunta si el alquiler del cilindro incluye la válvula para globos y cuántos m³ entregan de verdad, porque el mismo tamaño de cilindro puede venir con cargas distintas. Si vives en una ciudad alta, como Bogotá, Quito o Ciudad de México, infla un globo con su cinta y su adorno antes de comprar todo: ahí el helio levanta menos. Y no intentes rellenar un tanque desechable; el fabricante lo vende como no recargable.</p>
+</PaginaHerramienta>

@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-de-aniversario-con-globos/hero_j.png",
+  "slug": "decoracion-de-aniversario-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-aniversario-con-globos/1_j.png",
+  "slug": "decoracion-de-aniversario-con-globos",
+  "id": "1",
+  "aspect": "4:3"
+ }
+]

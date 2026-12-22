@@ -1,0 +1,163 @@
+---
+import ResponsiveImage from '@/components/ResponsiveImage.astro';
+/**
+ * Caja de conversión dentro de un artículo (disponible en MDX sin import:
+ * `<CourseCta curso="curso-de-globoflexia" />`). Enlaza a la money page del
+ * curso — nunca directo a Hotmart — para no saltarse la página que convierte
+ * y medir el paso blog → curso (evento click_blog_cta).
+ */
+import { getEntry } from '@/lib/emdash-content';
+import { coursePricing, usd } from '@/lib/pricing';
+
+interface Props {
+  curso: string;
+  /** Frase propia del artículo; si falta se usa la descripción del curso. */
+  texto?: string;
+  /** `compacta`: columna lateral. `tarjeta`: una fila dentro del texto del artículo. */
+  variante?: 'normal' | 'compacta' | 'tarjeta';
+}
+
+const { curso, texto, variante = 'normal' } = Astro.props;
+const isCatalog = curso === 'catalogo';
+const course = isCatalog ? undefined : await getEntry('courses', curso);
+if (!isCatalog && !course) throw new Error(`CourseCta: curso desconocido "${curso}"`);
+
+const d = course?.data;
+const href = isCatalog ? '/co/cursos/' : `/co/${curso}/`;
+const title = d?.title ?? 'Cursos online de decoración con globos';
+const body =
+  texto ??
+  d?.shortDescription ??
+  'Decoración con globos, globoflexia, bouquets, flores y globos burbuja: cinco cursos con certificado, a tu ritmo y con acceso de por vida.';
+const pricing = d ? coursePricing(d) : undefined;
+const hasPrice = pricing?.hasPrice ?? false;
+const hasDiscount = pricing?.hasDiscount ?? false;
+/** Precio y garantía en una línea; sin precio verificado, solo lo que siempre es cierto. */
+const facts = hasPrice ? `${usd(d!.priceUSD!)}, pago único · 7 días de garantía` : 'Acceso de por vida · 7 días de garantía';
+const trackParams = JSON.stringify({ course_slug: curso, placement: variante });
+---
+
+{
+  variante === 'compacta' ? (
+    /* Vive en la columna lateral (272 px): apilada siempre, `sm:` mira la ventana y no la columna. */
+    <aside class="not-prose my-8 flex flex-col gap-3 rounded-2xl border border-coral-100 bg-coral-50 p-5">
+      <p class="font-display text-lg leading-snug font-semibold text-ciruela-900">{title}</p>
+      <p class="text-sm leading-snug text-ciruela-700">{body}</p>
+      <p class="text-sm font-bold text-ciruela-900">{facts}</p>
+      <a
+        href={href}
+        data-track="click_blog_cta"
+        data-track-params={trackParams}
+        class="rounded-xl bg-coral-600 px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-coral-700"
+      >
+        {isCatalog ? 'Ver los cursos' : 'Ver el temario'}
+      </a>
+    </aside>
+  ) : variante === 'tarjeta' ? (
+    <aside class="not-prose tarjeta-curso" aria-label="Curso relacionado con esta guía">
+      <a href={href} data-track="click_blog_cta" data-track-params={trackParams} class="tarjeta-curso__enlace">
+        {d?.cover && (
+          <ResponsiveImage sizes="72px" maxWidth={320} src={d.cover} alt="" width="72" height="72" loading="lazy" decoding="async" class="tarjeta-curso__foto" />
+        )}
+        <span class="tarjeta-curso__texto">
+          <strong>{title}</strong>
+          <span>{d ? `${d.lessonsCount} videos · ${facts}` : 'Cinco cursos en video, a tu ritmo'}</span>
+        </span>
+        <span class="tarjeta-curso__boton">{isCatalog ? 'Ver los cursos' : 'Ver el temario'}</span>
+      </a>
+    </aside>
+  ) : (
+    <aside class="not-prose my-10 overflow-hidden rounded-3xl border border-crema-200 bg-white shadow-tarjeta sm:flex">
+      {d?.cover && (
+        <ResponsiveImage sizes="(min-width: 640px) 224px, calc(100vw - 48px)" maxWidth={960}
+          src={d.cover}
+          alt={`Portada del ${d.title}`}
+          width="600"
+          height="600"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover sm:aspect-auto sm:w-56"
+        />
+      )}
+      <div class="flex flex-1 flex-col gap-3 p-6">
+        <p class="font-display text-xl font-semibold text-ciruela-900">{title}</p>
+        <p class="text-sm leading-relaxed text-ciruela-500">{body}</p>
+        <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a
+            href={href}
+            data-track="click_blog_cta"
+            data-track-params={trackParams}
+            class="rounded-xl bg-coral-600 px-5 py-3 text-sm font-bold text-white shadow-boton transition-colors hover:bg-coral-700"
+          >
+            {isCatalog ? 'Ver los cursos' : hasPrice ? `Ver el ${title.charAt(0).toLocaleLowerCase('es')}${title.slice(1)} · ${usd(d!.priceUSD!)}` : 'Ver temario y precio'}
+          </a>
+          <span class="text-xs text-ciruela-500">
+            {hasDiscount && (
+              <>
+                Antes <s>{usd(d!.originalPriceUSD!)}</s> ·{' '}
+              </>
+            )}
+            Acceso de por vida · Garantía de 7 días en Hotmart
+          </span>
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  /* La tarjeta cae dentro de `.articulo`: sus reglas propias evitan el subrayado de los enlaces del texto. */
+  .tarjeta-curso {
+    margin-block: 2.25rem;
+  }
+  .tarjeta-curso .tarjeta-curso__enlace {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem 1rem;
+    border: 1px solid var(--color-coral-100);
+    border-radius: 1rem;
+    background: var(--color-coral-50);
+    padding: 0.875rem;
+    color: var(--color-ciruela-700);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .tarjeta-curso .tarjeta-curso__enlace:hover {
+    border-color: var(--color-coral-300);
+  }
+  .tarjeta-curso :global(.tarjeta-curso__foto) {
+    width: 72px;
+    height: 72px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+  }
+  .tarjeta-curso__texto {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .tarjeta-curso__texto strong {
+    color: var(--color-ciruela-900);
+    font-size: 1rem;
+  }
+  .tarjeta-curso__boton {
+    grid-column: 1 / -1;
+    border-radius: 0.75rem;
+    background: var(--color-coral-600);
+    padding: 0.75rem 1.1rem;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  @media (width >= 40rem) {
+    .tarjeta-curso .tarjeta-curso__enlace {
+      grid-template-columns: 72px minmax(0, 1fr) auto;
+    }
+    .tarjeta-curso__boton {
+      grid-column: auto;
+    }
+  }
+</style>

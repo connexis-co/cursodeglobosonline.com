@@ -1,4 +1,4 @@
-import { COUNTRIES } from './countries';
+import { getCountrySummaries as getCountries } from './emdash-content';
 import { MIN_VOTES_FOR_SCHEMA, type CourseRating } from './ratings-config';
 import { SITE } from './site';
 import type { Author } from './authors';
@@ -18,9 +18,9 @@ export interface HreflangAlternate {
  * (home país, categoría, curso). `pathAfterCountry` NO incluye el código de país.
  * x-default apunta al home global `/` cuando la ruta es raíz, o al default country.
  */
-export function countryAlternates(pathAfterCountry: string): HreflangAlternate[] {
+export async function countryAlternates(pathAfterCountry: string): Promise<HreflangAlternate[]> {
   const clean = pathAfterCountry.startsWith('/') ? pathAfterCountry : `/${pathAfterCountry}`;
-  const alternates: HreflangAlternate[] = COUNTRIES.map((c) => ({
+  const alternates: HreflangAlternate[] = (await getCountries()).map((c) => ({
     hreflang: c.hreflang,
     href: `${SITE.url}/${c.code}${clean}`,
   }));
@@ -103,6 +103,8 @@ interface CourseSchemaInput {
   instructor?: { name: string; title: string; photo?: string };
   /** Votos propios del sitio (D1, widget de estrellas), visibles en la página. */
   rating?: CourseRating;
+  /** Fin (exclusivo) de la campaña que fija este precio. Sin campaña, el precio no caduca. */
+  priceEndsAt?: string;
 }
 
 const slug = (s: string) =>
@@ -141,7 +143,7 @@ export function courseSchema(c: CourseSchemaInput) {
     publisher: { '@id': ORG_ID },
     educationalCredentialAwarded: {
       '@type': 'EducationalOccupationalCredential',
-      name: 'Certificado de estudios',
+      name: 'Certificado de finalización (curso libre, no oficial)',
       credentialCategory: 'certificate',
     },
     hasCourseInstance: {
@@ -167,6 +169,15 @@ export function courseSchema(c: CourseSchemaInput) {
       availability: 'https://schema.org/InStock',
       category: 'Paid',
       url: c.url,
+      // Último día en que se cobra este precio, en hora de Colombia como el texto visible
+      // (el fin de la campaña es exclusivo). `en-CA` da el formato AAAA-MM-DD.
+      ...(c.priceEndsAt && Number.isFinite(Date.parse(c.priceEndsAt))
+        ? {
+            priceValidUntil: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(
+              new Date(Date.parse(c.priceEndsAt) - 1),
+            ),
+          }
+        : {}),
       ...(c.producer ? { seller: producerNode } : {}),
     };
   }

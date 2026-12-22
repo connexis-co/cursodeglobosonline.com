@@ -1,8 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { countryCheckout, COUNTRY_START, COUNTRY_START_CHECKED } from '@/lib/country-checkout';
+import { sortCourses } from '@/lib/course-order';
+import { getCountries } from '@/lib/emdash-content';
+const COUNTRIES = await getCountries();
+import { getCollection } from '@/lib/emdash-content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Balloons from '@/components/Balloons.astro';
-import Wave from '@/components/Wave.astro';
 import TrustBar from '@/components/TrustBar.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import CourseCard from '@/components/CourseCard.astro';
@@ -12,48 +15,51 @@ import FaqAccordion from '@/components/FaqAccordion.astro';
 import Icon from '@/components/Icon.astro';
 import PostCard from '@/components/blog/PostCard.astro';
 import { getPublishedPosts } from '@/lib/blog';
-import { COUNTRIES } from '@/lib/countries';
 import { buildWhatsAppUrl } from '@/lib/hotmart';
 import { countryAlternates, faqSchema, breadcrumbSchema } from '@/lib/seo';
 import { SITE } from '@/lib/site';
+import { GENERAL_COURSE } from '@/lib/course-order';
+import { coursePricing } from '@/lib/pricing';
 
-export function getStaticPaths() {
-  return COUNTRIES.map((country) => ({ params: { country: country.code }, props: { country } }));
-}
 
-const { country } = Astro.props;
 
-const courses = (await getCollection('courses')).sort(
-  (a, b) => Number(b.data.featured) - Number(a.data.featured),
-);
+const country=COUNTRIES.find(c=>c.code===Astro.params.country);
+if(!country)return Astro.rewrite('/404');
+
+const [catalog, reviews, articles] = await Promise.all([
+  getCollection('courses'), getCollection('testimonials'), getPublishedPosts(),
+]);
+const courses = sortCourses(catalog);
 const featured = courses.find((c) => c.data.featured) ?? courses[0];
-const others = courses.filter((c) => c.id !== featured.id);
+const others = courses.filter((c) => c.id !== featured?.id);
 // Reseñas reales de Hotmart (las más recientes; ya no hay testimonios por país).
-const testimonials = (await getCollection('testimonials')).slice(0, 3);
+const testimonials = reviews.slice(0, 3);
 // Las 3 guías más recientes del blog (enlazado interno país → blog); solo si hay publicadas.
-const guias = (await getPublishedPosts()).slice(0, 3);
+const guias = articles.slice(0, 3);
 // Tarjeta de asesoría que llena la celda libre del grid de cursos (fila 2, col. 3 en lg).
 const waAsesoria = buildWhatsAppUrl(
   country.whatsapp,
   `Hola 🎈 Escribo desde ${country.name} y no sé qué curso de globos elegir. ¿Me ayudan a escoger?`,
 );
 
+const payment = countryCheckout(country.code);
+const start = COUNTRY_START[country.code];
 const faqs = [
   {
     q: `¿Puedo tomar estos cursos desde ${country.name}?`,
-    a: `Sí. Los cursos son 100% online y tenemos estudiantes en ${country.name} y otros 7 países. Solo necesitas internet; el acceso llega a tu correo al instante.`,
+    a: `Sí. Desde ${country.name} puedes ver las clases en línea a tu ritmo. Recibes el acceso por correo cuando Hotmart aprueba el pago.`,
   },
   {
     q: `¿Cómo pago desde ${country.name}?`,
-    a: `El pago se procesa en Hotmart con tarjetas y métodos locales disponibles en ${country.name}, y el precio se muestra en ${country.currency} antes de confirmar.`,
+    a: `El pago se procesa en Hotmart con ${payment.methods}. El total se muestra en ${country.currency} antes de confirmar.${payment.taxWarning ? ` ${payment.taxWarning}` : ''}`,
   },
   {
-    q: `¿El certificado es válido en ${country.name}?`,
-    a: `Sí. Es un certificado de estudios digital con validez internacional y verificación en línea: te sirve para tu portafolio y para generar confianza con clientes en ${country.name}.`,
+    q: `¿Qué validez tiene el certificado en ${country.name}?`,
+    a: `Es un certificado de finalización de un curso libre y privado, emitido a través de Hotmart cuando completas las lecciones. No es un título oficial ni equivale a educación formal en ${country.name}: te sirve como constancia para tu portafolio y para generar confianza con tus clientes.`,
   },
   {
     q: '¿Cuál curso me conviene para empezar?',
-    a: 'Si buscas animación de fiestas, empieza por Globoflexia (además tiene 50% OFF). Si lo tuyo son los arreglos y detalles, Bouquets. Para decoración de eventos con acabado premium, Flores con Globos o Globos Burbuja.',
+    a: 'Para montar arcos y guirnaldas en eventos, el curso de decoración con globos. Para animar fiestas con figuras, Globoflexia. Para arreglos de regalo, Bouquets. Para centros de mesa, Flores con Globos. Para personalizar una burbuja transparente, Globos Burbuja.',
   },
   {
     q: '¿Hay garantía?',
@@ -61,9 +67,16 @@ const faqs = [
   },
 ];
 
-// ≤ 60 car. con "Estados Unidos" (el nombre de país más largo).
-const title = `Curso de Decoración con Globos Online en ${country.name}`;
-const description = `Aprende decoración con globos desde cualquier ciudad de ${country.name}: 4 cursos online con certificado, pago en ${country.currency} y garantía de 7 días.`;
+// Intención: «cursos de globos online en {país}» (el catálogo del país). «Curso de decoración
+// con globos» y «curso de globoflexia», en singular, son de sus fichas; aquí se enlazan.
+let title = `Cursos de Globos Online en ${country.name}: Precios y Certificado`;
+if (title.length > 60) title = `Cursos de Globos Online en ${country.name} con Certificado`;
+if (title.length > 60) title = `Cursos de Globos Online en ${country.name}`;
+const description = `Cursos de globos online para ${country.name}: decoración con globos, globoflexia, bouquets, flores y burbuja. Certificado, pago en ${country.currency} y garantía de 7 días.`;
+const generalCourse = courses.find((c) => c.id === GENERAL_COURSE);
+// Botón del curso destacado: nombra su descuento solo si lo tiene publicado.
+const featuredPct = featured ? coursePricing(featured.data).discountPct : undefined;
+const featuredLabel = featured ? `${featured.data.title}${featuredPct ? ` con ${featuredPct}% OFF` : ''}` : 'Ver los cursos';
 ---
 
 <BaseLayout
@@ -71,7 +84,7 @@ const description = `Aprende decoración con globos desde cualquier ciudad de ${
   {description}
   {country}
   pathAfterCountry="/"
-  alternates={countryAlternates('/')}
+  alternates={await countryAlternates('/')}
   schemas={[
     faqSchema(faqs),
     breadcrumbSchema([
@@ -87,18 +100,18 @@ const description = `Aprende decoración con globos desde cualquier ciudad de ${
     <Balloons variant="hero" />
     <div class="contenedor relative pt-14 pb-16 text-center sm:pt-16 lg:pt-20 lg:pb-24">
       <p
-        class="animate-pop-in mx-auto inline-flex items-center gap-2 rounded-full border border-crema-50/20 bg-crema-50/10 px-4 py-1.5 text-xs font-bold tracking-wide backdrop-blur-sm"
+        class="mx-auto inline-flex items-center gap-2 rounded-full border border-crema-50/20 bg-crema-50/10 px-4 py-1.5 text-xs font-bold tracking-wide backdrop-blur-sm"
       >
-        {country.flag} Estudiantes activos en {country.name} · precios en {country.currency}
+        {country.flag} Precios en {country.currency} · pago seguro en Hotmart
       </p>
-      <h1 class="animate-fade-slide-up mx-auto mt-6 max-w-3xl text-4xl font-semibold text-balance sm:text-5xl" style="animation-delay: 0.1s">
-        Cursos de decoración con globos en {country.name}
+      <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-semibold text-balance sm:text-5xl">
+        Cursos de globos online en {country.name}
       </h1>
-      <p class="animate-fade-slide-up mx-auto mt-5 max-w-xl text-base text-crema-100/85 sm:text-lg" style="animation-delay: 0.2s">
-        Aprende globoflexia, bouquets, flores y globos burbuja con certificado de estudios, desde cualquier
-        ciudad de {country.name} y a tu ritmo.
+      <p class="mx-auto mt-5 max-w-xl text-base text-crema-100/85 sm:text-lg">
+        {generalCourse ? 'Decoración con globos, globoflexia' : 'Globoflexia'}, bouquets, flores y globos burbuja, en video y
+        con certificado de finalización. Desde cualquier ciudad de {country.name}, a tu ritmo.
       </p>
-      <div class="animate-fade-slide-up mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style="animation-delay: 0.3s">
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a
           href={`/${country.code}/cursos/`}
           class="rounded-xl bg-coral-600 px-8 py-4 text-sm font-bold text-white shadow-boton transition-all duration-300 ease-fiesta hover:-translate-y-1 hover:bg-coral-700"
@@ -106,14 +119,13 @@ const description = `Aprende decoración con globos desde cualquier ciudad de ${
           Ver los cursos
         </a>
         <a
-          href={`/${country.code}/${featured.id}/`}
+          href={featured?`/${country.code}/${featured.id}/`:`/${country.code}/cursos/`}
           class="rounded-xl border-2 border-crema-50/30 px-8 py-4 text-sm font-bold backdrop-blur-sm transition-all duration-300 hover:border-sol-300 hover:text-sol-300"
         >
-          Globoflexia con 50% OFF
+          {featuredLabel}
         </a>
       </div>
     </div>
-    <Wave color="var(--color-crema-50)" />
   </section>
 
   <TrustBar />
@@ -121,14 +133,14 @@ const description = `Aprende decoración con globos desde cualquier ciudad de ${
   <section class="contenedor py-16 lg:py-20">
     <SectionHeading
       eyebrow={`Cursos disponibles en ${country.name}`}
-      title="Elige tu especialidad"
-      lead={`Todos los cursos incluyen certificado, acceso permanente y checkout en ${country.currency} con métodos de pago de ${country.name}.`}
+      title={`Los ${courses.length} cursos de globos disponibles en ${country.name}`}
+      lead={`Todos los cursos incluyen certificado, acceso permanente y pago en ${country.currency} con ${payment.methods}.`}
     />
     <!-- Con 4 cursos: destacada (2 filas) + 3 tarjetas + asesoría = grid lleno en lg (3 col.)
          y en sm (2 col.). Todas las tarjetas llevan h-full para igualar alturas por fila. -->
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <div class="scroll-reveal sm:col-span-2 lg:col-span-1 lg:row-span-2">
-        <CourseCard course={featured} {country} large class="h-full" />
+        {featured&&<CourseCard course={featured} {country} large class="h-full" />}
       </div>
       {
         others.map((course, i) => (
@@ -141,24 +153,24 @@ const description = `Aprende decoración con globos desde cualquier ciudad de ${
         <div
           class="flex h-full flex-col rounded-3xl border-2 border-dashed border-coral-200 bg-coral-50 p-6 transition-transform duration-300 ease-suave hover:rotate-0 sm:rotate-[-0.6deg]"
         >
-          <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-coral-700 uppercase">Asesoría gratis</p>
+          <p class="text-sm font-bold text-coral-700">Asesoría gratis</p>
           <h3 class="mt-2 font-display text-xl font-semibold text-ciruela-900">¿No sabes cuál elegir?</h3>
           <p class="mt-2 text-sm leading-relaxed text-ciruela-600">
             Te asesoramos por WhatsApp, con el precio en {country.currency}, según lo que quieras hacer:
           </p>
           <ul class="mt-3 space-y-2 text-sm text-ciruela-700">
-            <li class="flex gap-2">
-              <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
-              <span>Animación de fiestas: <strong class="font-extrabold">Globoflexia</strong></span>
-            </li>
-            <li class="flex gap-2">
-              <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
-              <span>Arreglos y detalles: <strong class="font-extrabold">Bouquets</strong></span>
-            </li>
-            <li class="flex gap-2">
-              <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
-              <span>Eventos premium: <strong class="font-extrabold">Flores o Globos Burbuja</strong></span>
-            </li>
+            {[
+              [GENERAL_COURSE, 'Arcos y guirnaldas', country.code === 'ar' ? 'Curso de globología' : 'Curso de decoración con globos'],
+              ['curso-de-globoflexia', 'Figuras para fiestas', 'Curso de globoflexia'],
+              ['curso-de-bouquets-de-globos', 'Regalos', country.code === 'mx' ? 'Curso de arreglos con globos' : 'Curso de bouquets'],
+              ['curso-de-flores-con-globos', 'Centros de mesa', 'Curso de flores con globos'],
+              ['curso-de-globos-burbuja', 'Confeti y flecos', 'Curso de globos burbuja'],
+            ].filter(([slug]) => courses.some(course => course.id === slug)).map(([slug, project, label]) => (
+              <li class="flex gap-2">
+                <Icon name="globo" size={15} class="mt-0.5 text-coral-600" />
+                <span>{project} · <a class="font-extrabold underline underline-offset-4" href={`/${country.code}/${slug}/`}>{label}</a></span>
+              </li>
+            ))}
           </ul>
           <div class="mt-auto pt-5">
             <a
@@ -181,6 +193,45 @@ const description = `Aprende decoración con globos desde cualquier ciudad de ${
       </div>
     </div>
   </section>
+
+  {
+    start && (
+      <section class="contenedor pb-16 lg:pb-20" aria-labelledby="empezar-pais">
+        <div class="grid gap-8 rounded-2xl border border-crema-200 bg-white p-6 sm:p-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h2 id="empezar-pais" class="text-2xl font-semibold text-balance text-ciruela-900 sm:text-3xl">{start.heading}</h2>
+            <p class="mt-3 leading-relaxed text-ciruela-600">{start.intro}</p>
+            <h3 class="mt-6 text-lg font-semibold text-ciruela-900">Material de práctica</h3>
+            <ul class="mt-2 space-y-2 text-ciruela-600">
+              {start.materials.map((m) => (
+                <li>
+                  {m.text}{' '}
+                  <a href={m.url} rel="nofollow noopener" target="_blank" class="text-sm font-bold text-coral-700 underline underline-offset-4">
+                    {m.source}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-3 text-sm text-ciruela-500">{start.tip} Precios consultados el {COUNTRY_START_CHECKED}.</p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-ciruela-900">Fechas para preparar con tiempo</h3>
+            <dl class="mt-3 divide-y divide-crema-200">
+              {start.dates.map(([when, what]) => (
+                <div class="py-3">
+                  <dt class="font-bold text-ciruela-900">{when}</dt>
+                  <dd class="mt-0.5 text-ciruela-600">{what}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href="/blog/cuanto-cobrar-por-decoracion-con-globos/" class="mt-4 inline-block font-bold text-coral-700 underline underline-offset-4">
+              Calcula cuánto cobrar por tu trabajo
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="bg-crema-100 py-16">
     <div class="contenedor">
@@ -235,7 +286,7 @@ const description = `Aprende decoración con globos desde cualquier ciudad de ${
           <div class="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               eyebrow="Guías gratis del blog"
-              title="Practica gratis mientras eliges tu curso"
+              title="Guías gratis de decoración con globos"
               lead="Artículos paso a paso con medidas, cantidades y costos de referencia. Cada guía te dice qué curso lo enseña completo, en video y con certificado."
             />
             <a

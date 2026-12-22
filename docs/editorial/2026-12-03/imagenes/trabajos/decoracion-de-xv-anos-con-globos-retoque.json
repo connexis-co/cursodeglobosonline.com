@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-de-xv-anos-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the tall bouquet of three latex balloons (two wine red, one nude) and their three gold ribbons that rise from the centerpiece of the front table; the front table keeps only its low ring of small wine and nude balloons around the vase of pink roses, and the area where the bouquet was shows the softly blurred banquet room behind it. Keep everything else identical: same framing, light, colors, grain and every other object. Absolutely no text, letters, numbers or logos anywhere.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-de-xv-anos-con-globos/1_c.png"
+  ]
+ }
+]

@@ -1,46 +1,63 @@
 ---
-import { getImage, Picture } from 'astro:assets';
-import { render } from 'astro:content';
+import { responsiveImage } from '@/lib/image-transforms';
+import ResponsiveImage from '@/components/ResponsiveImage.astro';
+import { getEntry } from '@/lib/emdash-content';
+import ArchCalculator from '@/themes/globos-classic/components/blog/ArchCalculator.astro';
+import Practice from '@/themes/globos-classic/components/blog/Practice.astro';
+import { practiceFor } from '@/lib/practica';
+import { GENERAL_COURSE } from '@/lib/course-order';
+import { toolForPost } from '@/lib/herramientas/relacion';
+import { publicPhoto } from '@/lib/seo-images';
+import RichBody from '@/themes/globos-classic/components/RichBody.astro';
+import { richHeadings } from '@/lib/rich-text';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FaqAccordion from '@/components/FaqAccordion.astro';
 import CourseCta from '@/components/blog/CourseCta.astro';
 import Callout from '@/components/blog/Callout.astro';
 import Toc from '@/components/blog/Toc.astro';
 import AuthorBox from '@/components/blog/AuthorBox.astro';
+import StarRating from '@/components/StarRating.astro';
+import BlogRating from '@/themes/globos-classic/components/blog/BlogRating.astro';
+import { getBlogRating } from '@/lib/ratings';
+import BlogComments from '@/themes/globos-classic/components/blog/BlogComments.astro';
 import PostCard from '@/components/blog/PostCard.astro';
-import { getPublishedPosts, relatedPosts, readingMinutes, formatDate, lastModified, type Post } from '@/lib/blog';
-import { getBlogCluster } from '@/lib/blog-clusters';
-import { getAuthor } from '@/lib/authors';
+import AdSlot from '@/components/ads/AdSlot.astro';
+import AfiliadosBlock from '@/components/blog/AfiliadosBlock.astro';
+import { getPublishedPostCards, relatedPosts, readingMinutes, formatDate, lastModified, type Post } from '@/lib/blog';
+import { guidesIndex } from '@/lib/cluster-guides';
+import { getBlogCluster } from '@/lib/emdash-content';
+import { getAuthor } from '@/lib/emdash-content';
 import { blogPostingSchema, breadcrumbSchema, faqSchema } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
-export async function getStaticPaths() {
-  const posts = await getPublishedPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
-}
+
 
 interface Props {
   post: Post;
   all: Post[];
 }
 
-const { post, all } = Astro.props;
+const post=await getEntry('blog',Astro.params.slug!);
+if(!post)return Astro.rewrite('/404');
+Astro.locals.cmsContent=post as unknown as App.Locals["cmsContent"];
 const d = post.data;
-const { Content, headings } = await render(post);
-const cluster = getBlogCluster(d.cluster);
-const author = getAuthor(d.author);
+const heroSizes = '(min-width: 1200px) 1120px, calc(100vw - 48px)';
+const [all, postRating, cluster, author] = await Promise.all([
+  getPublishedPostCards(), getBlogRating(post.contentRef.id), getBlogCluster(d.cluster), getAuthor(d.author),
+]);
+// «Catálogo» no tiene foto ni precio: dentro del texto y al lado se ofrece el curso general.
+const offer = d.moneyPage === 'catalogo' ? GENERAL_COURSE : d.moneyPage;
+const tool = toolForPost(post.id);
+const practice = practiceFor(post.id, new Set(all.map(p => p.id)));
+const headings = richHeadings(post.richBody);
 const url = `${SITE.url}/blog/${post.id}/`;
 const modified = lastModified(post);
 const minutes = readingMinutes(post);
 const pillar = d.pillar ? all.find((p) => p.id === d.pillar) : undefined;
 const related = relatedPosts(post, all, 3);
+const guides = guidesIndex(post, all, cluster.name);
 
-// Discover/Article: imagen >= 1200px en 16:9, 4:3 y 1:1 (Google elige la que mejor encaja).
-const [og169, og43, og11] = await Promise.all([
-  getImage({ src: d.hero, width: 1600, height: 900, fit: 'cover', format: 'jpg', quality: 82 }),
-  getImage({ src: d.hero, width: 1200, height: 900, fit: 'cover', format: 'jpg', quality: 80 }),
-  getImage({ src: d.hero, width: 1200, height: 1200, fit: 'cover', format: 'jpg', quality: 80 }),
-]);
+// Los metadatos SEO conservan el original; el HTML usa variantes responsivas.
 const abs = (src: string) => new URL(src, SITE.url).href;
 
 const wordCount = (post.body ?? '').split(/\s+/).filter(Boolean).length;
@@ -49,7 +66,7 @@ const schemas = [
     url,
     headline: d.title,
     description: d.description,
-    images: [abs(og169.src), abs(og43.src), abs(og11.src)],
+    images: [abs(publicPhoto(d.hero.src)), ...(practice?.photo ? [abs(publicPhoto(practice.photo.src))] : [])],
     datePublished: d.publishedAt,
     dateModified: modified,
     author,
@@ -81,10 +98,12 @@ const trackParams = JSON.stringify({
   whatsappContext={d.title}
   ogTitle={d.discoverTitle ?? d.title}
   ogType="article"
-  ogImage={og169.src}
-  ogImageWidth={1600}
-  ogImageHeight={900}
+  heroPreload={responsiveImage(d.hero.src, {siteUrl: SITE.url, sizes: heroSizes, maxWidth: d.hero.width})}
+  ogImage={publicPhoto(d.hero.src)}
+  ogImageWidth={d.hero.width}
+  ogImageHeight={d.hero.height}
   ogImageAlt={d.heroAlt}
+  ads
   article={{
     publishedTime: d.publishedAt,
     modifiedTime: modified,
@@ -110,7 +129,7 @@ const trackParams = JSON.stringify({
     </nav>
 
     <header class="mt-5 max-w-3xl">
-      <p class="text-xs font-extrabold tracking-[0.2em] text-coral-600 uppercase">
+      <p class="text-sm font-bold text-coral-700">
         {d.isPillar ? `Guía completa · ${cluster.name}` : cluster.name}
       </p>
       <h1 class="mt-3 text-[2.1rem] leading-[1.08] font-semibold text-ciruela-900 sm:text-5xl">{d.title}</h1>
@@ -134,15 +153,15 @@ const trackParams = JSON.stringify({
         <span aria-hidden="true">·</span>
         <span>{minutes} min de lectura</span>
       </div>
+      <a href="#calificar-articulo" class="mt-4 inline-flex rounded-lg underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-coral-600"><BlogRating contentId={post.contentRef.id}/></a>
     </header>
 
     <figure class="mt-8 overflow-hidden rounded-3xl bg-crema-200 shadow-tarjeta">
-      <Picture
-        src={d.hero}
+      <ResponsiveImage sizes={heroSizes} maxWidth={d.hero.width}
+        src={d.hero.src}
+        width={d.hero.width}
+        height={d.hero.height}
         alt={d.heroAlt}
-        widths={[480, 800, 1200, 1600]}
-        sizes="(min-width: 1184px) 1120px, calc(100vw - 2.5rem)"
-        formats={['avif', 'webp']}
         loading="eager"
         fetchpriority="high"
         class="aspect-[16/9] w-full object-cover"
@@ -155,9 +174,21 @@ const trackParams = JSON.stringify({
           <Toc {headings} collapsible />
         </div>
 
+        {post.id === 'arco-de-globos' && <ArchCalculator />}
+        {tool && (
+          <p class="mb-8 rounded-2xl border border-crema-200 bg-white px-5 py-4 text-ciruela-700">
+            <strong class="text-ciruela-900">{tool.lead}</strong>{' '}
+            <a href={tool.href} class="font-bold text-coral-700 underline underline-offset-4">{tool.label}</a>
+          </p>
+        )}
         <div class="articulo">
-          <Content components={{ CourseCta, Callout }} />
+          <RichBody value={post.richBody} ads course={offer} />
         </div>
+
+        {practice && <Practice {practice} />}
+
+        {/* Final del artículo: separado del CTA del curso por las preguntas frecuentes. */}
+        {d.faqs.length > 0 && <AdSlot space="articulo-final" class="mt-12" />}
 
         {
           d.faqs.length > 0 && (
@@ -172,6 +203,9 @@ const trackParams = JSON.stringify({
 
         <CourseCta curso={d.moneyPage} />
 
+        {/* Materiales con enlace de afiliado: después del curso (lo principal) y lejos de los anuncios. */}
+        <AfiliadosBlock slug={post.id} />
+
         {
           pillar && (
             <p class="mb-8 rounded-2xl border border-crema-200 bg-white px-5 py-4 text-sm text-ciruela-600">
@@ -184,16 +218,39 @@ const trackParams = JSON.stringify({
           )
         }
 
+        {
+          guides && (
+            <nav aria-labelledby="guias-tema" class="mb-10 rounded-2xl border border-crema-200 bg-white px-5 py-5">
+              <h2 id="guias-tema" class="text-xl font-semibold text-ciruela-900">{guides.heading}</h2>
+              <ul class="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+                {guides.items.map((g) => (
+                  <li><a href={`/blog/${g.id}/`} class="text-coral-600 underline-offset-2 hover:underline">{g.data.title}</a></li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+
         <AuthorBox {author} />
+        {d.faqs.length === 0 && <AdSlot space="articulo-final" class="mt-12" />}
+        <section id="calificar-articulo" aria-labelledby="calificar-titulo" class="mt-10 scroll-mt-28 rounded-3xl border border-crema-200 bg-white p-6 sm:p-8">
+          <h2 id="calificar-titulo" class="text-2xl font-semibold text-ciruela-900">¿Te resultó útil esta guía?</h2>
+          <p class="mt-2 mb-5 text-sm text-ciruela-600">Tu valoración nos ayuda a mejorar los próximos artículos.</p>
+          <StarRating contentId={post.contentRef.id} contentTitle={d.title} kind="blog" rating={postRating} size="lg" prompt="Valora el artículo de 1 a 5 estrellas"/>
+        </section>
+        <BlogComments contentId={post.contentRef.id} />
       </div>
 
       <aside class="hidden lg:block" aria-label="Navegación del artículo">
         <div class="sticky top-28 space-y-8">
           <Toc {headings} />
-          <CourseCta curso={d.moneyPage} variante="compacta" texto={d.moneyAnchor} />
+          <CourseCta curso={offer} variante="compacta" texto={d.moneyAnchor} />
         </div>
       </aside>
     </div>
+
+    {/* mt-28: lejos del formulario de comentarios y del CTA lateral fijo del curso. */}
+    <AdSlot space="multiplex-final" class="mt-28" />
 
     {
       related.length > 0 && (

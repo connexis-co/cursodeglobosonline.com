@@ -1,0 +1,71 @@
+{
+  "slug": "tanque-de-helio-para-globos",
+  "title": "Tanque de helio para globos: cuántos infla cada tamaño y cómo usarlo",
+  "seoTitle": "Tanque de helio para globos: cuántos infla y cómo usarlo",
+  "discoverTitle": "Cuántos globos infla un tanque de helio: tablas por tamaño de tanque y de globo, regulador y seguridad",
+  "description": "Tanque de helio para globos: cuántos infla el desechable y el recargable, cuánto helio lleva cada globo, qué regulador usar y cómo guardarlo seguro.",
+  "primary": "tanque de helio para globos",
+  "keywords": [
+    "tanque de helio para globos",
+    "tanque de helio",
+    "cuantos globos infla un tanque de helio",
+    "tanque de helio recargable",
+    "helio para globos",
+    "cuanto helio lleva un globo",
+    "tanque de helio desechable",
+    "bombona de helio"
+  ],
+  "pillar": "tipos-y-tamanos-de-globos",
+  "course": "curso-de-bouquets-de-globos",
+  "related": [
+    "como-inflar-globos",
+    "cuanto-dura-un-globo-con-helio",
+    "bouquet-de-globos"
+  ],
+  "faqs": [
+    {
+      "q": "¿Cuántos globos se pueden inflar con un tanque de helio pequeño?",
+      "a": "El Mini de Balloon Time, de 5,8 pies cúbicos, llena hasta 20 globos de 9 pulgadas o 9 de 12, según el fabricante. El mediano, de 8,9, infla unos 30 de 9 pulgadas o unos 16 de 11. Mira el tamaño que promete la caja antes de comprar."
+    },
+    {
+      "q": "¿Se puede recargar un tanque de helio desechable?",
+      "a": "No. Los tanques de tienda son de un solo uso y nunca se deben rellenar. Cuando se vacía, se le quita el disco pequeño como indica el fabricante, se marca como vacío y se pregunta al servicio de aseo dónde lo reciben."
+    },
+    {
+      "q": "¿Qué helio es mejor para globos, el del tanque desechable o el del cilindro?",
+      "a": "El del cilindro. Los desechables traen una mezcla de helio y aire con al menos 80 % de helio, y con ella un látex estándar flota de 5 a 7 horas, según Balloon Time. El helio para globos de cilindro es casi puro: Linde Colombia vende uno de 97,5 % y Sempertex anuncia el suyo al 99,995 %."
+    },
+    {
+      "q": "¿Por qué mis globos de helio no flotan si el tanque es nuevo?",
+      "a": "Casi siempre el globo es muy pequeño o muy pesado para el gas: un látex de 5 pulgadas o una letra metálica de 16 no suben con helio. Prueba con un látex de 11 pulgadas: si ese sube, el tanque está bien."
+    },
+    {
+      "q": "¿Es peligroso tener un tanque de helio en casa?",
+      "a": "El helio no arde ni es tóxico, pero desplaza el oxígeno y el cilindro está a presión. Guárdalo de pie y amarrado, lejos del sol, fuera del alcance de los niños y nunca en la cajuela del carro. Nadie debe respirar el gas del tanque ni de los globos."
+    }
+  ],
+  "publishAt": "2026-12-05T11:00:00Z",
+  "heroAlt": "Cilindro de helio gris de pie, sujeto con una correa a la pata de una mesa de taller, con regulador y manómetro, junto a seis globos blancos atados a pesas",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "scene": "Taller de decoración con luz de ventana lateral de media mañana. Un cilindro de helio de acero gris mate, de unos 1,3 m de alto, de pie y sujeto con una correa negra a la pata de una mesa de madera; en la válvula, un regulador de latón con manómetro redondo (esfera sin texto legible). A la derecha, seis globos de látex blancos de 11 pulgadas, inflados con helio, flotan con sus cintas tensas, cada uno atado a su propia pesa pequeña sobre la mesa. Fondo de pared blanca algo desenfocado, sin personas, sin etiquetas, logos ni textos visibles en el cilindro.",
+      "alt": "Cilindro de helio gris de pie, sujeto con una correa a la pata de una mesa de taller, con regulador y manómetro, junto a seis globos blancos atados a pesas"
+    },
+    {
+      "id": "1",
+      "aspect": "3:2",
+      "scene": "Vista cenital de una mesa de trabajo clara con lo necesario para calcular el helio de una fiesta pequeña: tres montoncitos de globos de látex sin inflar separados por tamaño (9, 11 y 16 pulgadas, en blanco, salvia y arena), un calibrador de cartón con tres huecos redondos sin marcas, un rollo de cinta de raso, cuatro pesas pequeñas para globos y una libreta abierta en blanco con un lápiz. Luz suave de ventana, sombras cortas, sin manos, sin tanques acostados y sin texto ni números.",
+      "alt": "Mesa vista desde arriba con globos sin inflar de tres tamaños en blanco, salvia y arena, un calibrador de cartón, cinta de raso, pesas y una libreta en blanco",
+      "caption": "Antes de comprar el gas, cuenta los globos por tamaño."
+    },
+    {
+      "id": "2",
+      "aspect": "4:3",
+      "scene": "Bouquet terminado sobre una mesa de comedor: cinco globos de látex de 12 pulgadas color salvia y blanco y un globo metálico redondo dorado de 18 pulgadas, todos con helio, flotando a distintas alturas con cintas tensas que bajan a una sola pesa decorativa envuelta en papel kraft. El metálico refleja la luz de la ventana. Interior de casa, luz cálida de tarde, fondo neutro desenfocado, sin personas, sin texto en los globos.",
+      "alt": "Bouquet de cinco globos de látex salvia y blanco y un metálico dorado con helio atados a una pesa sobre una mesa",
+      "caption": "Seis globos así gastan unos 3 pies cúbicos de helio."
+    }
+  ]
+}

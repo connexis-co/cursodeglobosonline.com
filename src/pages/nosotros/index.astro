@@ -1,58 +1,162 @@
 ---
+import { getEntry } from '@/lib/emdash-content';
+import { getCountrySummary, getDocument } from '@/lib/emdash-content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
-import Balloons from '@/components/Balloons.astro';
+import RichBody from '@/components/RichBody.astro';
+import ResponsiveImage from '@/components/ResponsiveImage.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
 import Icon from '@/components/Icon.astro';
+import { responsiveImage } from '@/lib/image-transforms';
 import { SITE } from '@/lib/site';
----
+import { ORG_ID, WEBSITE_ID, breadcrumbSchema } from '@/lib/seo';
+import { DEFAULT_COUNTRY } from '@/lib/countries';
+import { buildWhatsAppUrl } from '@/lib/hotmart';
 
-<BaseLayout
-  title="Quiénes somos | Curso de Globos Online (Sably)"
-  description="Somos la escuela online de decoración con globos del ecosistema Sably: cursos prácticos con certificado para emprender en el mundo de los eventos."
-  pageType="about"
->
-  <div class="contenedor max-w-3xl pt-10 pb-20 lg:pt-12">
-    <SectionHeading as="h1"
-      eyebrow="Nosotros"
-      title="La escuela de los que viven de las fiestas"
-      lead="Curso de Globos Online es la filial de decoración y globos del ecosistema Sably."
-    />
-    <div class="mt-8 space-y-5 leading-relaxed text-ciruela-600">
-      <p>
-        Empezamos con una convicción simple: la decoración con globos es de los oficios más nobles que
-        existen. Se aprende rápido, necesita poca inversión y tiene demanda todos los fines de semana del
-        año, en cualquier ciudad donde se celebre un cumpleaños.
-      </p>
-      <p>
-        Por eso reunimos cursos 100% online y en español, grabados por instructores que trabajan de esto —
-        como Juan Manuel Marcos, con más de 25 años haciendo globoflexia profesional — y los acompañamos de
-        certificado de estudios, tareas calificadas y asistencia académica.
-      </p>
-      <p>
-        Hacemos parte del ecosistema <a href={SITE.parent.url} rel="noopener" class="font-bold text-coral-600 underline">Sably</a>,
-        la plataforma de cursos de oficios prácticos para Latinoamérica y España, junto a filiales como
-        Academia de Belleza. Los pagos se procesan con Hotmart, con {SITE.stats.students} estudiantes
-        certificados y {SITE.stats.ventures} emprendimientos creados hasta hoy.
-      </p>
-      <p>
-        Si tienes dudas sobre cuál curso te conviene, escríbenos: respondemos por WhatsApp y por correo en
-        <a href={`mailto:${SITE.email}`} class="font-bold text-coral-600 underline">{SITE.email}</a>.
-      </p>
-    </div>
+const [page, country] = await Promise.all([getDocument('pages','nosotros'), getCountrySummary(DEFAULT_COUNTRY)]);
+if (!page) return Astro.rewrite('/404');
+Astro.locals.cmsContent = page;
+const d = page.data;
+const cover = '/images/decoracion-guirnalda.jpg';
+const coverAlt = 'Decoradora preparando una guirnalda de globos de colores junto a una mesa de fiesta';
+const sizes = '(min-width: 1200px) 540px, (min-width: 800px) 46vw, (min-width: 560px) 500px, calc(100vw - 48px)';
+const wa = country?.whatsapp && buildWhatsAppUrl(country.whatsapp, 'Hola, quiero elegir un curso de globos. Me gustaría aprender a hacer…');
+const url = SITE.url + '/nosotros/';
+const schemas = [
+  { '@context':'https://schema.org', '@type':'AboutPage', '@id':url+'#page', url, name:d.title,
+    description:d.description, mainEntity:{'@id':ORG_ID}, isPartOf:{'@id':WEBSITE_ID},
+    primaryImageOfPage:{'@type':'ImageObject',url:SITE.url+cover,width:1100,height:825}, inLanguage:'es' },
+  breadcrumbSchema([{name:'Inicio',url:SITE.url+'/'},{name:'Nosotros',url}]),
+];
+const projectList = [
+  {name:'Un perrito',skill:'Practica tus primeras torsiones con un globo largo.',path:'perrito-con-globo'},
+  {name:'Una flor de cinco pétalos',skill:'Aprende a dar el mismo tamaño a cada pétalo.',path:'flores-con-globos'},
+  {name:'Un bouquet',skill:'Combina colores y alturas para hacer un regalo.',path:'bouquet-de-globos'},
+];
+// La foto y su texto alternativo son los de la guía: así siempre muestran lo que se enseña.
+const projects = (await Promise.all(projectList.map(async (p) => {
+  const post = await getEntry('blog', p.path);
+  return post ? [{ ...p, src: post.data.hero.src, alt: post.data.heroAlt }] : [];
+}))).flat();
+const questions = [
+  {q:'¿Qué puedo probar antes de comprar?',a:'Las guías del blog son gratuitas. Para elegir un curso, abre su ficha y revisa las lecciones, el nivel y los materiales que necesitas para practicar. Cada curso se compra por separado.'},
+  {q:'¿Cómo recibo las clases?',a:'Hotmart procesa el pago. Cuando se aprueba la compra, recibes las instrucciones de acceso en el correo que usaste al pagar. Los videos están grabados para que puedas pausar y repetir cada paso.'},
+  {q:'¿Qué incluye el certificado?',a:'Al completar el curso puedes obtener un certificado de finalización de formación privada. Acredita que terminaste el contenido. No equivale a un título oficial.'},
+  {q:'¿Dónde confirmo el precio y la garantía?',a:'Antes de confirmar el pago, Hotmart muestra el importe final, la moneda y las condiciones de la oferta. Revisa el plazo de garantía de tu curso y conserva el correo de compra para cualquier solicitud.'},
+];
+---
+<BaseLayout title={d.title} description={d.description} pageType="about" {schemas}
+  ogImage={cover} ogImageWidth={1100} ogImageHeight={825} ogImageAlt={coverAlt}
+  heroPreload={responsiveImage(cover,{siteUrl:SITE.url,sizes,maxWidth:1100})}>
+  <div class="about">
+    <section class="intro" aria-labelledby="quienes">
+      <div class="contenedor split">
+        <div class="intro-copy">
+          <h1 id="quienes">{d.heading}</h1>
+          <p>{d.lead}</p>
+          <div class="actions">
+            {d.ctaUrl && <a class="primary" href={d.ctaUrl}>{d.ctaLabel}<Icon name="flecha" size={19}/></a>}
+            <a class="more" href="#proyectos">Probar una guía gratis</a>
+          </div>
+        </div>
+        <div class="workshop">
+          <ResponsiveImage src={cover} alt={coverAlt} width={1100} height={825} {sizes} maxWidth={1100} fetchpriority="high"/>
+          <svg aria-hidden="true" viewBox="0 0 182 136" fill="none" class="ribbon">
+            <path d="M4 114C48 142 137 115 133 64C130 23 74 51 104 79C126 100 176 70 176 6" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="contenedor split approach" aria-labelledby="elegir">
+      <h2 id="elegir">Todo empieza por lo que quieres hacer.</h2>
+      <div class="story"><RichBody value={page.richBody} /></div>
+    </section>
+    <section class="teacher" aria-labelledby="docente">
+      <div class="contenedor teacher-inner">
+        <ResponsiveImage src="/images/cursos/instructor-juan-manuel-marcos.jpg" alt="Juan Manuel Marcos, instructor de Globoflexia" width={1024} height={1024} sizes="(min-width: 800px) 248px, 152px" maxWidth={640}/>
+        <div>
+          <p class="subject">El curso de Globoflexia</p>
+          <h2 id="docente">Conoce a Juan Manuel Marcos</h2>
+          <p>Juan Manuel lleva más de 25 años practicando globoflexia. En sus 23 videos puedes seguir sus manos, detenerte justo en el giro que se te complica y volver a intentarlo.</p>
+          <p>Empiezas por el nudo y las torsiones del perrito. A medida que ganas precisión, pasas a figuras como el avión, la palmera con mono y el correcaminos.</p>
+          <a class="more" href={`/${DEFAULT_COUNTRY}/curso-de-globoflexia/`}>Ver las 15 figuras del temario <Icon name="flecha" size={19}/></a>
+        </div>
+      </div>
+    </section>
+    <section id="proyectos" class="contenedor projects" aria-labelledby="practica">
+      <h2 id="practica">Prueba una técnica en casa</h2>
+      <p>Estas guías son gratuitas. Elige un proyecto y sigue las instrucciones sin registrarte.</p>
+      <div class="gallery">
+        {projects.map(p=><a href={`/blog/${p.path}/`}>
+          <div class="frame"><ResponsiveImage src={p.src} alt={p.alt} width={900} height={750} sizes="(min-width:1200px) 360px, (min-width: 720px) 30vw, calc(100vw - 48px)" maxWidth={960}/></div>
+          <h3>{p.name}<Icon name="flecha" size={22}/></h3>
+          <p>{p.skill}</p>
+        </a>)}
+      </div>
+    </section>
+    <section class="help" aria-labelledby="ayuda">
+      <div class="contenedor split">
+        <div>
+          <h2 id="ayuda">¿Te ayudamos a elegir?</h2>
+          <p>Cuéntanos qué quieres preparar, para cuándo y qué materiales tienes. Te orientamos sobre el curso que mejor encaja con tu proyecto.</p>
+          <div class="actions">
+            {wa && <a href={wa} class="primary" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-params={JSON.stringify({page_location:'/nosotros/'})}>Hablar por WhatsApp</a>}
+            <a class="more" href="/contacto/">Ir a contacto</a>
+          </div>
+        </div>
+        <FaqAccordion faqs={questions} courseName="nosotros"/>
+      </div>
+    </section>
   </div>
-  <section class="relative overflow-hidden bg-crema-100 py-14">
-    <Balloons variant="rise" />
-    <div class="contenedor relative text-center">
-      <p class="flex items-center justify-center gap-2 font-display text-2xl font-semibold text-ciruela-900">
-        ¿Empezamos?
-        <Icon name="globo" size={26} class="rotate-[8deg] text-coral-600" />
-      </p>
-      <a
-        href="/co/cursos/"
-        class="mt-5 inline-block rounded-xl bg-coral-600 px-8 py-4 text-sm font-bold text-white shadow-boton transition-all duration-300 ease-fiesta hover:-translate-y-0.5 hover:bg-coral-700"
-      >
-        Ver los cursos
-      </a>
-    </div>
-  </section>
 </BaseLayout>
+<style>
+  .about{color:var(--color-ciruela-900);font-size:1.1rem;line-height:1.67}
+  .about :is(h1,h2,h3){font-family:var(--font-display);font-weight:650;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+  .about h1{font-size:clamp(2.8rem,5.8vw,4.9rem);max-width:14ch}
+  .about h2{font-size:clamp(2.1rem,3.7vw,3.15rem)}
+  .about h3{font-size:clamp(1.42rem,2vw,1.7rem)}
+  .about p{margin-top:1rem;max-width:58ch;text-wrap:pretty}
+  .split,.teacher-inner{display:grid;gap:2rem;align-items:center}
+  .intro,.help{background:#faf2ec}
+  .intro .split,.teacher-inner{padding-block:clamp(2.4rem,5vw,4.5rem)}
+  .intro-copy p{font-size:clamp(1.08rem,1.6vw,1.26rem);line-height:1.54;max-width:45ch}
+  .workshop{position:relative;width:100%;max-width:500px;justify-self:center}
+  .workshop :global(img){width:100%;height:auto;aspect-ratio:1.25;object-fit:cover;object-position:36% center;border-radius:50% 50% 1.6rem 1.6rem / 54% 54% 1.6rem 1.6rem}
+  .ribbon{position:absolute;width:31%;right:-4%;bottom:-6%;color:var(--color-coral-600);filter:drop-shadow(0 2px 0 #fff)}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:1.7rem;font-size:1rem}
+  .primary,.more{min-height:44px;display:inline-flex;gap:.6rem;align-items:center;font-weight:800}
+  .primary{color:white;background:var(--color-coral-600);padding:.85rem 1.25rem;border-radius:.85rem}
+  .primary:hover{background:var(--color-coral-700)}
+  .more,.story :global(a){text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1.5px}
+  .more:hover,.story :global(a),.gallery a:hover h3{color:var(--color-coral-700)}
+  .about a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+  .about a.primary:focus-visible{outline-color:var(--color-ciruela-900)}
+  .approach,.projects,.help .split{padding-block:clamp(3.2rem,6vw,5.8rem);align-items:start}
+  .approach h2{max-width:14ch}
+  .story :global(p+p){margin-top:1rem}
+  .teacher{background:var(--color-ciruela-900);color:white}
+  .teacher-inner{max-width:990px}
+  .teacher-inner :global(img){width:152px;aspect-ratio:1;object-fit:cover;border-radius:50%}
+  .teacher p{color:#ece6f7}
+  .teacher p.subject{color:#92e7db;font-weight:800;margin:0 0 .65rem}
+  .teacher .more{margin-top:1rem;color:#fff}
+  .teacher .more:hover{color:#92e7db}
+  .projects{scroll-margin-top:7rem}
+  .projects>p{max-width:72ch}
+  .gallery{display:grid;gap:2rem;margin-top:2rem}
+  .frame{overflow:hidden;border-radius:1.25rem}
+  .frame :global(img){width:100%;height:auto;aspect-ratio:1.2;object-fit:cover}
+  .gallery h3{display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;gap:.6rem}
+  .gallery h3 :global(svg){color:var(--color-coral-600);flex:none}
+  .gallery p{font-size:1rem;margin-top:.45rem}
+  .help p{max-width:40ch}
+  @media(min-width:720px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.45rem}.frame :global(img){aspect-ratio:1}}
+  @media(min-width:800px){
+    .split{grid-template-columns:1fr 1fr;gap:5%}
+    .workshop{max-width:540px}
+    .workshop :global(img){aspect-ratio:1.12}
+    .approach,.help .split{grid-template-columns:40% 53%;gap:7%}
+    .teacher-inner{grid-template-columns:248px 1fr;gap:clamp(3rem,6vw,6rem)}
+    .teacher-inner :global(img){width:248px}
+  }
+  @media(max-width:520px){.about{font-size:1.03rem}.actions{gap:.4rem 1rem}.actions a{font-size:.94rem}.split{gap:1.45rem}.intro .split{padding-top:1.6rem}.intro-copy .actions{margin-top:1.15rem}}
+</style>

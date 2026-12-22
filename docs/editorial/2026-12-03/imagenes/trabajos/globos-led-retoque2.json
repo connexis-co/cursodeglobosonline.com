@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/globos-led/1_ced.png",
+  "refs": [
+   "cand/globos-led/1_c.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only (1) inside the clear bubble balloon on the left, remove the faint reflected room, picture frame and white oval reflections near its left and right edges, so through the plastic you see only the plain blurred beige wall, the copper wire with its tiny lights and a thin bright rim; (2) make the glowing white latex balloon on the right lean clearly about 15 degrees to the left, its ribbon still a straight taut line down to the same grey weight. Keep everything else identical: same framing, colors, light, stick, cup, wire and battery box."
+ }
+]

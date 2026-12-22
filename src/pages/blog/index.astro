@@ -1,13 +1,16 @@
 ---
+import { getClusters } from '@/lib/emdash-content';
+const BLOG_CLUSTERS = await getClusters();
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import PostCard from '@/components/blog/PostCard.astro';
-import { getPublishedPosts, postUrl } from '@/lib/blog';
-import { BLOG_CLUSTERS } from '@/lib/blog-clusters';
+import CourseCta from '@/components/blog/CourseCta.astro';
+import AdSlot from '@/components/ads/AdSlot.astro';
+import { getPublishedPostCards, postUrl } from '@/lib/blog';
 import { breadcrumbSchema } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
-const posts = await getPublishedPosts();
+const posts = await getPublishedPostCards();
 const pillars = posts.filter((p) => p.data.isPillar);
 const featured = pillars[0] ?? posts[0];
 const clusters = BLOG_CLUSTERS.map((c) => ({
@@ -16,6 +19,24 @@ const clusters = BLOG_CLUSTERS.map((c) => ({
     .filter((p) => p.data.cluster === c.slug)
     .sort((a, b) => Number(b.data.isPillar) - Number(a.data.isPillar)),
 })).filter((c) => c.posts.length > 0);
+
+// Bloque «listado» entre temas, cada ~6 tarjetas (tope 3). Nunca tras el último tema: ahí
+// empieza la llamada a los cursos.
+/** Tarjetas con foto por tema; el resto va como lista de títulos: 85 tarjetas eran 38 pantallas en celular. */
+const CARDS = 3;
+const LISTADO_EVERY = 6;
+const LISTADO_MAX = 3;
+const adAfter = new Set<number>();
+{
+  let cards = 0;
+  clusters.forEach((c, i) => {
+    cards += Math.min(c.posts.length, CARDS) + (c.posts.length > CARDS ? 1 : 0);
+    if (i < clusters.length - 1 && cards >= LISTADO_EVERY && adAfter.size < LISTADO_MAX) {
+      adAfter.add(i);
+      cards = 0;
+    }
+  });
+}
 
 const schemas = [
   {
@@ -46,16 +67,15 @@ const schemas = [
   description="Guías gratis de decoración con globos: arcos, guirnaldas, bouquets, globoflexia, materiales y cuánto cobrar. Paso a paso, con medidas y costos reales."
   pageType="blog"
   {schemas}
+  ads
 >
   <div class="contenedor pt-10 pb-20 lg:pt-14">
     <header class="max-w-3xl">
-      <p class="text-xs font-extrabold tracking-[0.22em] text-coral-600 uppercase">Blog</p>
-      <h1 class="mt-3 text-4xl font-semibold text-ciruela-900 sm:text-5xl">
-        Decoración con globos, explicada por quienes la enseñan
+      <h1 class="text-4xl font-semibold text-ciruela-900 sm:text-5xl">
+        Blog de decoración con globos: guías paso a paso
       </h1>
       <p class="mt-4 text-lg leading-relaxed text-ciruela-500">
-        Guías paso a paso con medidas, cantidades y costos de referencia: desde tu primer arco hasta cotizar un
-        montaje completo.
+        Medidas, cantidades y costos de referencia, desde tu primer arco hasta cotizar un montaje completo.
       </p>
     </header>
 
@@ -87,7 +107,15 @@ const schemas = [
             ))}
           </nav>
 
-          {clusters.map((c) => (
+          <p class="mt-6 text-ciruela-600">
+            Para medir y calcular:{' '}
+            <a href="/herramientas/calibrador-de-globos/" class="font-bold text-coral-700 underline underline-offset-4">calibrador para imprimir</a>,{' '}
+            <a href="/herramientas/calculadora-de-helio/" class="font-bold text-coral-700 underline underline-offset-4">calculadora de helio</a> y{' '}
+            <a href="/blog/arco-de-globos/#calculadora-arco" class="font-bold text-coral-700 underline underline-offset-4">calculadora de arcos</a>.
+          </p>
+
+          {clusters.map((c, i) => (
+            <>
             <section id={c.slug} class="mt-16 scroll-mt-28" aria-labelledby={`t-${c.slug}`}>
               <div class="flex flex-col gap-1 border-b border-crema-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -98,18 +126,33 @@ const schemas = [
                 </div>
               </div>
               <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {c.posts.map((p) => (
+                {c.posts.slice(0, CARDS).map((p) => (
                   <PostCard post={p} />
                 ))}
               </div>
+              {c.posts.length > CARDS && (
+                <ul class="mt-6 grid gap-x-10 border-t border-crema-200 sm:grid-cols-2">
+                  {c.posts.slice(CARDS).map((p) => (
+                    <li class="border-b border-crema-200">
+                      <a href={postUrl(p)} class="block py-3 leading-snug font-semibold text-ciruela-800 underline-offset-4 hover:text-coral-700 hover:underline">
+                        {p.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
+            {adAfter.has(i) && <AdSlot space="listado" class="mt-14" />}
+            {/* Tras el segundo tema y sin anuncio pegado: quien sigue bajando ya tiene interés. */}
+            {i === 1 && clusters.length > 3 && !adAfter.has(1) && <CourseCta curso="curso-de-decoracion-con-globos" />}
+            </>
           ))}
 
           <section class="mt-20">
             <SectionHeading
               eyebrow="Del blog al oficio"
               title="¿Quieres aprenderlo con método y certificado?"
-              lead="Los artículos te dan la base. Los cursos te llevan paso a paso, en video, con tareas y certificado de estudios."
+              lead="Los artículos te dan la base. Los cursos te llevan paso a paso, en video, con tareas y certificado de finalización."
             />
             <a
               href="/co/cursos/"
@@ -117,7 +160,7 @@ const schemas = [
               data-track-params={JSON.stringify({ course_slug: 'catalogo', placement: 'blog_index' })}
               class="mt-6 inline-block rounded-xl bg-coral-600 px-6 py-3 text-sm font-bold text-white shadow-boton transition-colors hover:bg-coral-700"
             >
-              Ver los 4 cursos
+              Ver los cursos de globos
             </a>
           </section>
         </>

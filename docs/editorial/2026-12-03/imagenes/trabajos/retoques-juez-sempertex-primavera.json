@@ -1,0 +1,29 @@
+[
+ {
+  "out": "cand/globos-sempertex/2_c.png",
+  "prompt": "Real photograph, full-frame camera and a 50mm lens at f/5.6, straight-on at eye level, soft even daylight from a large diffused window behind the camera plus a soft fill lamp, neutral white balance, subtle sensor grain. Eight round 12-inch latex balloons inflated with air, all the same size, resting on a white floating shelf against a light grey wall. Each balloon lies naturally on its side on the shelf, touching the shelf with its body (not with its knot), knot pointing back toward the wall or slightly to one side, each at a slightly different natural angle, the balloons touching their neighbours; soft contact shadows where each balloon meets the shelf. No balloon stands upright or balances on its knot. Left to right: glossy solid royal blue, matte greyish cream, neon yellow, pearl white, gold with a soft pearly sheen (not a mirror), matte pastel pink, silky mint green, and mirror-chrome silver that reflects only a soft, blurred, empty light room (no people, no camera, no window that is not in the scene). Soft even studio light so the differences in sheen are clear. Composition: horizontal 4:3, the full row centered with some wall above and below. Absolutely no text, letters, numbers, labels, packaging, bags, boxes, logos or brand marks anywhere; no people. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/globos-sempertex/2_ed.png",
+  "refs": [
+   "cand/globos-sempertex/2_b.png"
+  ],
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: make each of the eight balloons lie naturally on its side on the shelf, resting on its body with a soft contact shadow, its knot turned toward the wall, each at a slightly different angle; no balloon balancing upright on its knot. Keep the colors, finishes, order, shelf, wall and lighting exactly the same. No text, no logos."
+ },
+ {
+  "out": "cand/decoracion-de-primavera-con-globos/1_ed2.png",
+  "refs": [
+   "cand/decoracion-de-primavera-con-globos/1_ed.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching. Replace only the three flat long balloons lying vertically between the piles of deflated balloons and the pink flower (lilac, yellow and green) with three uninflated 260 twisting balloons of the same colors: each a narrow, limp, flat latex strip about one quarter of the width of the deflated round balloons, slightly wavy, with a small rolled lip only at the top end and a closed, rounded, slightly narrower tip at the bottom end (no opening, no lip and no knot at the bottom). Keep their length and position, and change nothing else in the image. No text, no logos."
+ }
+]

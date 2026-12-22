@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-de-safari-con-globos/hero_b.png",
+  "slug": "decoracion-de-safari-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-safari-con-globos/1_ed.png",
+  "slug": "decoracion-de-safari-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ }
+]

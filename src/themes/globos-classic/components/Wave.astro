@@ -1,0 +1,12 @@
+---
+/**
+ * Antes pintaba una onda SVG entre secciones. Se retiró en la auditoría de diseño del 11-11-2026:
+ * repetida en cada cambio de fondo, la onda leía como plantilla. El componente queda como
+ * no-op para no tocar cada página que lo importa; las secciones se encuentran en línea recta.
+ */
+interface Props {
+  color?: string;
+  flip?: boolean;
+  class?: string;
+}
+---

@@ -1,0 +1,71 @@
+{
+  "slug": "globos-metalicos",
+  "title": "Globos metálicos: tipos, medidas, cómo se sellan y cómo reutilizarlos",
+  "seoTitle": "Globos metálicos: tipos, inflado, sellado y reutilización",
+  "discoverTitle": "Globos metálicos: cuáles flotan con helio, cómo se sellan los minis y cómo desinflarlos para usarlos otra vez",
+  "description": "Globos metálicos o metalizados: tipos y medidas reales, cuáles flotan con helio, cómo se sellan, cuánto duran y cómo desinflarlos para reutilizarlos.",
+  "primary": "globos metalicos",
+  "keywords": [
+    "globos metalicos",
+    "globos metalizados",
+    "globo metalico",
+    "globos foil",
+    "como se inflan los globos metalicos",
+    "como reutilizar globos metalicos",
+    "globos metalicos con helio",
+    "como desinflar globos metalicos"
+  ],
+  "pillar": "tipos-y-tamanos-de-globos",
+  "course": "curso-de-decoracion-con-globos",
+  "related": [
+    "como-inflar-globos",
+    "cuanto-dura-un-globo-con-helio",
+    "decoracion-para-ano-nuevo-con-globos"
+  ],
+  "faqs": [
+    {
+      "q": "¿Cómo se inflan los globos metálicos sin helio?",
+      "a": "Con aire, por la válvula: una pajita de plástico, una bomba manual de boquilla fina o un inflador de baja presión. No flotan, así que se ponen en varilla, se cuelgan de sus pestañas con hilo de pescar o se pegan a la pared. Las instrucciones completas están en la guía de cómo inflar globos."
+    },
+    {
+      "q": "¿Cuántas veces se puede reutilizar un globo metálico?",
+      "a": "Depende de cuánto aguante la válvula; el fabricante solo garantiza un uso. Si lo desinflas con una pajita de ancho medio, sin forzarla, y la cinta siempre fue debajo de la válvula, suele aguantar varias fiestas. Cuando la válvula ya no cierra, toca desecharlo."
+    },
+    {
+      "q": "¿Se puede inflar un globo metálico con la boca?",
+      "a": "Sí, soplando directo en la válvula o mejor con una pajita, que la abre sin dañarla. Ten en cuenta que el aire de la boca sale caliente: al enfriarse, el globo se ve más flojo y hay que rellenarlo. Anagram, que fabrica metálicos, recomienda inflar siempre con bomba, y los niños pequeños no deberían inflar globos con la boca."
+    },
+    {
+      "q": "¿Por qué mi globo metálico con helio amaneció arrugado?",
+      "a": "Casi siempre es temperatura. El frío de la noche contrae el helio y la lámina se arruga, aunque no haya fuga; al volver a un lugar templado se recupera. Si sigue flojo, puede tener un pinchazo pequeño o la válvula mal cerrada: rellénalo y míralo una hora después."
+    },
+    {
+      "q": "¿Qué hago con los globos metálicos después de la fiesta?",
+      "a": "Si la válvula está sana, desínflalos con una pajita y guárdalos planos para otra fiesta. Si ya no sirven, Anagram y Hawaiian Electric indican cortarlos con tijeras junto al punto de cierre y botarlos a la basura. Nunca se sueltan al aire."
+    }
+  ],
+  "publishAt": "2026-12-06T11:00:00Z",
+  "heroAlt": "Globos metálicos redondos, de corazón y de estrella en dorado, plateado y rosa flotando con helio, cada uno atado a su pesa sobre una mesa clara",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "scene": "Sala luminosa con ventana grande a la izquierda, luz de media tarde. Siete globos metálicos con helio flotan a distintas alturas: tres redondos dorados de 18 pulgadas, dos corazones rosa, una estrella plateada de 20 pulgadas y un redondo plateado jumbo de 36 pulgadas. Cada uno tiene su cinta blanca tensa que baja a su propia pesa pequeña sobre una mesa de madera clara. Las superficies reflejan la ventana y la habitación con reflejos curvos realistas. Sin personas, sin texto ni logos en los globos.",
+      "alt": "Globos metálicos redondos, de corazón y de estrella en dorado, plateado y rosa flotando con helio, cada uno atado a su pesa sobre una mesa clara"
+    },
+    {
+      "id": "1",
+      "aspect": "3:2",
+      "scene": "Detalle en primer plano, sobre una mesa blanca, de la cola de un globo metálico plateado desinflado y plano, con la válvula autosellante visible como una lengüeta translúcida dentro de la cola; al lado, dos pajitas de plástico lisas, unas tijeras pequeñas y una carpeta abierta donde se ven otros dos metálicos dorados guardados planos. Luz suave lateral, poca profundidad de campo, sin manos, sin textos legibles.",
+      "alt": "Cola de un globo metálico plateado desinflado con su válvula, junto a pajitas, tijeras y una carpeta con metálicos guardados planos",
+      "caption": "Con la cinta debajo de la válvula, el globo se desinfla y se guarda para otra fiesta."
+    },
+    {
+      "id": "2",
+      "aspect": "4:3",
+      "scene": "Mesa de trabajo de un decorador: una termoselladora de mesa de barra pequeña, gris, con la palanca abierta; junto a ella cuatro globos metálicos mini con forma de corazón y estrella, inflados con aire y montados en varillas plásticas con copa clavadas en un bloque de espuma; una bomba manual de mano apoyada al lado. Luz de lámpara cálida y ventana fría de fondo, sin personas ni textos.",
+      "alt": "Termoselladora de mesa junto a globos metálicos mini de corazón y estrella en varillas y una bomba manual",
+      "caption": "Los minis no traen válvula: se inflan con aire y se cierran con calor bajo."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-de-cumpleanos-en-la-oficina/hero_b.png",
+  "slug": "decoracion-de-cumpleanos-en-la-oficina",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-cumpleanos-en-la-oficina/1_ed.png",
+  "slug": "decoracion-de-cumpleanos-en-la-oficina",
+  "id": "1",
+  "aspect": "3:2"
+ }
+]

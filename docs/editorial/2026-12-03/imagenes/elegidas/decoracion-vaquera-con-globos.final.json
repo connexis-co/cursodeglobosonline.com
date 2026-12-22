@@ -1,0 +1,14 @@
+[
+ {
+  "src": "cand/decoracion-vaquera-con-globos/hero_ed2.png",
+  "slug": "decoracion-vaquera-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-vaquera-con-globos/2_ed.png",
+  "slug": "decoracion-vaquera-con-globos",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

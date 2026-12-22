@@ -1,0 +1,66 @@
+---
+import PaginaHerramienta from '@/components/herramientas/PaginaHerramienta.astro';
+import CalibradorPlantilla from '@/components/herramientas/CalibradorPlantilla.astro';
+import ConversorMedidas from '@/components/herramientas/ConversorMedidas.astro';
+import { MEDIDAS, aCm, contorno, cuantasHojas } from '@/lib/herramientas/calibrador';
+import { num } from '@/lib/herramientas/numero';
+
+const GRANDES = [16, 18, 24, 36];
+const filas = [...MEDIDAS.map((m) => m.pulgadas), ...GRANDES].map((p) => {
+  const cm = aCm(p);
+  const n = cuantasHojas(cm * 10, 'carta');
+  return { p, cm: num(cm), radio: num(cm / 2, 2), contorno: num(contorno(cm)), hojas: n ? `${n} ${n === 1 ? 'hoja' : 'hojas'}` : 'con compás' };
+});
+const faqs = [
+  { q: '¿A qué medida calibro los globos de un arco?', a: 'Para un arco clásico en racimos de cuatro, a 10 pulgadas (25,4 cm) con globos de 11 o 12. Quedan un poco por debajo de su tamaño máximo, aguantan mejor el roce entre ellos y todos salen iguales. Si vas a tapar huecos, calibra aparte los de 5 pulgadas.' },
+  { q: '¿Puedo imprimir la plantilla desde el celular?', a: 'Sí, si tu celular ve la impresora. Si no, guárdala como PDF desde la ventana de impresión y llévala a una papelería. Pide que la impriman al 100 %, sin ajustar a la página, y mide las reglas antes de pagar.' },
+  { q: '¿Cómo mido un globo si no tengo calibrador?', a: 'Con una cinta métrica alrededor de la parte más ancha. Divide ese contorno entre 3,14 y tienes el diámetro. Un globo de 25 cm marca cerca de 80 cm en la cinta. Funciona para revisar uno o dos; con cincuenta globos vas mucho más rápido con la plantilla.' },
+  { q: '¿Por qué mi globo de 12 pulgadas no debe llenar el hueco de 14?', a: 'Porque el número de la bolsa es su diámetro inflado. Si lo pasas de ahí se estira de más, toma forma de pera y revienta con facilidad. Para una pieza de 14 pulgadas usa un globo de 16 con menos aire.' },
+];
+const guias = [
+  { href: '/blog/calibrador-de-globos/', texto: 'Cómo hacer un calibrador de cartón y usarlo en el montaje' },
+  { href: '/blog/tipos-y-tamanos-de-globos/', texto: 'Tipos y tamaños de globos: qué bolsa comprar' },
+  { href: '/blog/arco-de-globos/', texto: 'Arco de globos paso a paso, con calculadora de cantidades' },
+  { href: '/blog/columnas-de-globos/', texto: 'Columnas de globos: cómo armarlas para que no se inclinen' },
+  { href: '/blog/guirnalda-de-globos/', texto: 'Guirnalda de globos orgánica' },
+];
+---
+
+<PaginaHerramienta
+  path="/herramientas/calibrador-de-globos/"
+  nombre="Calibrador de globos para imprimir"
+  title="Calibrador de globos para imprimir a tamaño real"
+  description="Elige la medida e imprime tu calibrador de globos a tamaño real, en A4 o carta. Trae regla de comprobación y conversor de pulgadas a centímetros."
+  h1="Calibrador de globos para imprimir a tamaño real"
+  lead="Marca las medidas de tu montaje y saca la plantilla en papel, a escala. La pegas en cartón, recortas el círculo y cada globo que pase rozando el borde queda igual al anterior."
+  {faqs}
+  {guias}
+>
+  <Fragment slot="herramienta">
+    <CalibradorPlantilla />
+    <ConversorMedidas />
+  </Fragment>
+
+  <h2>Cómo usar la plantilla</h2>
+  <ol>
+    <li>Imprime al 100 % y mide las dos reglas de cada hoja. Tienen que dar 5 y 10 cm exactos.</li>
+    <li>Si el círculo viene en varias hojas, busca las que tienen la misma letra (A con A, B con B). Una trae una pestaña gris: corta la otra por la línea y pégala encima, borde con línea.</li>
+    <li>Pega todo sobre un cartón rígido y plano, y recorta el círculo. Mide el hueco a lo ancho y a lo alto; las dos medidas deben coincidir.</li>
+    <li>Lija el borde o cúbrelo con cinta para que no enganche el látex.</li>
+    <li>Infla un poco más que el hueco, sin pasar la medida de la bolsa ni anudar. Acerca el globo y suelta aire hasta que pase rozando. Ahí anudas.</li>
+  </ol>
+  <p>El globo tiene que pasar sin que lo empujes. Si lo aprietas para que entre, estás midiendo cuánto se estira.</p>
+
+  <h2 id="tabla-medidas">Medidas en centímetros, radio y contorno</h2>
+  <p>Una pulgada son 2,54 cm. El radio sirve para trazar el círculo con compás y el contorno, para comprobar un globo con cinta métrica (diámetro por 3,1416).</p>
+  <div class="emdash-table-wrapper" tabindex="0" role="region" aria-labelledby="tabla-medidas">
+    <table>
+      <thead><tr><th scope="col">Medida</th><th scope="col">Diámetro</th><th scope="col">Radio</th><th scope="col">Contorno</th><th scope="col">Plantilla en carta</th></tr></thead>
+      <tbody>{filas.map((f) => <tr><th scope="row">{f.p}"</th><td>{f.cm}&nbsp;cm</td><td>{f.radio}&nbsp;cm</td><td>{f.contorno}&nbsp;cm</td><td>{f.hojas}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>En A4 salen las mismas hojas. De 16 pulgadas en adelante el círculo ya no cabe en cuatro: trázalo con el radio de la tabla, un lápiz y un hilo.</p>
+
+  <h2>Qué medidas imprimir primero</h2>
+  <p>Con la de 10 y la de 5 pulgadas armas un arco clásico y rellenas los huecos. Para una guirnalda orgánica agrega la de 8 y la de 6: una misma bolsa de 11 pulgadas te da tres tamaños distintos y no tienes que comprar tres. Si haces columnas, usa la misma plantilla para todos los pisos, porque un racimo más grande que los demás se nota desde lejos.</p>
+</PaginaHerramienta>

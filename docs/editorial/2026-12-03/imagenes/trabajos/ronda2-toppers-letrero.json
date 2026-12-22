@@ -1,0 +1,26 @@
+[
+ {
+  "out": "cand/toppers-para-torta/hero_ed.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/toppers-para-torta/hero_a.png"
+  ],
+  "prompt": "Edit only the three-balloon cake topper; keep the cake, cake stand, tablecloth, window, background garland, light and all colors exactly as they are. Make the topper clearly narrower than the cake: move the white balloon and the gold balloon inward so that neither balloon reaches past the left or right edge of the cake top (the whole cluster about three quarters of the cake's width), the gold balloon slightly overlapping in front of the white one. Shorten the center bamboo skewer so the sage green balloon sits only about half a balloon higher than the other two, partly behind them. Keep every balloon the same size and round shape, each knot on the tip of its own skewer, and clean bare bamboo between the frosting and every knot; no latex, tape or glue touching the frosting. No text, no candles."
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/hero_f.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, subtle sensor grain, neutral white balance, slightly imperfect casual framing. Bright, joyful birthday party corner in a light, tidy middle-class living room, photographed at table height with natural window light from the left. Hero subject: a lush organic balloon garland in gold chrome, white and soft blush pink latex balloons of clearly mixed sizes (5, 11 and 18 inch), arching over the upper part of a cream wall and down one side, no strings, tape or knots visible; the gold chrome balloons reflect only the window light and the room. Below it, a white paper pennant bunting of plain triangular flags in blush pink, white and gold, hanging in a gentle curve from a jute cord, every flag completely blank. In front, a table with a white linen cloth, a simple white buttercream cake on a white cake stand and a short stack of white plates, all sharp. Rich but natural color, real latex texture with a soft satin sheen, shallow depth of field, composition filling the 16:9 frame. Absolutely no letters, numbers, words, letter-shaped balloons, foil letters, logos or printed marks anywhere; no people, no candles. No HDR, no oversaturation, no plastic look, no golden haze."
+ },
+ {
+  "out": "cand/letrero-de-feliz-cumpleanos/hero_g.png",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Real photograph, handheld with a full-frame camera and a 35mm lens at f/2.8, subtle sensor grain, neutral white balance, slightly imperfect casual framing. Bright, joyful birthday party corner in a light, tidy middle-class living room, photographed at table height with natural window light from the left. Hero subject: a lush organic balloon garland in gold chrome, white and soft blush pink latex balloons of clearly mixed sizes (5, 11 and 18 inch), arching over the upper part of a cream wall and down one side, no strings, tape or knots visible; the gold chrome balloons reflect only the window light and the room. Below it, a white paper pennant bunting of plain triangular flags in blush pink, white and gold, hanging in a gentle curve from a jute cord, every flag completely blank. In front, a table with a white linen cloth, a simple white buttercream cake on a white cake stand and a short stack of white plates, all sharp. Rich but natural color, real latex texture with a soft satin sheen, shallow depth of field, composition filling the 16:9 frame. Absolutely no letters, numbers, words, letter-shaped balloons, foil letters, logos or printed marks anywhere; no people, no candles. No HDR, no oversaturation, no plastic look, no golden haze."
+ }
+]

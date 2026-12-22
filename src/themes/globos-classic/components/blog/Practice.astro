@@ -1,0 +1,14 @@
+---
+import type { Practice } from '@/lib/practica';
+import ResponsiveImage from '@/components/ResponsiveImage.astro';
+interface Props { practice: Practice }
+const { title, paragraphs, guide, link, photo } = Astro.props.practice;
+---
+<section class="mt-10 rounded-3xl border border-crema-200 bg-crema-100 p-5 sm:p-8" aria-labelledby="practica-titulo">
+  <h2 class="text-2xl font-bold leading-tight text-ciruela-900" id="practica-titulo">{title}</h2>
+  {paragraphs.map(p => <p class="mt-4 leading-relaxed text-ciruela-700">{p}</p>)}
+  {photo && <ResponsiveImage {...photo} sizes="(min-width: 768px) 640px, calc(100vw - 88px)" maxWidth={1280}
+    class="mt-5 h-auto w-full rounded-2xl" />}
+  <a class="mt-5 inline-block font-bold text-ciruela-900 underline decoration-coral-500 underline-offset-4 hover:text-coral-700"
+    href={`/blog/${guide}/`}>{link}</a>
+</section>

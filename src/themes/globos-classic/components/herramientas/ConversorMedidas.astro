@@ -1,0 +1,63 @@
+---
+import { CONVERSOR_IN, convertir } from '@/lib/herramientas/calibrador';
+import { num } from '@/lib/herramientas/numero';
+const inicio = convertir(10, 'pulgadas')!;
+const campos = [
+  { id: 'pulgadas', texto: 'Diámetro en pulgadas' },
+  { id: 'cm', texto: 'Diámetro en cm' },
+  { id: 'contorno', texto: 'Contorno en cm' },
+] as const;
+---
+
+<form class="panel mt-6" id="conversor" novalidate autocomplete="off">
+  <h2>Pasa pulgadas a centímetros, y al revés</h2>
+  <p class="ayuda mt-2" id="ayuda-conversor">Escribe en cualquiera de las tres casillas y las otras se llenan solas. Va de {CONVERSOR_IN.min} a {CONVERSOR_IN.max} pulgadas. El contorno es lo que marca una cinta métrica alrededor de la parte más ancha del globo.</p>
+  <div class="mt-5 grid gap-4 sm:grid-cols-3">
+    {campos.map((c) => (
+      <div>
+        <label class="campo" for={`conv-${c.id}`}>{c.texto}</label>
+        <input class="mt-1.5" id={`conv-${c.id}`} name={c.id} type="text" inputmode="decimal" value={num(inicio[c.id])} aria-describedby="ayuda-conversor" />
+      </div>
+    ))}
+  </div>
+  <p class="error min-h-6" id="error-conversor"></p>
+  <p class="sr-only" role="status" data-anuncio></p>
+</form>
+
+<script>
+  import { CONVERSOR_IN, convertir, type Origen } from '@/lib/herramientas/calibrador';
+  import { leerNumero, num } from '@/lib/herramientas/numero';
+  import { anunciador, avisoDeCalculo } from '@/lib/herramientas/evento';
+
+  const form = document.getElementById('conversor') as HTMLFormElement | null;
+  if (form) {
+    const campos = [...form.querySelectorAll('input')];
+    const error = form.querySelector<HTMLElement>('#error-conversor')!;
+    const anunciar = anunciador(form.querySelector<HTMLElement>('[data-anuncio]')!);
+    const calculado = avisoDeCalculo('calibrador');
+    const marcar = (input: HTMLInputElement, mal: boolean) => {
+      input.setAttribute('aria-invalid', String(mal));
+      input.setAttribute('aria-describedby', mal ? 'ayuda-conversor error-conversor' : 'ayuda-conversor');
+    };
+    form.addEventListener('input', (e) => {
+      const origen = e.target as HTMLInputElement;
+      const r = convertir(leerNumero(origen.value), origen.name as Origen);
+      for (const campo of campos) {
+        if (campo !== origen) campo.value = r ? num(r[campo.name as Origen]) : '';
+        if (r) marcar(campo, false);
+      }
+      if (!r) return;
+      error.textContent = '';
+      anunciar(`${num(r.pulgadas)} pulgadas, ${num(r.cm)} centímetros de diámetro, ${num(r.contorno)} de contorno.`);
+      calculado('convertir');
+    });
+    form.addEventListener('change', (e) => {
+      const origen = e.target as HTMLInputElement;
+      if (convertir(leerNumero(origen.value), origen.name as Origen)) return;
+      campos.forEach((c) => marcar(c, c === origen));
+      error.textContent = `Escribe una medida que equivalga a entre ${CONVERSOR_IN.min} y ${CONVERSOR_IN.max} pulgadas de diámetro.`;
+      anunciar(error.textContent);
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+  }
+</script>

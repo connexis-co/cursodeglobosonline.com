@@ -1,0 +1,21 @@
+[
+ {
+  "src": "cand/decoracion-de-bienvenida-con-globos/hero_ed.png",
+  "slug": "decoracion-de-bienvenida-con-globos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/decoracion-de-bienvenida-con-globos/1_b.png",
+  "slug": "decoracion-de-bienvenida-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/decoracion-de-bienvenida-con-globos/2_c.png",
+  "slug": "decoracion-de-bienvenida-con-globos",
+  "id": "2",
+  "aspect": "3:2",
+  "alt_propuesto": "Escritorio de oficina con un bouquet de cinco globos azul marino y blanco en varillas y una guirnalda corta sujeta con pinzas al borde del cubículo"
+ }
+]

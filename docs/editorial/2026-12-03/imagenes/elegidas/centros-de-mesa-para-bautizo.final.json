@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/centros-de-mesa-para-bautizo/hero_a.png",
+  "slug": "centros-de-mesa-para-bautizo",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/centros-de-mesa-para-bautizo/1_ed2.png",
+  "slug": "centros-de-mesa-para-bautizo",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/centros-de-mesa-para-bautizo/2_c.png",
+  "slug": "centros-de-mesa-para-bautizo",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

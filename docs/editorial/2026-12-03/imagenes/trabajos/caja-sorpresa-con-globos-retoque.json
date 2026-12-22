@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/caja-sorpresa-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: remove the grey printed pseudo-text on the inner cardboard core of the roll of tape at the right, leaving a plain kraft cardboard core. Keep everything else identical: same composition, balloons, objects, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/caja-sorpresa-con-globos/1_b.png"
+  ]
+ }
+]
