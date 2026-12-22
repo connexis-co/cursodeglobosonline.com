@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/globos-metalicos/hero_b.png",
+  "slug": "globos-metalicos",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/globos-metalicos/1_ed.png",
+  "slug": "globos-metalicos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/globos-metalicos/2_ed.png",
+  "slug": "globos-metalicos",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

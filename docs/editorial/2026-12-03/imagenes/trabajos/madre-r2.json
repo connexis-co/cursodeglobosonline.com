@@ -1,0 +1,26 @@
+[
+ {
+  "out": "cand/decoracion-dia-de-la-madre-con-globos/1_j2.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: In the clear plastic bag on the floor, make every white and pink inflated balloon end in a small, tight, round tied knot at the neck, with no flared open lips. Remove only the thin white string hanging below the pink balloon at the right end of the top row; keep that balloon's knot and zip tie through the mesh exactly as they are. Do not add, remove or move any balloon. Change nothing else. Keep the same composition, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-dia-de-la-madre-con-globos/1_b.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-dia-de-la-madre-con-globos/hero_ra.png",
+  "prompt": "Same stage and balloon backdrop, but in a well-kept private school covered courtyard: painted cream walls, white steel roof trusses, polished concrete floor, potted plants, no window bars, no signs. Absolutely no text, letters, numbers, logos, watermarks, signs or printed patterns anywhere. No people. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K"
+ },
+ {
+  "out": "cand/decoracion-dia-de-la-madre-con-globos/hero_rb.png",
+  "prompt": "Same stage and balloon backdrop, but in a well-kept private school covered courtyard: painted cream walls, white steel roof trusses, polished concrete floor, potted plants, no window bars, no signs. Absolutely no text, letters, numbers, logos, watermarks, signs or printed patterns anywhere. No people. No HDR, no oversaturation, no plastic look.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K"
+ }
+]

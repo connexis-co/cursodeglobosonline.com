@@ -1,0 +1,21 @@
+[
+ {
+  "src": "cand/globos-led/hero_ed.png",
+  "slug": "globos-led",
+  "id": "hero",
+  "aspect": "16:9",
+  "alt_propuesto": "Mesa larga de noche con cuatro globos burbuja en varillas iluminados por guirnaldas de microluces con su cable y caja de pilas, y globos de látex con LED encendidos"
+ },
+ {
+  "src": "cand/globos-led/1_ced.png",
+  "slug": "globos-led",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/globos-led/2_ed.png",
+  "slug": "globos-led",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/decoracion-de-graduacion-preescolar/1_ed.png",
+  "refs": [
+   "cand/decoracion-de-graduacion-preescolar/1_c.png"
+  ],
+  "aspecto": "4:3",
+  "modelo": "gemini-3-pro-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only the four gold foil number balloons at the top of the arch must become unreadable: turn each of them so that only its thin side edge faces the camera, a narrow upright gold strip, and render them strongly out of focus like the far background, a soft golden blur in which no digit or letter shape can be recognized. Also make the blurred white banner on the far stage in the background completely plain white, with no marks or lettering. Keep everything else identical: same framing, light, colors, arch and balloons."
+ },
+ {
+  "out": "cand/decoracion-de-graduacion-preescolar/1_ed2.png",
+  "refs": [
+   "cand/decoracion-de-graduacion-preescolar/1_c.png"
+  ],
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the four gold foil number balloons at the top of the arch completely; the arch crown is just the same continuous red, yellow, blue and green spiral of balloons, and the ceiling shows behind where the gold shapes were. Also make the blurred white banner on the far stage in the background completely plain white, with no marks or lettering. Keep everything else identical: same framing, light, colors, arch and balloons."
+ }
+]

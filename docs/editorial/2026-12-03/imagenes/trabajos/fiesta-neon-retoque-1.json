@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/fiesta-neon/1_c_ed.png",
+  "refs": [
+   "cand/fiesta-neon/1_c.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only remove the patterned rug at the bottom right of the frame (the faded red ornamental rug with fringe, from the bottom edge up to about 85 % of the image height, right of center). Replace it with a continuation of the same dark wooden floorboards, same direction, plank width and grain, same dim purple UV spill and same shadows. Keep everything else exactly as it is: the LED floodlight with its cable, the fluorescent tube fixture, the three bags on the box, the neon garland and the black backdrop. No text, no logos."
+ }
+]

@@ -1277,6 +1277,11 @@
           "required": true
         },
         {
+          "slug": "label",
+          "label": "Nombre visible (ej. Black Friday)",
+          "type": "string"
+        },
+        {
           "slug": "headline",
           "label": "Mensaje del banner",
           "type": "string",
@@ -2479,7 +2484,7 @@
             },
             {
               "q": "¿Recibo certificado al terminar?",
-              "a": "Sí. Al completar el curso obtienes un certificado de estudios con validez internacional, con tareas calificadas y asistencia académica durante el curso."
+              "a": "Sí. Al completar el curso obtienes un certificado de finalización (curso libre, no es un título oficial), con tareas calificadas y asistencia académica durante el curso."
             },
             {
               "q": "¿Cómo accedo al curso después de pagar?",
@@ -14462,9 +14467,9 @@
         "status": "published",
         "data": {
           "title": "Decoración para Año Nuevo con globos: dorado, negro y números para el 31",
-          "seo_title": "Decoración para Año Nuevo con globos: ideas y paso a paso",
+          "seo_title": "Decoración para Año Nuevo 2027 con globos: ideas y paso a paso",
           "description": "Decoración para Año Nuevo con globos: arco dorado y negro, números del año, globos burbuja con confeti y mesa para la cena del 31. Prepárala con tiempo.",
-          "discover_title": "Fiesta de fin de año con globos: arco dorado, números del año y confeti para la cuenta regresiva",
+          "discover_title": "Fiesta de fin de año con globos: arco dorado, números 2027 y confeti para la cuenta regresiva",
           "is_pillar": false,
           "primary_keyword": "decoración para año nuevo con globos",
           "keywords": [
@@ -16693,7 +16698,7 @@
                 {
                   "_type": "span",
                   "_key": "g326",
-                  "text": "Tendencias en globos para el fin de año 2026",
+                  "text": "Tendencias en globos para despedir 2026 y recibir 2027",
                   "marks": []
                 }
               ]
@@ -56904,7 +56909,7 @@
                 {
                   "_type": "span",
                   "_key": "g137",
-                  "text": "Letras de vinil adhesivo permanente (nombre y \"Generación 2026\" o el título) y cinta de transferencia de adherencia baja o media.",
+                  "text": "Letras de vinil adhesivo permanente (nombre y \"Generación 2027\" o el título) y cinta de transferencia de adherencia baja o media.",
                   "marks": []
                 }
               ]
@@ -63838,7 +63843,7 @@
                 {
                   "_type": "span",
                   "_key": "g13",
-                  "text": "Tendencia 2026:",
+                  "text": "Tendencia 2026-2027:",
                   "marks": [
                     "strong"
                   ]
@@ -63986,7 +63991,7 @@
                 {
                   "_type": "span",
                   "_key": "g34",
-                  "text": "Para la Navidad de 2026 conviven dos caminos: el rojo, verde y dorado tradicional, ahora en versiones más profundas como el rojo vino, el verde bosque y el dorado champaña, y las paletas claras de blanco, transparente y plata. Las dos se arman con colores de globo que ya existen en látex y en cromado.",
+                  "text": "Para la temporada navideña 2026-2027 conviven dos caminos: el rojo, verde y dorado tradicional, ahora en versiones más profundas como el rojo vino, el verde bosque y el dorado champaña, y las paletas claras de blanco, transparente y plata. Las dos se arman con colores de globo que ya existen en látex y en cromado.",
                   "marks": []
                 }
               ]
@@ -83664,7 +83669,7 @@
             },
             {
               "q": "¿El certificado tiene validez?",
-              "a": "Al completar cada curso recibes un certificado de estudios con validez internacional, con tareas calificadas durante el curso. Sirve para tu portafolio y para generar confianza con clientes."
+              "a": "Al completar cada curso recibes un certificado de finalización, emitido a través de Hotmart, con tareas calificadas durante el curso. Es de un curso libre: no es un título oficial ni equivale a educación formal. Sirve para tu portafolio y para generar confianza con clientes."
             },
             {
               "q": "¿Necesito materiales costosos para empezar?",

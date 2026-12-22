@@ -79,5 +79,10 @@ export function parseCourseRating(value: unknown): CourseRating | undefined {
 export type RatingKind = 'courses' | 'blog';
 export const isRateablePost = (value: unknown): value is string =>
   typeof value === 'string' && /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(value);
-export const ratingApiPath = (kind: RatingKind) => kind === 'blog' ? '/api/blog-ratings' : '/api/ratings';
+export const ratingApiPath = (kind: RatingKind) => kind === 'blog' ? '/api/blog-ratings' : '/api/course-ratings';
 export const ratingStorageKey = (kind: RatingKind, id: string) => kind === 'blog' ? `blog:${id}` : id;
+
+/** Pages conserva el secreto original de los cuatro cursos anteriores al CMS. */
+export const legacyCourse = (slug:string) => RATEABLE_COURSES.some(old => old === slug);
+export const voteApiPath = (kind:RatingKind, id:string) =>
+  kind === 'blog' ? '/api/blog-ratings' : legacyCourse(id) ? '/api/ratings' : '/api/course-ratings';

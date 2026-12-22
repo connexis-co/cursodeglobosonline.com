@@ -1,0 +1,39 @@
+[
+ {
+  "out": "cand/globos-led/hero_ed.png",
+  "refs": [
+   "cand/globos-led/hero_a.png"
+  ],
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only fill each of the four small terracotta pots up to just below the rim with small smooth white decorative pebbles, with the white stick standing firmly in the pebbles, so no pot looks empty. Keep everything else identical: same framing, colors, light, balloons and objects."
+ },
+ {
+  "out": "cand/globos-led/1_ed.png",
+  "refs": [
+   "cand/globos-led/1_a.png"
+  ],
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only (1) inside the clear bubble balloon on the left, remove the reflected room, the dark human silhouette and the large white oval lamp reflections, so through the clear plastic you see only the softly blurred warm wall behind it, the copper wire with its tiny lights, and one small soft highlight; (2) make the glowing white latex balloon on the right hang tilted about 12 degrees to the left, its ribbon still straight and taut down to the same weight. Keep everything else identical: same framing, colors, light, balloons and objects."
+ },
+ {
+  "out": "cand/globos-led/1_c.png",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Real photograph, camera on a small tripod at table height, full-frame camera, 50mm lens at f/2.8, evening, low warm ambient light, subtle sensor grain, slightly imperfect casual framing. A comparison on a dark natural wood table in front of a plain, softly lit warm beige wall with nothing on it, out of focus; behind the camera the room is dark, so nothing reflects in the bubble. Left: one clear bubble balloon (transparent stretchy plastic, about 50 cm across), inflated with air, smooth and round with no wrinkles, sitting on a thin white balloon stick with a small white cup, the stick planted in a low plain white round base. Inside the bubble a string of about 20 tiny warm-white micro LED lights on a thin bare copper wire in a loose open spiral; every tiny light sits on the visible wire. The copper wire comes out through the tightly tied neck in the cup and runs down along the stick to a small closed matte black plastic battery box, about 6 cm long, fastened to the stick with clear tape about 10 cm below the cup. Through the clear plastic you see only the blurred beige wall; the only reflections are tiny glints of its own lights; no reflected room, windows, lamps or people, no ghost outlines. Right: one 12-inch matte white latex balloon with an LED lit inside, glowing softly and evenly, a little brighter near its top, floating with helium and visibly tilted about 15 degrees to one side because of the LED's weight, held by a straight taut thin white ribbon that goes down to one small plain grey balloon weight on the table. Composition: horizontal 3:2, both pieces entirely in frame with the stick base and the weight visible, a little space above. Absolutely no text, letters, numbers, logos, watermarks, labels, stickers or printed patterns anywhere; every object is completely plain. No people, no hands. No HDR, no oversaturation, no plastic look, no golden haze."
+ },
+ {
+  "out": "cand/globos-led/2_ed.png",
+  "refs": [
+   "cand/globos-led/2_b.png"
+  ],
+  "aspecto": "4:3",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only switch off the micro LED fairy light string: the tiny LED beads on the copper wire are unlit, small clear beads with no glow, because the battery box is empty and its batteries lie beside it. Keep everything else identical: same framing, colors, light, balloons and objects."
+ }
+]

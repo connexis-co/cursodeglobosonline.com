@@ -1,0 +1,26 @@
+[
+ {
+  "src": "cand/decoracion-de-inauguracion-con-globos/hero_b.png",
+  "slug": "decoracion-de-inauguracion-con-globos",
+  "id": "hero",
+  "aspect": "16:9",
+  "crop": [
+   275,
+   110,
+   2752,
+   1503
+  ]
+ },
+ {
+  "src": "cand/decoracion-de-inauguracion-con-globos/1_b.png",
+  "slug": "decoracion-de-inauguracion-con-globos",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/decoracion-de-inauguracion-con-globos/2_k.png",
+  "slug": "decoracion-de-inauguracion-con-globos",
+  "id": "2",
+  "aspect": "3:2"
+ }
+]

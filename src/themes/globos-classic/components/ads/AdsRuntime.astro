@@ -1,0 +1,13 @@
+---
+/** Carga diferida de AdSense. Solo se incluye en páginas con al menos un bloque configurado. */
+import { hasAnyAdUnit } from '@/lib/ads/config';
+const enabled = hasAnyAdUnit();
+---
+
+{
+  enabled && (
+    <script>
+      import '@/scripts/ad-manager';
+    </script>
+  )
+}

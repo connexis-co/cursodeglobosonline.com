@@ -1,0 +1,22 @@
+[
+ {
+  "out": "cand/decoracion-vaquera-con-globos/hero_ed2.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: 1) In the front glass candy jar on the right, next to the right wooden crate, replace everything inside it with the same loose unwrapped red and brown candies as in the jar behind it, so no strip, label, stripes or marks remain in the jar. 2) Add real baling twine to each of the two straw bales the way small square bales are tied: two thin parallel orange-brown polypropylene strings that run LENGTHWISE along the top surface of each bale, each about 10 cm in from a long top edge, slightly sunk into the straw, and wrap down over the short end faces of the bale; there are NO bands going around the bale across its long front face. Change nothing else, no text. Keep the same framing, balloons, colors, light and grain.",
+  "aspecto": "16:9",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-vaquera-con-globos/hero_b.png"
+  ]
+ },
+ {
+  "out": "cand/decoracion-vaquera-con-globos/1_ed3.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: only in the three copper chrome balloons resting on the right straw bale: replace the dark vertical smudges in their reflections with a smooth, empty, softly blurred reflection of bright ceiling lights and a pale plain wall, keeping the small red patch of the bandana at the bottom; there must be no vertical dark shapes, figures or silhouettes anywhere in any chrome balloon. Change nothing else: same framing, balloons, bales with their twine, red bandana, gloves, floor, light and grain, no text.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-vaquera-con-globos/1_ed2.png"
+  ]
+ }
+]

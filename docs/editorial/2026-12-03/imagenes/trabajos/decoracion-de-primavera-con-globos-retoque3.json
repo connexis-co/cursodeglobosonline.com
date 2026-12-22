@@ -1,0 +1,4 @@
+[
+ {"out": "cand/decoracion-de-primavera-con-globos/2_ed.png", "refs": ["cand/decoracion-de-primavera-con-globos/2_a.png"], "aspecto": "4:3", "modelo": "gemini-3.1-flash-image", "tam": "2K",
+  "prompt": "Edit this photograph with minimal, invisible retouching, only remove markings: the small wooden toy truck on the lower left shelf has letter-like marks on its side, make its side plain smooth wood; the white box on the windowsill at the far end of the low shelves (next to the pencil cup) has printed drawings and marks, make it a plain white box. Keep everything else identical: the hanging balloon butterflies, the balloon garland and the two balloon flowers, the green chalkboard, the tables and chairs, the windows, the light and the framing. No text, no letters, no numbers, no logos anywhere."}
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/globos-burbuja/hero_ed.png",
+  "slug": "globos-burbuja",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/globos-burbuja/1_ed.png",
+  "slug": "globos-burbuja",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/globos-burbuja/2_b.png",
+  "slug": "globos-burbuja",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "out": "cand/decoracion-navidena-para-puertas-con-globos/1_ed.png",
+  "prompt": "Edit this photograph with minimal, invisible retouching: remove the printed numbers 3\", 5\" and 8\" under the three holes of the cardboard balloon sizer, and the faint grey printing on the inner cardboard core of the masking tape roll; leave plain kraft cardboard texture in both places. Keep everything else identical: same composition, objects, colors, light and grain.",
+  "aspecto": "3:2",
+  "modelo": "gemini-3.1-flash-image",
+  "tam": "2K",
+  "refs": [
+   "cand/decoracion-navidena-para-puertas-con-globos/1_b.png"
+  ]
+ }
+]

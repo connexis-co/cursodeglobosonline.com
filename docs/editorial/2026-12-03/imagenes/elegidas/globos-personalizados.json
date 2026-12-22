@@ -1,0 +1,20 @@
+[
+ {
+  "src": "cand/globos-personalizados/hero_ed.png",
+  "slug": "globos-personalizados",
+  "id": "hero",
+  "aspect": "16:9"
+ },
+ {
+  "src": "cand/globos-personalizados/1_c.png",
+  "slug": "globos-personalizados",
+  "id": "1",
+  "aspect": "3:2"
+ },
+ {
+  "src": "cand/globos-personalizados/2_b.png",
+  "slug": "globos-personalizados",
+  "id": "2",
+  "aspect": "4:3"
+ }
+]
